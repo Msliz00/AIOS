@@ -32,7 +32,7 @@
 | # | Etapa | Dono | Status |
 |---|---|---|---|
 | E1 | Coletar informações (token, grupos, ML) | 00BABY | 🟡 |
-| E2 | Banco: tabelas `ofertas`, `grupos`, `envios` | Claude | ⏳ |
+| E2 | Banco: tabelas `grupos`, `ofertas`, `envios`, `cliques` + função `tg-sync` | Claude | ✅ 2026-11-30 |
 | E3 | Bot envia 1 oferta de teste no grupo teste | Claude | ⏳ |
 | E4 | Agente coleta dados do ML a partir do link | Claude | ⏳ |
 | E5 | Aprovação no painel → envio automático | Claude | ⏳ |
@@ -56,6 +56,6 @@
 | % de comissão | Parte pensante → 00BABY valida | Propor faixa com benchmark |
 | Grupos/categorias do piloto | 00BABY | Definir 1º grupo piloto |
 | Dicionário de métricas (oferta × demanda) | Parte pensante | Rascunhar após nome |
-| Token do bot (@BotFather) | 00BABY | Em coleta; guardar no Secrets do Supabase |
+| Token do bot: secret `TELEGRAM_BOT_TOKEN` **não encontrado** pela função em 2026-11-30 | 00BABY | Conferir nome exato do secret no Supabase |
 | Conta de afiliado ML + app no developers.mercadolivre.com.br | 00BABY | Em coleta |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |
