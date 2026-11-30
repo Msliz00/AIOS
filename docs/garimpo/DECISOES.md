@@ -33,7 +33,7 @@
 |---|---|---|---|
 | E1 | Coletar informações (token, grupos, ML) | 00BABY | ✅ bot @Descontou_ai; canais: VIP=principal (A) `-1004305058602`, POVO=A/B (B) `-1004290360551` |
 | E2 | Banco: tabelas `grupos`, `ofertas`, `envios`, `cliques` + função `tg-sync` | Claude | ✅ 2026-11-30 |
-| E3 | Bot envia 1 oferta de teste no grupo teste | Claude | ⏳ |
+| E3 | Bot envia 1 oferta de teste (A no VIP, B no POVO) | Claude | ✅ 2026-11-30 — aguardando validação visual do 00BABY |
 | E4 | Agente coleta dados do ML a partir do link | Claude | ⏳ |
 | E5 | Aprovação no painel → envio automático | Claude | ⏳ |
 | E6 | A/B com botões + contagem de cliques | Claude | ⏳ |
@@ -56,6 +56,6 @@
 | % de comissão | Parte pensante → 00BABY valida | Propor faixa com benchmark |
 | Grupos/categorias do piloto | 00BABY | Definir 1º grupo piloto |
 | Dicionário de métricas (oferta × demanda) | Parte pensante | Rascunhar após nome |
-| Autorizar post de teste (E3) e em qual canal | 00BABY | Responder |
+| Validar visual da oferta de teste nos 2 canais | 00BABY | Conferir e aprovar/ajustar |
 | Conta de afiliado ML + app no developers.mercadolivre.com.br | 00BABY | Em coleta |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |
