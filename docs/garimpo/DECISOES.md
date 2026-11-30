@@ -33,6 +33,7 @@
 | D14 | 2026-11-30 | **Coleta ML via Apify** (actor `lergassy~mercado-livre-scraper`, modo product). App ML negado pelo DevCenter. | Token `APIFY_TOKEN` validado (conta bekas00). ~US$ 0,0025/produto; ~17–50 s por coleta. |
 | D15 | 2026-11-30 | **Preço PIX/cartão vem do próprio ML**: 💰 = preço à vista; 💳 = total parcelado (ex.: 10x 189,90 = 1.899). | Pendência do preço PIX resolvida pelo dado, sem regra manual. |
 | D16 | 2026-11-30 | **Aprovação pelas duas vias**: botões ✅/❌ no Telegram privado **e** fila no painel web. | Ordem: Telegram primeiro (E5a), painel depois (E5b). |
+| D17 | 2026-11-30 | **Título resumido em 1 linha** (até 40 caracteres, corta na 1ª vírgula/traço e na palavra). Original guardado em `titulo_original`. | Ex.: "Kérastase Nutritive Masquintense Máscara". |
 
 ## Roteiro do bot (etapa por etapa)
 | # | Etapa | Dono | Status |
@@ -63,5 +64,7 @@
 | % de comissão | Parte pensante → 00BABY valida | Propor faixa com benchmark |
 | Grupos/categorias do piloto | 00BABY | Definir 1º grupo piloto |
 | Dicionário de métricas (oferta × demanda) | Parte pensante | Rascunhar após nome |
+| Origem dos cupons (por oferta, cupom padrão fixo, ou ambos) | 00BABY | Decidir |
+| Emoji: Fragment vs. card de imagem com o visual da oferta | 00BABY | Decidir |
 | Comprar username no Fragment e vincular ao bot | 00BABY | Carteira TON → fragment.com → vincular ao @Descontou_ai |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |

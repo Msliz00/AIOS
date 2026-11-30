@@ -38,6 +38,18 @@ async function resolver(link: string) {
   return url;
 }
 
+// Título do ML -> 1 linha no celular (~40 caracteres): corta na 1ª vírgula/traço/barra
+// e depois na última palavra que cabe, sem terminar em preposição.
+const MAX_TITULO = 40;
+function resumirTitulo(t: string): string {
+  let s = t.split(/\s*[,|(\[]\s*|\s+[-–]\s+/)[0].trim();
+  if (s.length > MAX_TITULO) {
+    s = s.slice(0, MAX_TITULO + 1);
+    s = s.slice(0, s.lastIndexOf(" ") > 0 ? s.lastIndexOf(" ") : MAX_TITULO);
+  }
+  return s.replace(/\s+(de|da|do|das|dos|com|para|e|em|a|o|\+)$/i, "").trim();
+}
+
 // "10x R$179.9" / "10x R$ 179,90" -> 1799
 function precoParcelado(txt: string | null): number | null {
   const m = txt?.match(/(\d+)\s*x\s*R\$\s*([\d.,]+)/i);
@@ -74,7 +86,8 @@ Deno.serve(async (req) => {
     status: "pendente",
     link_origem: link,
     ml_item_id: p.itemId ?? id,
-    titulo: p.title,
+    titulo: resumirTitulo(p.title),
+    titulo_original: p.title,
     imagem_url: imagem || null,
     preco_de: p.originalPrice ?? null,
     preco_pix: preco,
