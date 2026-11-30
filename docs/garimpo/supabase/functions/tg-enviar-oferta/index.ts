@@ -13,19 +13,26 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const brl = (v: number) =>
   Number.isInteger(Number(v)) ? String(Number(v)) : Number(v).toFixed(2).replace(".", ",");
 
-function legenda(o: any, variante: "A" | "B") {
+// Emojis Premium (public.config.emojis_premium = {"🔥": "<custom_emoji_id>", ...}).
+// Sem mapa (ou premium=false) cai no emoji padrão.
+function emojiFn(mapa: Record<string, string> | null) {
+  return (e: string) => (mapa?.[e] ? `<tg-emoji emoji-id="${mapa[e]}">${e}</tg-emoji>` : e);
+}
+
+function legenda(o: any, variante: "A" | "B", mapa: Record<string, string> | null) {
+  const em = emojiFn(mapa);
   const linhas = [
-    "🔥 <b>OFERTA IMPERDÍVEL</b> 🔥",
+    `${em("🔥")} <b>OFERTA IMPERDÍVEL</b> ${em("🔥")}`,
     "",
-    `🛒 ${esc(o.titulo)}`,
+    `${em("🛒")} ${esc(o.titulo)}`,
   ];
-  if (o.preco_pix != null) linhas.push(`💰 <s>R$ ${brl(o.preco_de)}</s> <b>POR R$ ${brl(o.preco_pix)}</b>`);
-  if (o.preco_cartao != null) linhas.push(`💳 <s>R$ ${brl(o.preco_de)}</s> <b>POR R$ ${brl(o.preco_cartao)}</b>`);
-  if (o.desconto_pct != null) linhas.push(`💎 <b>${o.desconto_pct}% DE DESCONTO</b>`);
-  linhas.push("", "🎁 <b>PRODUTO ABAIXO</b> 🎁");
+  if (o.preco_pix != null) linhas.push(`${em("💰")} <s>R$ ${brl(o.preco_de)}</s> <b>POR R$ ${brl(o.preco_pix)}</b>`);
+  if (o.preco_cartao != null) linhas.push(`${em("💳")} <s>R$ ${brl(o.preco_de)}</s> <b>POR R$ ${brl(o.preco_cartao)}</b>`);
+  if (o.desconto_pct != null) linhas.push(`${em("💎")} <b>${o.desconto_pct}% DE DESCONTO</b>`);
+  linhas.push("", `${em("🎁")} <b>PRODUTO ABAIXO</b> ${em("🎁")}`);
   if (variante === "A") {
-    linhas.push("", `🔗 <a href="${esc(o.link_origem)}"><b>COMPRE AQUI</b></a>`);
-    if (o.cupom) linhas.push(`🎟️ <code>${esc(o.cupom)}</code>`);
+    linhas.push("", `${em("🔗")} <a href="${esc(o.link_origem)}"><b>COMPRE AQUI</b></a>`);
+    if (o.cupom) linhas.push(`${em("🎟")} <code>${esc(o.cupom)}</code>`);
   }
   return linhas.join("\n");
 }
@@ -60,29 +67,35 @@ Deno.serve(async (req) => {
     await db.from("ofertas").update({ imagem_url: o.imagem_url }).eq("id", o.id);
   }
 
+  const { data: emj } = await db.from("config").select("valor").eq("chave", "emojis_premium").maybeSingle();
+  const mapa: Record<string, string> | null = emj ? JSON.parse(emj.valor) : null;
+
   const { data: grupos } = await db.from("grupos").select("*").in("id", o.grupos_destino).eq("ativo", true);
   const resultados = [];
   for (const g of grupos ?? []) {
     const variante = g.papel === "ab_teste" ? "B" : "A";
-    const body: Record<string, unknown> = {
-      chat_id: g.id,
-      caption: legenda(o, variante),
-      parse_mode: "HTML",
-    };
-    if (variante === "B") body.reply_markup = teclado(o);
     const metodo = o.imagem_url ? "sendPhoto" : "sendMessage";
-    if (o.imagem_url) body.photo = o.imagem_url;
-    else { body.text = body.caption; delete body.caption; body.link_preview_options = { is_disabled: true }; }
-
-    const r = await (await fetch(`${API}/${metodo}`, {
+    const montar = (m: Record<string, string> | null) => {
+      const body: Record<string, unknown> = { chat_id: g.id, parse_mode: "HTML" };
+      const texto = legenda(o, variante, m);
+      if (o.imagem_url) { body.photo = o.imagem_url; body.caption = texto; }
+      else { body.text = texto; body.link_preview_options = { is_disabled: true }; }
+      if (variante === "B") body.reply_markup = teclado(o);
+      return body;
+    };
+    const enviar = async (body: Record<string, unknown>) => (await fetch(`${API}/${metodo}`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
     })).json();
+
+    let r = await enviar(montar(mapa));
+    let premium = !!mapa;
+    if (!r.ok && mapa) { r = await enviar(montar(null)); premium = false; } // fallback: emoji padrão
 
     await db.from("envios").insert({
       oferta_id: o.id, grupo_id: g.id, variante,
       telegram_message_id: r.result?.message_id ?? null, ok: r.ok, erro: r.ok ? null : r.description,
     });
-    resultados.push({ grupo: g.titulo, variante, ok: r.ok, erro: r.description ?? null, message_id: r.result?.message_id });
+    resultados.push({ grupo: g.titulo, variante, premium, ok: r.ok, erro: r.description ?? null, message_id: r.result?.message_id });
   }
 
   const tudoOk = resultados.length > 0 && resultados.every((x) => x.ok);

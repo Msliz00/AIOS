@@ -27,6 +27,7 @@
 | D8 | 2026-11-27 | **Pivô: operação passa a ser grupos de OFERTAS com link de afiliado** (ML). | **Substitui D2 e D3** (desapego/split). Receita = comissão de afiliado paga pela plataforma. |
 | D9 | 2026-11-27 | **Supabase:** `experts-painel` e `fluxo-cortes` pausados; `sem-pino` reativado para o bot. | Projeto do bot = `sem-pino` (ref `mvgbcjstimlarzxvbctp`). |
 | D10 | 2026-11-27 | **Execução etapa por etapa**, cada uma validada antes da próxima. | Ver roteiro abaixo. |
+| D11 | 2026-11-30 | **Emojis Premium no template** via `<tg-emoji>` (8 IDs em `public.config.emojis_premium`), com fallback automático para emoji padrão. | Compra no Fragment só se o teste visual falhar. |
 
 ## Roteiro do bot (etapa por etapa)
 | # | Etapa | Dono | Status |
