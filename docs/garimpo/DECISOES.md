@@ -27,7 +27,7 @@
 | D8 | 2026-11-27 | **Pivô: operação passa a ser grupos de OFERTAS com link de afiliado** (ML). | **Substitui D2 e D3** (desapego/split). Receita = comissão de afiliado paga pela plataforma. |
 | D9 | 2026-11-27 | **Supabase:** `experts-painel` e `fluxo-cortes` pausados; `sem-pino` reativado para o bot. | Projeto do bot = `sem-pino` (ref `mvgbcjstimlarzxvbctp`). |
 | D10 | 2026-11-27 | **Execução etapa por etapa**, cada uma validada antes da próxima. | Ver roteiro abaixo. |
-| D11 | 2026-11-30 | **Emojis Premium no template** via `<tg-emoji>` (8 IDs em `public.config.emojis_premium`), com fallback automático para emoji padrão. | Compra no Fragment só se o teste visual falhar. |
+| D11 | 2026-11-30 | **Emojis Premium no template** via `<tg-emoji>` (8 IDs em `public.config.emojis_premium`), com fallback automático para emoji padrão. | **Teste 2026-11-30: falhou** — Telegram removeu os emojis Premium sem erro (bot sem username Fragment). |
 
 ## Roteiro do bot (etapa por etapa)
 | # | Etapa | Dono | Status |
@@ -57,6 +57,7 @@
 | % de comissão | Parte pensante → 00BABY valida | Propor faixa com benchmark |
 | Grupos/categorias do piloto | 00BABY | Definir 1º grupo piloto |
 | Dicionário de métricas (oferta × demanda) | Parte pensante | Rascunhar após nome |
-| Validar visual da oferta de teste nos 2 canais | 00BABY | Conferir e aprovar/ajustar |
+| Decidir compra de username no Fragment p/ liberar emoji Premium | 00BABY | Escolher nome barato + carteira TON |
+| Detecção de premium: ler `caption_entities` da resposta (hoje marca true mesmo quando o Telegram remove) | Claude | Ajustar na próxima versão da função |
 | Conta de afiliado ML + app no developers.mercadolivre.com.br | 00BABY | Em coleta |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |
