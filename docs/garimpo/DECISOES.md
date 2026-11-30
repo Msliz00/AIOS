@@ -29,7 +29,7 @@
 | D10 | 2026-11-27 | **Execução etapa por etapa**, cada uma validada antes da próxima. | Ver roteiro abaixo. |
 | D11 | 2026-11-30 | **Emojis Premium no template** via `<tg-emoji>` (8 IDs em `public.config.emojis_premium`), com fallback automático para emoji padrão. | **Teste 2026-11-30: falhou** — Telegram removeu os emojis Premium sem erro (bot sem username Fragment). |
 | D12 | 2026-11-30 | **Opção A: comprar username no Fragment** para liberar emoji Premium. | 00BABY compra e vincula ao @Descontou_ai; Claude reenvia teste. |
-| D13 | 2026-11-30 | **Coleta ML via API oficial com OAuth** (login único, refresh automático). | Teste: API sem token = 403 e página do ML bloqueia tráfego do Supabase ("suspicious-traffic") → scraping descartado. |
+| D13 | 2026-11-30 | **Coleta ML via API oficial com OAuth** (login único, refresh automático). | Teste: API sem token = 403 e página do ML bloqueia tráfego do Supabase ("suspicious-traffic") → scraping descartado (testado também com UA de Facebook/Telegram/WhatsApp: bloqueado). |
 
 ## Roteiro do bot (etapa por etapa)
 | # | Etapa | Dono | Status |
@@ -60,7 +60,8 @@
 | Grupos/categorias do piloto | 00BABY | Definir 1º grupo piloto |
 | Dicionário de métricas (oferta × demanda) | Parte pensante | Rascunhar após nome |
 | Comprar username no Fragment e vincular ao bot | 00BABY | Carteira TON → fragment.com → vincular ao @Descontou_ai |
-| Criar app ML + secrets `ML_CLIENT_ID`/`ML_CLIENT_SECRET` + login único | 00BABY | Seguir passo a passo do chat |
+| **Bloqueio:** DevCenter ML recusou criar app ("No tenés permiso para crear aplicaciones") na conta Matheus | 00BABY | Conferir cadastro da conta / tentar conta principal / abrir chamado OpenPlatform |
+| Criar app ML + secrets `ML_CLIENT_ID`/`ML_CLIENT_SECRET` + login único | 00BABY | Após liberar permissão |
 | Regra do preço PIX (API do ML não informa) | 00BABY | Decidir |
 | Detecção de premium: ler `caption_entities` da resposta (hoje marca true mesmo quando o Telegram remove) | Claude | Ajustar na próxima versão da função |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |
