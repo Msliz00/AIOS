@@ -10,8 +10,15 @@ const API = `https://api.telegram.org/bot${TOKEN}`;
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const brl = (v: number) =>
-  Number.isInteger(Number(v)) ? String(Number(v)) : Number(v).toFixed(2).replace(".", ",");
+// 1804.05 -> "1.804,05" | 361 -> "361"
+const brl = (v: number) => {
+  const n = Number(v);
+  const dec = Number.isInteger(n) ? 0 : 2;
+  return n.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+};
+// Sem preço "de", mostra só o preço atual (sem riscado).
+const linhaPreco = (de: number | null, por: number) =>
+  de != null && de > por ? `<s>R$ ${brl(de)}</s> <b>POR R$ ${brl(por)}</b>` : `<b>R$ ${brl(por)}</b>`;
 
 // Emojis Premium (public.config.emojis_premium = {"🔥": "<custom_emoji_id>", ...}).
 // Sem mapa (ou premium=false) cai no emoji padrão.
@@ -26,8 +33,8 @@ function legenda(o: any, variante: "A" | "B", mapa: Record<string, string> | nul
     "",
     `${em("🛒")} ${esc(o.titulo)}`,
   ];
-  if (o.preco_pix != null) linhas.push(`${em("💰")} <s>R$ ${brl(o.preco_de)}</s> <b>POR R$ ${brl(o.preco_pix)}</b>`);
-  if (o.preco_cartao != null) linhas.push(`${em("💳")} <s>R$ ${brl(o.preco_de)}</s> <b>POR R$ ${brl(o.preco_cartao)}</b>`);
+  if (o.preco_pix != null) linhas.push(`${em("💰")} ${linhaPreco(o.preco_de, o.preco_pix)}`);
+  if (o.preco_cartao != null) linhas.push(`${em("💳")} ${linhaPreco(o.preco_de, o.preco_cartao)}`);
   if (o.desconto_pct != null) linhas.push(`${em("💎")} <b>${o.desconto_pct}% DE DESCONTO</b>`);
   linhas.push("", `${em("🎁")} <b>PRODUTO ABAIXO</b> ${em("🎁")}`);
   if (variante === "A") {
@@ -88,8 +95,10 @@ Deno.serve(async (req) => {
     })).json();
 
     let r = await enviar(montar(mapa));
-    let premium = !!mapa;
-    if (!r.ok && mapa) { r = await enviar(montar(null)); premium = false; } // fallback: emoji padrão
+    if (!r.ok && mapa) r = await enviar(montar(null)); // fallback: emoji padrão
+    // O Telegram remove emojis Premium sem erro quando o bot não tem permissão: confere na resposta.
+    const ents = r.result?.caption_entities ?? r.result?.entities ?? [];
+    const premium = ents.some((e: any) => e.type === "custom_emoji");
 
     await db.from("envios").insert({
       oferta_id: o.id, grupo_id: g.id, variante,
