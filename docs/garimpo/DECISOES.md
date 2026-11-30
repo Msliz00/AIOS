@@ -65,6 +65,5 @@
 | Grupos/categorias do piloto | 00BABY | Definir 1º grupo piloto |
 | Dicionário de métricas (oferta × demanda) | Parte pensante | Rascunhar após nome |
 | Origem dos cupons (por oferta, cupom padrão fixo, ou ambos) | 00BABY | Decidir |
-| Emoji: Fragment vs. card de imagem com o visual da oferta | 00BABY | Decidir |
-| Comprar username no Fragment e vincular ao bot | 00BABY | Carteira TON → fragment.com → vincular ao @Descontou_ai |
+| Comprar username no Fragment e vincular ao bot (confirmado 2026-11-30: Fragment é o caminho dos emojis) | 00BABY | Executando: carteira TON → fragment.com → vincular ao @Descontou_ai |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |
