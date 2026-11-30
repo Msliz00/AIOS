@@ -32,6 +32,7 @@
 | D13 | 2026-11-30 | **Coleta ML via API oficial com OAuth** (login único, refresh automático). | Teste: API sem token = 403 e página do ML bloqueia tráfego do Supabase ("suspicious-traffic") → scraping descartado (testado também com UA de Facebook/Telegram/WhatsApp: bloqueado). |
 | D14 | 2026-11-30 | **Coleta ML via Apify** (actor `lergassy~mercado-livre-scraper`, modo product). App ML negado pelo DevCenter. | Token `APIFY_TOKEN` validado (conta bekas00). ~US$ 0,0025/produto; ~17–50 s por coleta. |
 | D15 | 2026-11-30 | **Preço PIX/cartão vem do próprio ML**: 💰 = preço à vista; 💳 = total parcelado (ex.: 10x 189,90 = 1.899). | Pendência do preço PIX resolvida pelo dado, sem regra manual. |
+| D16 | 2026-11-30 | **Aprovação pelas duas vias**: botões ✅/❌ no Telegram privado **e** fila no painel web. | Ordem: Telegram primeiro (E5a), painel depois (E5b). |
 
 ## Roteiro do bot (etapa por etapa)
 | # | Etapa | Dono | Status |
@@ -39,8 +40,9 @@
 | E1 | Coletar informações (token, grupos, ML) | 00BABY | ✅ bot @Descontou_ai; canais: VIP=principal (A) `-1004305058602`, POVO=A/B (B) `-1004290360551` |
 | E2 | Banco: tabelas `grupos`, `ofertas`, `envios`, `cliques` + função `tg-sync` | Claude | ✅ 2026-11-30 |
 | E3 | Bot envia 1 oferta de teste (A no VIP, B no POVO) | Claude | ✅ 2026-11-30 — aguardando validação visual do 00BABY |
-| E4 | Agente coleta dados do ML a partir do link | Claude | ✅ 2026-11-30 `ml-coletar` (Apify) testado com produto real; falta teste com link de afiliado |
-| E5 | Aprovação no painel → envio automático | Claude | ⏳ |
+| E4 | Agente coleta dados do ML a partir do link | Claude | ✅ 2026-11-30 — ponta a ponta com link de afiliado `meli.la/2etCNM5` (Kérastase) postado nos 2 canais |
+| E5a | Aprovação por botões no Telegram privado → envio | Claude | ⏳ próximo |
+| E5b | Fila de aprovação no painel web | Claude | ⏳ |
 | E6 | A/B com botões + contagem de cliques | Claude | ⏳ |
 
 ## Diagnósticos registrados
@@ -62,6 +64,4 @@
 | Grupos/categorias do piloto | 00BABY | Definir 1º grupo piloto |
 | Dicionário de métricas (oferta × demanda) | Parte pensante | Rascunhar após nome |
 | Comprar username no Fragment e vincular ao bot | 00BABY | Carteira TON → fragment.com → vincular ao @Descontou_ai |
-| Enviar 1 link de afiliado real do ML (com cupom, se houver) | 00BABY | Para teste ponta a ponta |
-| Definir aprovação (E5): painel web ou botões ✅/❌ no Telegram privado | 00BABY | Decidir |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |

@@ -78,7 +78,8 @@ Deno.serve(async (req) => {
     imagem_url: imagem || null,
     preco_de: p.originalPrice ?? null,
     preco_pix: preco,
-    preco_cartao: cartao && cartao > preco ? cartao : null,
+    // Parcelado sem juros ≈ à vista: só mostra 💳 se for ao menos 1% mais caro.
+    preco_cartao: cartao && cartao > preco * 1.01 ? cartao : null,
     cupom: body.cupom ?? null,
     grupos_destino: body.grupos ?? (grupos ?? []).map((g) => g.id),
   };
