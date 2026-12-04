@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KORTZI · Preços e Coins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: planilha de decisão de sócio, direta
+   IDEA: extrato de conta: cada coin entra e sai com custo conhecido
+   PICTURE: os dois planos lado a lado com o resultado (minutos e margem) grande
+   COLOUR and TYPE: preto KORTZI, vermelho #FF2E4D de acento, Geist
+   LAYOUT: decisões → entradas → 2 planos → hoje (3 planos) → indique e ganhe → pendências */
+:root{color-scheme:dark;--bg:#000;--card:#111214;--card2:#18191c;--ink:#f4f6f8;--mut:rgba(255,255,255,.62);--mut2:rgba(255,255,255,.42);--ln:rgba(255,255,255,.1);--red:#FF2E4D;--ok:#53d769;--warn:#ffb020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:40px 0 10px}
+.logo{font:800 20px Geist;display:flex;align-items:center;gap:9px}
+.logo b{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(140deg,#ff5a71,#C5112E);font-size:14px}
+.logo i{font-style:normal;color:var(--red)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.04em;margin:22px 0 8px;text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;margin:0 0 6px;line-height:1.1}
+p.lead{color:var(--mut);max-width:720px;margin:0}
+section{padding:34px 0;border-top:1px solid var(--ln)}
+.sub{color:var(--mut);margin:0 0 18px;max-width:760px}
+.aviso{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.35);color:#ffd27a;font-size:14.5px;margin-top:18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:20px}
+.dec{display:flex;gap:12px}.dec span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--red);font:700 13px Geist}
+.dec p{margin:0;font-size:15px}.dec small{display:block;color:var(--mut2);font-size:13px;margin-top:3px}
+label{display:block;font-size:13.5px;color:var(--mut);margin-bottom:6px}
+.in{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:0 12px}
+.in:focus-within{border-color:rgba(255,255,255,.4)}
+.in input{flex:1;width:100%;background:none;border:0;color:var(--ink);font:500 16px Geist;padding:11px 0;outline:none}
+.in em{font-style:normal;color:var(--mut2);font-size:14px;white-space:nowrap}
+.tb{width:100%;border-collapse:collapse;font-size:15px}
+.tb th,.tb td{padding:11px 10px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
+.tb th:first-child,.tb td:first-child{text-align:left;white-space:normal}
+.tb th{font-size:13px;color:var(--mut2);font-weight:500}
+.scroll{overflow-x:auto}
+.plano{position:relative;background:linear-gradient(180deg,#1d1e21,#121315);border:1px solid var(--ln);border-radius:22px;padding:24px}
+.plano.top{border-color:rgba(255,46,77,.6);box-shadow:0 0 0 3px rgba(255,46,77,.15)}
+.plano h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.big{font-size:clamp(38px,5vw,54px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:16px 0 4px}
+.big small{font-size:17px;color:var(--mut);font-weight:500;letter-spacing:0}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:16px;font-size:14.5px}
+.kv span{color:var(--mut)}.kv b{text-align:right;font-weight:600;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--red)}.wrn{color:var(--warn)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.08);color:var(--mut)}
+.feat{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mut)}.feat li{padding:4px 0}.feat li::before{content:"✓ ";color:var(--red);font-weight:700}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red)}
+.pend td:nth-child(2),.pend td:nth-child(3){white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid var(--ln);background:var(--card2);color:var(--ink);font:600 15px Geist;cursor:pointer;min-height:44px}
+.btn:hover{border-color:rgba(255,255,255,.35)}
+.btn.vm{background:var(--red);border-color:var(--red)}
+footer{padding:30px 0 50px;color:var(--mut2);font-size:13px}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g2,.g4{grid-template-columns:minmax(0,1fr)}.tb{font-size:13.5px}}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="logo"><b>K</b>KORT<i>ZI</i></div>
+  <h1>Missão 2: preço por segundo, dois planos e indique e ganhe com lucro</h1>
+  <p class="lead">Coloque o custo real nos campos e a página calcula quantos minutos cada plano pode dar mantendo a margem que você definir. Tudo recalcula na hora e fica salvo neste navegador.</p>
+  <div class="aviso"><b>⚠</b><span>Os valores de custo abaixo são <b>exemplo</b>. O arquivo de custo real não abriu nesta conversa. Troque pelos números reais antes de decidir qualquer preço.</span></div>
+</header>
+
+<main class="w">
+<section>
+  <h2>Decisões registradas</h2>
+  <p class="sub">Aprovadas em 04/12/2026. Valem para o produto inteiro.</p>
+  <div class="grid g2">
+    <div class="card dec"><span>1</span><p><b>1 KORTZI COIN = 1 segundo de vídeo processado.</b><small>O painel mostra o saldo em coins, segundos ou minutos (coins ÷ 60). Sempre bate.</small></p></div>
+    <div class="card dec"><span>2</span><p><b>Cobrança por segundo, sem arredondar para o minuto.</b><small>Vídeo de 2min10s gasta 130 coins, não 180.</small></p></div>
+    <div class="card dec"><span>3</span><p><b>Ferramenta mais cara gasta mais coins por segundo.</b><small>O multiplicador de cada ferramenta sai do custo real. Assim cada coin custa o mesmo pra nós, em qualquer ferramenta.</small></p></div>
+    <div class="card dec"><span>4</span><p><b>Indique e ganhe paga em coins.</b><small>A recompensa custa nosso custo de processamento, não o preço de venda.</small></p></div>
+  </div>
+</section>
+
+<section>
+  <h2>1. Custo real</h2>
+  <p class="sub">Custo por minuto de vídeo processado em cada ferramenta, e quanto cada uma é usada. Cortes com IA é a base: 1 coin por segundo. As outras gastam mais ou menos coins conforme o custo.</p>
+  <div class="scroll"><table class="tb" id="tbFerr"><thead><tr><th>Ferramenta</th><th>Custo por minuto</th><th>Uso no mix</th><th>Coins por segundo</th><th>Custo por coin</th></tr></thead><tbody></tbody></table></div>
+  <div class="grid g4" style="margin-top:20px" id="gerais"></div>
+</section>
+
+<section>
+  <h2>2. Dois planos</h2>
+  <p class="sub">Recomendação: um plano de entrada e um plano completo, com salto claro entre eles. O plano do meio de hoje (Plus: 4x os minutos pelo dobro do preço) é onde a margem mais aperta. Ajuste o preço e a margem alvo: os minutos saem do cálculo.</p>
+  <div class="grid g2" id="planos"></div>
+  <div class="card" style="margin-top:14px"><b>Como os minutos são calculados</b>
+    <p style="color:var(--mut);margin:6px 0 0;font-size:14.5px">Receita líquida = preço − taxa de pagamento − imposto. Sobra para processamento = receita líquida × (1 − margem alvo) − custo fixo por assinante. Coins do plano = sobra ÷ (custo por coin × % dos coins que o assinante realmente usa).</p></div>
+</section>
+
+<section>
+  <h2>Hoje: os 3 planos do site com esse custo</h2>
+  <p class="sub">Preço e minutos atuais do kortzi.com.br, com o custo dos campos acima. Hoje 1 minuto vale o mesmo em qualquer ferramenta, então o custo usa a média do mix.</p>
+  <div class="scroll"><table class="tb" id="tbHoje"><thead><tr><th>Plano</th><th>Preço</th><th>Minutos</th><th>Custo de processamento</th><th>Lucro por assinante</th><th>Margem</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <h2>3. Indique e ganhe</h2>
+  <p class="sub">Hoje o site promete +60 minutos pra quem é indicado e 30% dos créditos do plano do indicado, todo mês, por 12 meses, pra quem indicou. Aqui está quanto isso custa e qual o teto seguro.</p>
+  <div class="grid g4" id="indEnt"></div>
+  <div class="grid g2" style="margin-top:14px" id="indRes"></div>
+</section>
+
+<section>
+  <h2>Pendências</h2>
+  <div class="scroll"><table class="tb pend"><thead><tr><th>O quê</th><th>Dono</th><th>Próximo passo</th></tr></thead><tbody>
+    <tr><td>Custo real por minuto de cada ferramenta, custos fixos, taxa da Cakto e imposto</td><td>Você</td><td>Colar no chat ou preencher aqui</td></tr>
+    <tr><td>Nome, preço e recursos finais dos 2 planos</td><td>Você</td><td>Validar com o custo real</td></tr>
+    <tr><td>Regras finais do indique e ganhe</td><td>Você</td><td>Escolher % e meses dentro do teto</td></tr>
+    <tr><td>Coins no app: saldo, débito por segundo, multiplicadores</td><td>Sócio</td><td>Depois dos 3 itens acima</td></tr>
+    <tr><td>Planos e indique e ganhe no site</td><td>Claude</td><td>Novo HTML depois da validação</td></tr>
+  </tbody></table></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn vm" id="copiar">Copiar resumo</button><button class="btn" id="zerar">Voltar aos valores de exemplo</button><span id="msg" style="align-self:center;color:var(--mut);font-size:14px"></span></div>
+</section>
+</main>
+<footer class="w">KORTZI · documento interno de sócios · 04/12/2026</footer>
+
+<script>
+{
+const PAD={
+ f:[['Cortes com IA',0.02,60],['Editor com IA',0.04,20],['Reembalar',0.01,10],['KORTZI Ao Vivo',0.05,10]],
+ taxa:5,imp:6,fixo:3000,assin:200,uso:70,margem:60,
+ p:[['Start',49,['Cortes, Editor e Reembalar','Legendas e câmera no rosto','Coins que sobram valem 60 dias']],
+    ['Pro',149,['Tudo do Start','Postagem e agenda nas redes','Fila na frente e KORTZI Ao Vivo','Coins que sobram valem 90 dias']]],
+ ind:{bonus:60,pct:30,meses:12,conv:20}
+};
+const HOJE=[['Pro',49,300],['Plus',99,1200],['Ultra',199,3000]];
+let S;try{S=JSON.parse(localStorage.getItem('kz-m2'))}catch(e){}
+if(!S||!S.f)S=JSON.parse(JSON.stringify(PAD));
+const $=id=>document.getElementById(id);
+const brl=v=>(v<0?'−':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl4=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:5});
+const num=v=>Math.round(v).toLocaleString('pt-BR');
+const pc=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const campo=(id,lab,val,suf,pre)=>`<div><label for="${id}">${lab}</label><div class="in">${pre?`<em>${pre}</em>`:''}<input id="${id}" inputmode="decimal" value="${val}">${suf?`<em>${suf}</em>`:''}</div></div>`;
+
+function base(){return S.f[0][1]>0?S.f[0][1]:0.0001}
+function custoCoin(){return base()/60}
+function fixoAss(){return S.assin>0?S.fixo/S.assin:0}
+function liq(p){return p*(1-S.taxa/100-S.imp/100)}
+function coinsPlano(p){const sobra=liq(p)*(1-S.margem/100)-fixoAss();return Math.max(0,sobra/(custoCoin()*S.uso/100))}
+function custoMin(min){return min*60*custoCoin()*S.uso/100}
+function multMedio(){const t=S.f.reduce((a,f)=>a+f[2],0)||1;return S.f.reduce((a,f)=>a+f[2]/t*(f[1]/base()),0)}
+
+function montar(){
+ $('tbFerr').tBodies[0].innerHTML=S.f.map((f,i)=>`<tr><td>${esc(f[0])}</td>
+  <td><div class="in" style="max-width:150px;margin-left:auto"><em>R$</em><input data-f="${i}" data-k="1" inputmode="decimal" value="${f[1]}"></div></td>
+  <td><div class="in" style="max-width:110px;margin-left:auto"><input data-f="${i}" data-k="2" inputmode="decimal" value="${f[2]}"><em>%</em></div></td>
+  <td id="mul${i}"></td><td id="cc${i}"></td></tr>`).join('');
+ $('gerais').innerHTML=campo('taxa','Taxa de pagamento (Cakto)',S.taxa,'%')+campo('imp','Imposto sobre a venda',S.imp,'%')+campo('fixo','Custos fixos por mês',S.fixo,'','R$')+campo('assin','Assinantes pagantes',S.assin,'')+campo('uso','Coins que o assinante usa',S.uso,'% do plano')+campo('margem','Margem alvo',S.margem,'%');
+ $('planos').innerHTML=S.p.map((p,i)=>`<div class="plano${i?' top':''}">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div class="in" style="max-width:190px"><input data-p="${i}" data-k="0" value="${esc(p[0])}" aria-label="Nome do plano"></div><span class="tag">${i?'Completo':'Entrada'}</span></div>
+  <div style="margin-top:14px">${campo('pp'+i,'Preço por mês',p[1],'','R$')}</div>
+  <div class="big" id="min${i}"></div><div style="color:var(--mut);font-size:14px" id="coins${i}"></div>
+  <div class="kv" id="kv${i}"></div>
+  <ul class="feat">${p[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+ $('indEnt').innerHTML=campo('bonus','Bônus de quem é indicado',S.ind.bonus,'min')+campo('pct','Quem indicou recebe',S.ind.pct,'% dos coins')+campo('meses','Por quantos meses',S.ind.meses,'meses')+campo('conv','Indicados que viram pagantes',S.ind.conv,'%');
+ document.querySelectorAll('input').forEach(el=>el.addEventListener('input',ler));
+ calc();
+}
+const n=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+function ler(e){const t=e.target;
+ if(t.dataset.f!==undefined)S.f[+t.dataset.f][+t.dataset.k]=n(t.value);
+ else if(t.dataset.p!==undefined)S.p[+t.dataset.p][0]=t.value;
+ else if(/^pp\d$/.test(t.id))S.p[+t.id[2]][1]=n(t.value);
+ else if(['bonus','pct','meses','conv'].includes(t.id))S.ind[t.id]=n(t.value);
+ else S[t.id]=n(t.value);
+ try{localStorage.setItem('kz-m2',JSON.stringify(S))}catch(x){}
+ calc()}
+
+function calc(){
+ const cc=custoCoin();
+ S.f.forEach((f,i)=>{$('mul'+i).textContent=(f[1]/base()).toLocaleString('pt-BR',{maximumFractionDigits:2})+' coins';$('cc'+i).textContent=brl4(cc)});
+ S.p.forEach((p,i)=>{const c=coinsPlano(p[1]),min=c/60,rl=liq(p[1]),cp=custoMin(min),lucro=rl-cp-fixoAss();
+  $('min'+i).innerHTML=num(min)+' <small>min/mês</small>';
+  $('coins'+i).textContent=num(c)+' coins · '+brl4(p[1]/Math.max(min,1))+' por minuto';
+  $('kv'+i).innerHTML=`<span>Receita líquida</span><b>${brl(rl)}</b><span>Custo de processamento</span><b>${brl(cp)}</b><span>Custo fixo por assinante</span><b>${brl(fixoAss())}</b><span>Lucro por assinante</span><b class="${lucro>=0?'pos':'neg'}">${brl(lucro)}</b>`});
+ $('tbHoje').tBodies[0].innerHTML=HOJE.map(h=>{const rl=liq(h[1]),cp=custoMin(h[2])*multMedio(),l=rl-cp-fixoAss(),m=l/h[1];
+  return `<tr><td>${h[0]}</td><td>${brl(h[1])}</td><td>${num(h[2])}</td><td>${brl(cp)}</td><td class="${l>=0?'pos':'neg'}">${brl(l)}</td><td class="${m>=S.margem/100?'pos':m>=0?'wrn':'neg'}">${pc(m)}</td></tr>`}).join('');
+ const I=S.ind,bon=I.bonus*60*cc*S.uso/100;
+ const res=S.p.map(p=>{const c=coinsPlano(p[1]),rl=liq(p[1]),cp=c*cc*S.uso/100,lucro=rl-cp-fixoAss();
+  const rec=c*I.pct/100*cc*S.uso/100*I.meses,lucroTot=lucro*I.meses,custoInd=bon/(I.conv/100||1)+rec;
+  const teto=lucroTot>0?Math.max(0,(lucroTot*0.3-bon/(I.conv/100||1))/(c*cc*S.uso/100*I.meses||1)):0;
+  return {p,rec,lucroTot,custoInd,parte:custoInd/(lucroTot||1),teto}});
+ $('indRes').innerHTML=res.map(r=>`<div class="card"><b>Indicado no ${esc(r.p[0])}</b>
+  <div class="kv"><span>Recompensa de quem indicou (${I.meses} meses)</span><b>${brl(r.rec)}</b>
+  <span>Bônus grátis, por pagante (conta os que não pagam)</span><b>${brl(r.custoInd-r.rec)}</b>
+  <span>Lucro do indicado em ${I.meses} meses</span><b>${brl(r.lucroTot)}</b>
+  <span>Parte do lucro que vai pra indicação</span><b class="${r.parte<=.3?'pos':r.parte<=.5?'wrn':'neg'}">${pc(r.parte)}</b></div>
+  <div class="bar"><i style="width:${Math.min(100,Math.max(0,r.parte*100))}%"></i></div>
+  <p style="margin:12px 0 0;font-size:14px;color:var(--mut)">Teto pra indicação levar no máximo 30% do lucro: <b style="color:var(--ink)">${r.teto>=1?'acima de 100% dos coins (folga total)':Math.floor(r.teto*100)+'% dos coins'}</b> por ${I.meses} meses.</p></div>`).join('');
+}
+$('zerar').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(PAD));try{localStorage.removeItem('kz-m2')}catch(e){}montar();$('msg').textContent='Valores de exemplo restaurados.'});
+$('copiar').addEventListener('click',async()=>{
+ const t=['KORTZI · Missão 2 (custo: '+(JSON.stringify(S.f)===JSON.stringify(PAD.f)?'EXEMPLO':'informado')+')','1 coin = 1 segundo · margem alvo '+S.margem+'% · uso '+S.uso+'%',
+  ...S.p.map(p=>`${p[0]}: R$ ${p[1]} → ${num(coinsPlano(p[1])/60)} min (${num(coinsPlano(p[1]))} coins)`),
+  `Indique e ganhe: +${S.ind.bonus} min pro indicado, ${S.ind.pct}% dos coins por ${S.ind.meses} meses pra quem indicou`].join('\n');
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='Resumo copiado.'}catch(e){$('msg').textContent='Não deu pra copiar neste navegador.'}});
+montar();
+}
+</script>
+</body>
+</html>
