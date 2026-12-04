@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KORTZI · Cortes com IA pra live, podcast e vídeo longo</title>
+<meta name="description" content="Cole o link do seu vídeo e receba até 15 cortes verticais com gancho, legenda e nota de 0 a 100. Live, podcast, YouTube, clipe, aula e pregação. 60 minutos grátis.">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kortzi.com.br/">
+<meta property="og:title" content="KORTZI · Cole o link. Receba os cortes prontos.">
+<meta property="og:description" content="Até 15 cortes verticais com gancho, legenda e nota de 0 a 100. Teste com 60 minutos grátis, sem cartão.">
+<meta property="og:image" content="https://kortzi.com.br/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#050B16;--fundo:#03070F;--card:#0A1322;--card2:#0E1A2E;--azul:#17406F;--bebe:#8FCBFA;--gelo:#F2FAFF;--mut:rgba(217,241,255,.62);--mut2:rgba(217,241,255,.42);--linha:rgba(217,241,255,.1);--linha2:rgba(217,241,255,.16);--vermelho:#FF2E4D;--vermelho2:#C5112E;
+  --ft:"Geist",system-ui,sans-serif;--fx:"Geist",system-ui,sans-serif;--fm:"Geist Mono",ui-monospace,monospace;--peso:600;--esp:-.045em}
+body.gamer{--ft:"Tektur",sans-serif;--fx:"Exo 2",sans-serif;--fm:"Tektur",ui-monospace,monospace;--peso:700;--esp:-.02em}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--fx);color:var(--gelo);background:var(--fundo);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;border:0;background:none}
+img{display:block;max-width:100%}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--fm);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tt{font-family:var(--ft);font-weight:var(--peso);letter-spacing:var(--esp);line-height:1.02}
+body.gamer .tt{font-stretch:100%}
+
+/* aviso do protótipo + troca de fonte */
+.aviso{position:relative;z-index:70;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;background:var(--vermelho);color:#fff;font:600 12px var(--fm);letter-spacing:.05em;padding:6px 10px}
+.aviso .tg{display:inline-flex;gap:3px;padding:2px;border-radius:999px;background:rgba(0,0,0,.25)}
+.aviso .tg button{padding:3px 10px;border-radius:999px;font:600 11.5px var(--fm);cursor:pointer;color:rgba(255,255,255,.8)}
+.aviso .tg button.on{background:#fff;color:var(--vermelho)}
+/* faixa de novidade */
+.faixa{display:block;text-align:center;padding:11px 16px;font-size:14px;color:var(--gelo);background:linear-gradient(180deg,#0b1830,#060d1a);border-bottom:1px solid var(--linha);position:relative;overflow:hidden}
+.faixa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(143,203,250,.6),transparent)}
+.faixa b{font-weight:600}.faixa span{color:var(--bebe);margin-left:6px}
+
+/* menu */
+.nav{position:sticky;top:0;z-index:60;background:rgba(3,7,15,.78);backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.sol{border-bottom-color:var(--linha)}
+.nav .in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
+.logo{font:800 21px "Geist";letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo .sel{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(140deg,#ff5a71,var(--vermelho2));box-shadow:0 6px 18px rgba(255,46,77,.4)}
+.logo .sel svg{width:16px;height:16px}
+.logo i{font-style:normal;color:var(--vermelho)}
+body.gamer .logo{font-family:"Tektur"}
+.menu{display:flex;gap:4px;margin:0 auto}
+.menu>div{position:relative}
+.menu .it{display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;font-size:15px;color:var(--mut);cursor:pointer;transition:background .2s,color .2s}
+.menu .it svg{width:14px;height:14px;transition:transform .2s}
+.menu>div:hover .it,.menu>div.ab .it{background:rgba(217,241,255,.07);color:#fff}
+.menu>div.ab .it svg{transform:rotate(180deg)}
+.lados{display:flex;align-items:center;gap:10px}
+.lados .ent{padding:9px 14px;font-size:15px;color:var(--mut)}.lados .ent:hover{color:#fff}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .25s}
+.bt:active{transform:scale(.97)}
+.bt.br{padding:11px 18px;font-size:14.5px;background:#fff;color:#05101f}
+.bt.br:hover{box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.bt.vm{padding:12px 20px;font-size:15px;color:#fff;background:linear-gradient(180deg,#ff5a71,var(--vermelho) 55%,#e0213f);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(255,46,77,.35)}
+.bt.vm:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 40px rgba(255,46,77,.55)}
+.bt.cl{padding:12px 20px;font-size:15px;border:1px solid var(--linha2);background:rgba(217,241,255,.03)}
+.bt.cl:hover{background:rgba(217,241,255,.08)}
+.bt svg{width:16px;height:16px}
+.burg{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--linha2);place-items:center}
+.burg svg{width:20px;height:20px}
+
+/* mega menu */
+.mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);width:min(1000px,92vw);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  border-radius:20px;background:rgba(12,20,36,.96);border:1px solid var(--linha2);box-shadow:0 40px 120px rgba(0,0,0,.6);backdrop-filter:blur(20px);padding:22px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:22px}
+.menu>div.ab .mega{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.mega.peq{width:min(640px,92vw);grid-template-columns:1fr}
+.mega.fer{width:min(980px,90vw);left:-60px;transform:translate(0,8px);grid-template-columns:1.15fr 1fr 1fr;gap:18px}.menu>div.ab .mega.fer{transform:translate(0,0)}.mg.um{grid-template-columns:1fr}
+#mgF .mi{padding:14px 12px}#mgF .mi .ic{width:42px;height:42px;background:rgba(255,46,77,.14);border-color:rgba(255,46,77,.35);color:#ff8597}#mgF .mi b{font-size:16px}
+#mgF .mi .pas{display:block;font:500 11.5px var(--fm);letter-spacing:.04em;color:var(--mut2);margin-top:5px}
+.mega h5{font:500 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);margin-bottom:12px}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mega.peq .mg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mi{display:flex;gap:12px;padding:10px;border-radius:12px;transition:background .15s}
+.mi:hover{background:rgba(217,241,255,.06)}
+.mi .ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(217,241,255,.07);border:1px solid var(--linha);color:var(--gelo)}
+.mi .ic svg{width:18px;height:18px}
+.mi b{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;flex-wrap:wrap}.mi b .tag{white-space:nowrap}
+.mi p{font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px}
+.tag{font:600 9.5px var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:rgba(255,46,77,.16);color:#ff8a9c;border:1px solid rgba(255,46,77,.3)}
+.tag.az{background:rgba(143,203,250,.12);color:var(--bebe);border-color:rgba(143,203,250,.3)}
+.mega .lat{border-left:1px solid var(--linha);padding-left:20px}
+
+/* topo */
+.topo{position:relative;padding:76px 0 30px;text-align:center;overflow:hidden}
+.topo canvas.mol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9;-webkit-mask-image:radial-gradient(70% 80% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 80% at 50% 30%,#000,transparent)}
+.topo .brilho{position:absolute;left:50%;top:-260px;width:1100px;height:600px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(23,64,111,.75),transparent);pointer-events:none}
+.topo .w{position:relative}
+.olho{color:var(--mut);font:500 13px var(--fm);letter-spacing:.12em;text-transform:uppercase}
+.topo h1{font-size:clamp(40px,6.2vw,84px);margin:18px auto 0;max-width:1100px}
+.topo h1 .l2{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.08em .22em;margin-top:.08em}
+.pilv{position:relative;display:inline-block;height:1.16em;width:4em;border-radius:999px;transition:width .55s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(100deg,rgba(255,46,77,.42),rgba(143,203,250,.22) 60%,rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 60px rgba(255,46,77,.18);backdrop-filter:blur(10px);overflow:hidden}
+.pilv span{position:absolute;left:.34em;top:.02em;transition:opacity .45s,filter .45s,transform .45s;white-space:nowrap}
+.pilv span.f{opacity:0;filter:blur(10px);transform:translateY(.25em)}
+.topo h1 .pre{transition:opacity .22s}
+.topo h1 .fim em{font-style:normal;color:#FF2E4D}
+.sub{max-width:660px;margin:20px auto 0;color:var(--mut);font-size:clamp(16px,1.5vw,19px)}
+.colar{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(217,241,255,.06);border:1px solid var(--linha2);box-shadow:0 20px 60px rgba(0,0,0,.4);backdrop-filter:blur(14px)}
+.colar .ic{flex:0 0 auto;width:38px;display:grid;place-items:center;color:var(--mut)}.colar .ic svg{width:18px;height:18px}
+.colar input{flex:1;min-width:0;font-size:16px;padding:0 6px;outline:none;min-height:46px}
+.colar input::placeholder{color:var(--mut2)}
+.colar .bt{border-radius:999px;padding:13px 22px}
+.linhaColar{display:flex;align-items:center;justify-content:center;gap:12px;margin:34px auto 0;max-width:760px}
+.linhaColar .colar{flex:1;max-width:560px}
+.linhaColar .ou{color:var(--mut2);font-size:14px}
+.linhaColar .bt.cl{border-radius:999px;padding:14px 22px}
+.miud{margin-top:16px;color:var(--mut2);font-size:13.5px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.miud span{display:inline-flex;align-items:center;gap:6px}.miud span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--bebe)}
+
+/* quadro de demonstração */
+.demo{margin:46px auto 0;max-width:1100px;position:relative}
+.quadro{position:relative;border-radius:28px;padding:26px;background:linear-gradient(180deg,rgba(23,64,111,.35),rgba(10,19,34,.9) 40%),var(--card);border:1px solid var(--linha2);box-shadow:0 60px 140px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);min-height:440px;overflow:hidden}
+.cena{display:none;animation:entra .5s cubic-bezier(.2,.8,.2,1)}
+.cena.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cortes{display:grid;grid-template-columns:minmax(0,1.6fr) auto minmax(0,2.4fr);gap:20px;align-items:center}
+.longo{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.longo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.longo .tl{position:absolute;left:10px;right:10px;bottom:10px;height:4px;border-radius:3px;background:rgba(255,255,255,.25)}
+.longo .tl i{position:absolute;top:-3px;width:3px;height:10px;border-radius:2px;background:var(--vermelho);box-shadow:0 0 8px var(--vermelho)}
+.longo .ch{position:absolute;left:10px;top:10px;font:600 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:7px;background:rgba(5,11,22,.75)}
+.seta{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,46,77,.14);border:1px solid rgba(255,46,77,.4);color:#ff8a9c;animation:pulsoSeta 2s infinite}
+.seta svg{width:20px;height:20px}
+@keyframes pulsoSeta{50%{box-shadow:0 0 0 10px rgba(255,46,77,0),0 0 30px rgba(255,46,77,.35)}}
+.verts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.vt{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 16px 30px rgba(0,0,0,.4);transform:translateY(16px);opacity:0;animation:sobe .6s cubic-bezier(.2,.8,.2,1) forwards}
+.vt img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.vt .nt{position:absolute;left:6px;bottom:6px;padding:3px 6px;border-radius:7px;background:rgba(5,11,22,.82);border:1px solid rgba(255,255,255,.14);text-align:center;line-height:1}
+.vt .nt small{display:block;font:600 7.5px var(--fm);letter-spacing:.08em;color:var(--mut)}
+.vt .nt b{font:700 15px var(--ft);color:#fff}
+.vt .nt.top b{color:#ffd24d}
+@keyframes sobe{to{transform:none;opacity:1}}
+.rodapeQ{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--linha)}
+.rodapeQ .mono{color:var(--mut)}.rodapeQ .mono b{color:#fff;font-weight:500}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.duas .txt h3{font-size:30px}.duas .txt p{color:var(--mut);margin-top:10px;font-size:16px}
+.duas .txt .lista{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.duas .txt .lista span{display:flex;gap:10px;align-items:center;font-size:15px}.duas .txt .lista span::before{content:"";width:16px;height:16px;flex:0 0 auto;border-radius:50%;background:rgba(255,46,77,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5a71' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/10px no-repeat}
+.tela{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.5)}
+.tela img{width:100%}
+.vert1{max-width:250px;margin:0 auto;position:relative}
+.vert1 .tela img{aspect-ratio:9/16;object-fit:cover}
+.estilos{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.estilos span{padding:8px 12px;border-radius:10px;border:1px solid var(--linha2);font-weight:700;font-size:14px}
+.estilos span:nth-child(1){background:#fff;color:#05101f}.estilos span:nth-child(2){color:#ffd24d;text-shadow:0 2px 0 #000}.estilos span:nth-child(3){background:var(--vermelho)}.estilos span:nth-child(4){color:#2ee6ff}
+.reenq{position:relative}
+.reenq .longo .caixa{position:absolute;top:0;bottom:0;left:var(--x,38%);width:31.6%;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 9999px rgba(3,7,15,.55);animation:segue 5s ease-in-out infinite alternate}
+@keyframes segue{0%{left:30%}50%{left:42%}100%{left:36%}}
+.abas{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.aba{display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;border:1px solid var(--linha2);color:var(--mut);font-size:14.5px;cursor:pointer;position:relative;overflow:hidden;transition:color .2s,background .2s,border-color .2s}
+.aba svg{width:16px;height:16px}
+.aba:hover{color:#fff;background:rgba(217,241,255,.05)}
+.aba.on{color:#fff;background:rgba(217,241,255,.09);border-color:rgba(217,241,255,.3)}
+.aba .pr{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--vermelho)}
+
+/* prova */
+.prova{padding:80px 0 10px;text-align:center}
+.prova h2{font:500 16px var(--fx);color:var(--mut)}
+.fita{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.fita .an{display:flex;gap:44px;width:max-content;animation:roda 40s linear infinite}
+.fita:hover .an{animation-play-state:paused}
+@keyframes roda{to{transform:translateX(-50%)}}
+.pf{display:flex;flex-direction:column;align-items:center;gap:8px;width:110px}
+.pf .av{width:52px;height:52px;border-radius:50%;background-size:cover;background-position:center 25%;box-shadow:0 0 0 2px rgba(217,241,255,.15)}
+.pf b{font-size:13.5px;font-weight:600}.pf small{color:var(--mut2);font-size:12px;margin-top:-6px}
+.plats{margin-top:30px;display:flex;justify-content:center;gap:34px;flex-wrap:wrap;color:var(--mut2);font:700 17px var(--ft);letter-spacing:-.01em}
+.plats span{opacity:.75}
+.aviso2{margin-top:14px;color:var(--mut2);font-size:12px}
+
+/* seções */
+.sec{padding:120px 0 0}
+.cab{text-align:center;max-width:820px;margin:0 auto}
+.cab .olho{display:inline-flex;align-items:center;gap:8px;color:var(--bebe)}
+.cab .olho svg{width:15px;height:15px}
+.cab h2{font-size:clamp(32px,4.4vw,58px);margin-top:14px}
+.cab h2 em{font-style:normal;color:var(--vermelho)}
+.cab p{color:var(--mut);margin-top:14px;font-size:clamp(16px,1.4vw,18.5px)}
+.gr2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:44px}
+.cd{position:relative;border-radius:24px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--card);border:1px solid var(--linha);overflow:hidden}
+.cd h3{font-size:26px}.cd>p{color:var(--mut);margin-top:8px;font-size:15.5px;max-width:470px}
+.cd .vis{margin-top:24px;position:relative}
+.prompt{border-radius:14px;padding:14px;background:rgba(3,7,15,.6);border:1px solid var(--linha2)}
+.prompt .mono{color:var(--mut2);font-size:10.5px}
+.prompt .tx{font-size:15px;margin-top:6px;min-height:24px}
+.prompt .tx i{display:inline-block;width:2px;height:17px;background:var(--vermelho);vertical-align:-3px;animation:pisca 1s steps(2) infinite}
+@keyframes pisca{50%{opacity:0}}
+.achados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.achados .vt{animation:none;transform:none;opacity:1}
+.rq{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr);gap:14px;align-items:center}
+
+/* fluxo */
+.fluxo{margin-top:44px;border-radius:28px;padding:40px 34px 34px;background:radial-gradient(700px 300px at 50% 0%,rgba(255,46,77,.16),transparent 70%),linear-gradient(180deg,#141c2c,#0a1220);border:1px solid var(--linha)}
+.passos{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:start}
+.ps .img{height:180px;display:flex;align-items:center;justify-content:center;position:relative}
+.ps h4{display:flex;align-items:center;gap:10px;font:var(--peso) 22px var(--ft);letter-spacing:-.02em;margin-top:18px}
+.ps h4 svg{width:22px;height:22px;color:var(--bebe)}
+.ps p{color:var(--mut);margin-top:8px;font-size:15px}
+.conex{align-self:center;margin-top:-60px;color:var(--mut2);display:flex;align-items:center;gap:6px}
+.conex i{width:44px;height:2px;background:repeating-linear-gradient(90deg,var(--mut2) 0 6px,transparent 6px 11px)}
+.conex b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(217,241,255,.08);border:1px solid var(--linha2)}
+.conex b svg{width:16px;height:16px;animation:gira 3s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.cartao{border-radius:14px;padding:12px 14px;background:rgba(3,7,15,.75);border:1px solid var(--linha2);box-shadow:0 20px 40px rgba(0,0,0,.4);text-align:left}
+.cartao .mono{font-size:10.5px;color:var(--bebe)}.cartao b{display:block;margin-top:4px;font-size:14.5px}
+.pilha{position:relative;width:120px;height:170px}
+.pilha img{position:absolute;width:96px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 14px 30px rgba(0,0,0,.5)}
+.pilha img:nth-child(1){left:0;top:12px;transform:rotate(-8deg)}.pilha img:nth-child(2){left:24px;top:0;z-index:2}
+.redes{display:flex;gap:6px;margin-top:8px}.redes span{font:700 11px var(--fm);padding:4px 7px;border-radius:7px;background:rgba(217,241,255,.08);border:1px solid var(--linha2)}
+
+/* editor */
+.editor{margin-top:44px;border-radius:28px;padding:18px;background:linear-gradient(180deg,#121b2c,#0a1220);border:1px solid var(--linha);display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px}
+.editor .tela{border-radius:16px}
+.barraEd{display:flex;flex-direction:column;gap:6px}
+.barraEd span{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:12px;font-size:11.5px;color:var(--mut);text-align:center;line-height:1.15;cursor:default;transition:background .2s,color .2s}
+.barraEd span svg{width:20px;height:20px}
+.barraEd span.on,.barraEd span:hover{background:rgba(217,241,255,.08);color:#fff}
+
+/* pra quem */
+.quem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.qm{position:relative;border-radius:22px;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border:1px solid var(--linha);isolation:isolate;transition:transform .3s,border-color .3s}
+.qm:hover{transform:translateY(-4px);border-color:rgba(255,46,77,.5)}
+.qm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.qm:hover img{transform:scale(1.05)}
+.qm::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,7,15,.05) 20%,rgba(3,7,15,.92) 85%)}
+.qm b{font:var(--peso) 24px var(--ft);letter-spacing:-.02em}
+.qm p{color:rgba(242,250,255,.78);font-size:14.5px;margin-top:6px}
+.qm .vai{margin-top:12px;color:var(--bebe);font-weight:600;font-size:14px}
+
+/* planos */
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;align-items:stretch}
+.pl{border-radius:22px;padding:28px 24px;background:var(--card);border:1px solid var(--linha);display:flex;flex-direction:column;gap:12px}
+.pl .nm{font:var(--peso) 20px var(--ft)}
+.pl .pr{font:var(--peso) 46px/1 var(--ft);letter-spacing:-.04em}.pl .pr small{font:500 15px var(--fx);color:var(--mut);letter-spacing:0}
+.pl .hr{color:var(--bebe);font:500 12.5px var(--fm);letter-spacing:.06em;text-transform:uppercase}
+.pl .pm{font-size:13.5px;color:var(--mut);margin-top:-6px}
+.cmp{margin:44px auto 0;max-width:980px;border-radius:22px;background:var(--card);border:1px solid var(--linha);padding:10px 8px 18px;overflow-x:auto}
+.cmp table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+.cmp th{font:var(--peso) 16px var(--ft);text-align:center;padding:16px 10px}.cmp th:first-child{text-align:left;font:500 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--mut2)}
+.cmp th small{display:block;font:500 13px var(--fx);color:var(--mut);margin-top:3px}
+.cmp td{padding:13px 10px;border-top:1px solid var(--linha);text-align:center;color:var(--mut)}.cmp td:first-child{text-align:left;color:var(--gelo)}
+.cmp td b{color:#fff}.cmp .d{background:rgba(255,46,77,.07)}.cmp .s{color:#ff5a71;font-weight:700}.cmp .n{color:var(--mut2)}
+.cmpn{text-align:center;color:var(--mut);font-size:14px;margin-top:14px}
+@media(max-width:640px){.cmp{padding:6px 4px 14px}.cmp table{min-width:0;font-size:12.5px;table-layout:fixed}.cmp th{font-size:13px;padding:12px 4px}.cmp th small{font-size:11px}.cmp th:first-child{width:38%;font-size:9.5px;letter-spacing:.04em}.cmp td{padding:11px 4px;line-height:1.3}.cmp td:first-child{padding-left:8px}}
+.pl ul{list-style:none;display:flex;flex-direction:column;gap:9px;flex:1;margin-top:6px}
+.pl li{padding-left:24px;position:relative;color:var(--mut);font-size:15px}
+.pl li::before{content:"";position:absolute;left:0;top:4px;width:15px;height:15px;border-radius:50%;background:rgba(255,46,77,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5a71' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/9px no-repeat}
+.pl .bt{width:100%;margin-top:8px}
+.pl.dest{background:linear-gradient(180deg,rgba(255,46,77,.14),rgba(10,19,34,.95) 45%);border-color:rgba(255,46,77,.6);box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 0 6px rgba(255,46,77,.06)}
+.pl .selo{align-self:flex-start;font:600 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:7px;background:#fff;color:#05101f}
+.conta{margin-top:20px;text-align:center;color:var(--mut2);font-size:14px}
+
+/* perguntas */
+.faq{max-width:780px;margin:40px auto 0;display:flex;flex-direction:column;gap:10px}
+.fq{border-radius:16px;background:var(--card);border:1px solid var(--linha);overflow:hidden}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;font-size:16.5px;font-weight:600;cursor:pointer;text-align:left}
+.fq button svg{width:18px;height:18px;flex:0 0 auto;transition:transform .25s;color:var(--mut)}
+.fq .rs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.fq .rs>div{overflow:hidden}.fq .rs p{padding:0 20px 18px;color:var(--mut);font-size:15.5px}
+.fq.ab .rs{grid-template-rows:1fr}.fq.ab button svg{transform:rotate(45deg)}
+
+/* chamada final */
+.fim{margin:120px 0 0;padding:0 24px}
+.fim .bx{max-width:1200px;margin:0 auto;border-radius:32px;padding:80px 24px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(600px 300px at 50% 120%,rgba(255,46,77,.45),transparent 70%),radial-gradient(800px 400px at 50% -30%,rgba(23,64,111,.8),transparent 70%),#0a1220;border:1px solid var(--linha2)}
+.fim h2{font-size:clamp(32px,4.6vw,60px)}
+.fim p{color:var(--mut);margin-top:12px}
+.fim .colar{max-width:580px;margin:30px auto 0}
+.rod{padding:80px 0 130px;margin-top:80px;border-top:1px solid var(--linha)}
+.rod .g{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:24px}
+.rod h6{font:500 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);margin-bottom:12px}
+.rod a{display:block;color:var(--mut);font-size:14.5px;padding:4px 0}.rod a:hover{color:#fff}
+.rod .ass{color:var(--mut2);font-size:14px;margin-top:12px;max-width:260px}
+
+/* barra flutuante de colar link */
+.flut{position:fixed;left:50%;bottom:18px;z-index:55;width:min(560px,calc(100vw - 24px));transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.flut.on{transform:translate(-50%,0)}
+.flut .colar{background:rgba(14,22,38,.9);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+
+.quem{grid-template-columns:repeat(4,minmax(0,1fr))}
+.qm.big{grid-column:span 2;border-color:rgba(255,46,77,.45)}.qm.big b{font-size:30px}.qm.big p{font-size:16px;max-width:420px}
+.monta{display:flex;align-items:center;gap:16px;margin-top:20px}
+.crus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}
+.crus span,.pronto{position:relative;aspect-ratio:9/16;border-radius:10px;background:url(img/longo-youtube.jpg) center/auto 100% no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.crus small{position:absolute;left:6px;top:6px;font:600 9px var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;border-radius:5px;background:rgba(5,11,22,.8)}
+.pronto{flex:0 0 31%;background-position:50% 40%;box-shadow:0 0 0 2px var(--vermelho),0 18px 40px rgba(255,46,77,.25);overflow:hidden}
+.pronto .hd{position:absolute;left:8%;right:8%;top:9%;padding:4px 6px;border-radius:6px;background:#fff;color:#05101f;font:800 9.5px/1.15 "Geist";text-align:center;text-transform:uppercase}
+.pronto .lg{position:absolute;left:4%;right:4%;bottom:24%;text-align:center;font:900 13px/1 "Geist";color:#fff;text-shadow:0 2px 0 #000,0 0 5px #000}.pronto .lg em{font-style:normal;color:#ffd24d}
+.pronto .mu{position:absolute;left:6px;bottom:6px;font:600 8.5px var(--fm);padding:2px 5px;border-radius:5px;background:rgba(5,11,22,.8);color:var(--bebe)}
+/* origens aceitas */
+.fontes{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fontes span{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--mut);background:rgba(217,241,255,.04);border:1px solid var(--linha)}
+.fontes span i{width:7px;height:7px;border-radius:50%;background:var(--c,#8FCBFA)}
+
+/* ao vivo */
+.av2{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.live{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--linha2);background:#000;min-height:420px}
+.live>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.live .sel2{position:absolute;left:14px;top:14px;display:flex;gap:8px;align-items:center;font:600 11px var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.live .sel2 b{background:#e91916;color:#fff;padding:4px 8px;border-radius:6px}
+.live .sel2 span{background:rgba(5,11,22,.75);padding:4px 8px;border-radius:6px}
+.chatbox{position:absolute;right:12px;top:12px;bottom:84px;width:min(230px,44%);border-radius:14px;background:rgba(5,11,22,.82);border:1px solid var(--linha2);backdrop-filter:blur(8px);padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+.chatbox p{font-size:12.5px;line-height:1.3;animation:entra .35s ease-out}
+.chatbox p b{font-weight:600;margin-right:4px}
+.chatbox p.cmd{color:#ffd24d}
+.medidor{position:absolute;left:12px;right:12px;bottom:12px;height:60px;border-radius:14px;background:rgba(5,11,22,.82);border:1px solid var(--linha2);backdrop-filter:blur(8px);display:flex;align-items:flex-end;gap:3px;padding:10px 12px}
+.medidor i{flex:1;border-radius:2px;background:rgba(143,203,250,.45);transition:height .35s ease,background .35s}
+.medidor i.q{background:var(--vermelho);box-shadow:0 0 10px rgba(255,46,77,.6)}
+.medidor .rt{position:absolute;left:12px;top:-11px;font:600 10px var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:var(--card2);border:1px solid var(--linha2);color:var(--mut)}
+.medidor .rt.q{color:#fff;background:var(--vermelho);border-color:var(--vermelho)}
+.passosAV{display:flex;flex-direction:column;gap:12px}
+.pav{display:flex;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--linha);transition:border-color .35s,background .35s}
+.pav.on{border-color:rgba(255,46,77,.55);background:linear-gradient(180deg,rgba(255,46,77,.1),rgba(10,19,34,.9))}
+.pav .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--fm);background:rgba(217,241,255,.07);border:1px solid var(--linha2)}
+.pav.on .n{background:var(--vermelho);border-color:var(--vermelho)}
+.pav b{font-size:16px}.pav p{color:var(--mut);font-size:14.5px;margin-top:3px}
+.ondeAV{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ondeAV span{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--linha2);color:var(--mut)}
+.ondeAV span.ok{color:#fff;border-color:rgba(143,203,250,.45);background:rgba(143,203,250,.08)}
+
+/* acabamento */
+.acab{margin-top:44px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center;justify-content:center}
+.cel{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/19;border-radius:38px;padding:10px;background:linear-gradient(160deg,#2a3344,#0b0f16);box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12)}
+.cel .tl2{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#000}
+.cel .tl2 img{width:100%;height:100%;object-fit:cover}
+.cel .botoes{position:absolute;right:8px;bottom:22%;display:flex;flex-direction:column;gap:14px;align-items:center}
+.cel .botoes i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(4px)}
+.cel .zona{position:absolute;top:0;bottom:0;right:0;width:13%;background:repeating-linear-gradient(135deg,rgba(255,46,77,.28) 0 6px,transparent 6px 12px);border-left:1px dashed rgba(255,46,77,.8);opacity:0;transition:opacity .4s}
+.cel .leg{position:absolute;left:8%;right:8%;text-align:center;font:800 19px/1.1 "Geist";text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #000,0 0 6px #000,2px 0 0 #000,-2px 0 0 #000;transition:top .6s cubic-bezier(.2,.8,.2,1),left .4s,right .4s}
+.cel .leg em{font-style:normal;color:#ffd24d}
+.cel .rosto{position:absolute;border:2px dashed rgba(143,203,250,.9);border-radius:12px;opacity:0;transition:opacity .4s}
+.cel .alerta{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 10px;border-radius:12px;font-size:12px;line-height:1.3;color:#ffcf5c;background:rgba(30,20,4,.9);border:1px solid rgba(255,190,60,.4);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.cel.mostra .zona,.cel.mostra .rosto{opacity:1}.cel.alertando .alerta{opacity:1;transform:none}
+.regras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rg{padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--linha);cursor:pointer;transition:border-color .3s,background .3s}
+.rg.on{border-color:rgba(255,46,77,.6);background:linear-gradient(180deg,rgba(255,46,77,.1),rgba(10,19,34,.9))}
+.rg .mono{font-size:10.5px;color:var(--bebe)}.rg b{display:block;font-size:16px;margin-top:6px}.rg p{color:var(--mut);font-size:14px;margin-top:4px}
+
+/* ferramentas em grade */
+.bento{margin-top:44px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bx2{position:relative;grid-column:span 2;border-radius:22px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--card);border:1px solid var(--linha);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.bx2:hover{border-color:rgba(217,241,255,.28);transform:translateY(-3px)}
+.bx2.l3{grid-column:span 3}
+.mini.estl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:22px 14px;background:linear-gradient(180deg,#2a2d33,#15171a);font-family:Montserrat,"Arial Black",sans-serif;font-weight:900;font-size:17px;color:#fff;letter-spacing:-.01em}
+.estl span{line-height:1.1}.estl .e1{font-size:24px;-webkit-text-stroke:5px #000;paint-order:stroke fill;filter:drop-shadow(3px 3px 0 #000)}.estl .e1{color:#ffd60a}
+.estl .e2{-webkit-text-stroke:4px #000;paint-order:stroke fill}.estl .e2 i{font-style:normal;background:#ffd60a;color:#000;padding:1px 5px;-webkit-text-stroke:0}
+.estl .e3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;transform:rotate(-4deg);-webkit-text-stroke:2px #000;paint-order:stroke fill;filter:drop-shadow(3px 3px 0 #ff2e4d)}
+.estl .e4{font-size:22px;transform:rotate(3deg);-webkit-text-stroke:5px #000;paint-order:stroke fill;filter:drop-shadow(3px 3px 0 #000)}
+.estl .e5{background:linear-gradient(90deg,#ff2e4d 55%,#fff 55%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1px #000) drop-shadow(2px 2px 0 #000)}
+.estl .e6{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:21px;color:#39ff88;text-shadow:0 0 10px #39ff88}
+.estl .e7{color:transparent;-webkit-text-stroke:1.5px #fff}.estl .e8{background:#fff;color:#111;padding:3px 8px;font-size:14px}.estl .e9{font-weight:800;font-size:16px;text-shadow:0 2px 8px #000}
+.bx2 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(217,241,255,.07);border:1px solid var(--linha2)}.bx2 .ic svg{width:20px;height:20px}
+.bx2 h3{font:var(--peso) 21px var(--ft);letter-spacing:-.02em;margin-top:16px;display:flex;align-items:center;gap:8px}
+.bx2>p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.bx2 .pe{margin-top:auto;padding-top:18px;font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--mut2)}
+.bx2 .pe b{color:var(--gelo);font-weight:500}
+.mini{margin-top:18px;border-radius:14px;background:rgba(3,7,15,.6);border:1px solid var(--linha2);padding:12px}
+.vers{display:flex;gap:6px}.vers span{flex:1;aspect-ratio:9/16;border-radius:8px;background-size:cover;background-position:center;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.vers span::after{content:attr(data-g);position:absolute;left:4px;right:4px;top:6px;font:800 7.5px/1.1 "Geist";text-transform:uppercase;text-align:center;color:#fff;text-shadow:0 1px 0 #000}
+.capaMock{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111 center/cover}
+.capaMock b{position:absolute;left:8%;bottom:12%;max-width:55%;font:900 22px/1 "Geist";text-transform:uppercase;color:#fff;-webkit-text-stroke:1px #000;text-shadow:0 3px 0 #000}
+.capaMock b em{font-style:normal;color:#ffd24d}
+.capaMock i{position:absolute;right:10%;top:18%;width:38px;height:38px;border:4px solid var(--vermelho);border-radius:50%}
+.bolha{font-size:13.5px;padding:9px 12px;border-radius:14px;max-width:88%;line-height:1.35}
+.bolha.eu{margin-left:auto;background:#2f3b52;border-bottom-right-radius:4px}
+.bolha.ia{margin-top:8px;background:rgba(143,203,250,.1);border:1px solid rgba(143,203,250,.25);border-bottom-left-radius:4px}
+.bolha.ia small{display:block;font:600 10px var(--fm);letter-spacing:.06em;color:var(--bebe);margin-bottom:3px}
+.apps{display:flex;gap:6px;margin-top:10px}.apps span{font:600 11px var(--fm);padding:4px 8px;border-radius:7px;background:rgba(217,241,255,.06);border:1px solid var(--linha2);color:var(--mut)}
+
+@media(max-width:980px){
+  .av2,.acab{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bx2,.bx2.l3{grid-column:span 1}.bento .bx2:last-child{grid-column:span 2!important}
+  .menu,.lados .ent{display:none}.burg{display:grid}.nav .in{justify-content:space-between}
+  .cortes{grid-template-columns:minmax(0,1fr)}.seta{margin:0 auto;transform:rotate(90deg)}
+  .duas,.gr2,.rq{grid-template-columns:minmax(0,1fr)}
+  .passos{grid-template-columns:minmax(0,1fr)}.conex{display:none}
+  .quem,.planos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rod .g{grid-template-columns:1fr 1fr}
+  .editor{grid-template-columns:minmax(0,1fr)}.barraEd{flex-direction:row;overflow-x:auto}
+}
+@media(max-width:640px){
+  .w{padding:0 16px}
+  .topo{padding:48px 0 20px}
+  .linhaColar{flex-direction:column;gap:10px}.linhaColar .colar{width:100%}.linhaColar .ou{display:none}.linhaColar .bt.cl{width:100%}
+  .colar .bt{padding:12px 16px}
+  .quadro{padding:14px;border-radius:20px;min-height:0}
+  .verts{grid-template-columns:repeat(3,minmax(0,1fr))}.verts .vt:nth-child(n+4){display:none}
+  .abas{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none}.abas::-webkit-scrollbar{display:none}.aba{flex:0 0 auto}
+  .quem,.planos{grid-template-columns:minmax(0,1fr)}
+  .bento,.regras{grid-template-columns:minmax(0,1fr)}.bento .bx2:last-child{grid-column:span 1!important}.qm.big{grid-column:span 1}.live{min-height:380px}.live>img{object-position:30% 50%}.chatbox{width:50%;top:auto;height:42%}
+  .sec{padding-top:90px}.cd{padding:20px}.fluxo{padding:26px 18px}
+  .rod .g{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== jeito Opus Clip: preto neutro, cartões cinza, mídia em cima e texto embaixo ===== */
+:root{--fundo:#000;--card:#111214;--card2:#18191c;--mut:rgba(255,255,255,.62);--mut2:rgba(255,255,255,.42);--linha:rgba(255,255,255,.08);--linha2:rgba(255,255,255,.14);
+  --painel:linear-gradient(180deg,#232427,#141517)}
+.faixa{background:radial-gradient(50% 220% at 50% 100%,rgba(255,255,255,.13),transparent 70%),#000;border-bottom:0}
+.faixa::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.faixa span{color:#fff}
+.nav{background:rgba(0,0,0,.72)}
+.topo{padding:64px 0 30px}
+.topo .brilho{top:-320px;background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent)}
+.olho{color:var(--mut2)}
+.topo h1{font-size:clamp(40px,5.4vw,70px);max-width:1000px}
+/* título com 3 palavras que trocam: as quebras de linha são fixas pra página não pular quando a palavra muda */
+.topo h1 .l2{flex-wrap:nowrap}.topo h1 .pilv{flex-shrink:0}
+@media(min-width:700px){.topo h1{font-size:min(62px,calc((100vw - 48px)/16.6))}}
+@media(max-width:699px){.topo h1{font-size:min(40px,calc((100vw - 36px)/8.5))}.topo h1 .l2:first-child{flex-direction:column}}
+.pilv{background:linear-gradient(100deg,rgba(255,255,255,.16),rgba(255,46,77,.34) 55%,rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 60px rgba(255,46,77,.12)}
+.sub{max-width:600px;font-size:clamp(15.5px,1.35vw,17.5px)}
+.colar{background:rgba(255,255,255,.06)}
+.linhaColar .bt.cl{background:#000}
+/* quiz do topo: qual vídeo é feito por IA */
+.quiz{margin:34px auto 0;max-width:560px}
+.qPerg{font-size:clamp(22px,2.4vw,30px);color:#fff}
+.qDica{margin-top:6px;color:var(--mut2);font-size:14px}
+.qVids{display:flex;justify-content:center;gap:16px;margin-top:18px}
+.qOp{position:relative;width:min(220px,42vw);aspect-ratio:9/16;border-radius:20px;overflow:hidden;cursor:pointer;background:#111214;border:1px solid var(--linha2);box-shadow:0 30px 80px rgba(0,0,0,.6);transition:transform .2s,box-shadow .25s,border-color .25s,opacity .3s}
+.qOp:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.35)}
+.qOp video{width:100%;height:100%;object-fit:cover;display:block}
+.qTag{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--fm);background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)}
+.qSel{position:absolute;left:10px;right:10px;bottom:10px;padding:9px 0;border-radius:999px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.92);color:#05101f;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.qOp:hover .qSel{opacity:1;transform:none}
+.quiz.fim .qOp{cursor:default;transform:none}.quiz.fim .qSel{opacity:0}
+.quiz.fim .qOp{border-color:var(--vermelho);box-shadow:0 0 0 3px rgba(255,46,77,.35),0 30px 80px rgba(0,0,0,.6)}
+.quiz.fim .qOp.nIA{opacity:.45;border-color:var(--linha2);box-shadow:none}.quiz.fim .qOp.nIA::after{display:none}
+.quiz.fim .qOp::after{content:"IA";position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;font:700 12px var(--fm);background:var(--vermelho);color:#fff}
+.qRes[hidden]{display:none!important}
+.qRes{margin-top:18px;display:flex;flex-direction:column;gap:4px;animation:qIn .35s ease}
+.qRes b{font-family:var(--ft);font-size:clamp(22px,2.4vw,30px);letter-spacing:var(--esp)}
+.qRes span{color:var(--mut);font-size:15.5px}
+@keyframes qIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#linhaTopo{margin-top:26px}
+#linhaTopo.pulsa .colar{animation:qPulsa 1.4s ease 2}
+@keyframes qPulsa{50%{box-shadow:0 0 0 6px rgba(255,46,77,.35),0 20px 60px rgba(0,0,0,.4)}}
+@media(max-width:640px){.qVids{gap:10px}.qOp{border-radius:16px}}
+/* carrossel de demonstração */
+.demo{max-width:1040px;margin-top:40px}
+.pista{position:relative}
+.pista::before,.pista::after{content:"";position:absolute;top:22px;bottom:22px;width:64px;border-radius:24px;background:linear-gradient(180deg,#1d1e21,#121315);opacity:.8}
+.pista::before{left:-84px}.pista::after{right:-84px}
+.quadro{background:linear-gradient(180deg,#2a2b2f,#161719);border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 120px rgba(0,0,0,.7);padding:30px 70px;border-radius:26px}
+.quadro{display:flex;flex-direction:column;justify-content:center}.cena.on{width:100%}
+.sl{position:absolute;top:50%;z-index:3;width:36px;height:36px;margin-top:-18px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--linha2);transition:background .2s}
+.sl:hover{background:rgba(255,255,255,.18)}.sl svg{width:16px;height:16px}
+.sl.ant{left:18px}.sl.prox{right:18px}
+.rodapeQ{border-top-color:rgba(255,255,255,.08)}
+.abas{gap:6px;margin-top:18px}
+.aba{padding:7px 12px;border-radius:9px;font-size:13.5px;background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
+.aba.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.aba .pr{background:#fff;opacity:.5}
+/* cabeçalho das seções, do jeito deles: etiqueta cinza com ícone, título branco */
+.cab .olho{color:var(--mut)}
+.cab h2{font-size:clamp(30px,3.6vw,48px)}
+.cab h2 em{color:inherit}
+.sec{padding-top:130px}
+/* cartões: a mídia num painel cinza em cima, título e texto embaixo */
+.gr2{gap:28px}
+.gr2 .cd{background:none;border:0;padding:0;border-radius:0;display:flex;flex-direction:column;overflow:visible}
+.cd .vis{order:-1;margin:0 0 22px;padding:22px;border-radius:22px;background:var(--painel);border:1px solid var(--linha);flex:1}
+.cd h3{font-size:21px;letter-spacing:-.02em}.cd>p{font-size:15px;max-width:520px}
+.prompt{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.1)}
+.editor{background:#0c0c0e;border-color:var(--linha)}
+/* automático: um cartão grande com tom quente e 3 passos */
+.fluxo{background:radial-gradient(900px 420px at 50% 0%,rgba(255,110,90,.17),transparent 70%),linear-gradient(180deg,#27211f,#141313);border-color:var(--linha)}
+.ps h4 svg{color:#fff}
+.cartao{background:rgba(0,0,0,.6)}
+/* ao vivo: a live grande num painel e os 3 passos embaixo, lado a lado */
+.av2{grid-template-columns:minmax(0,1fr);gap:0;padding:16px;border-radius:28px;background:var(--painel);border:1px solid var(--linha)}
+.live{min-height:0;aspect-ratio:16/7.2;border-radius:18px;border-color:var(--linha)}
+.passosAV{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:28px 14px 12px}
+.pav{flex-direction:column;gap:12px;padding:0;background:none!important;border:0}
+.pav .n{background:rgba(255,255,255,.08);border-color:var(--linha2)}
+.pav.on .n{background:var(--vermelho);border-color:var(--vermelho);box-shadow:0 0 20px rgba(255,46,77,.5)}
+.pav b{font-size:18px}
+.pav:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--linha)}
+.pav:last-child .ondeAV{margin:0!important}
+.ondeAV span.ok{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+/* pronto pra postar: o celular e as regras num painel só */
+.acab{padding:44px;border-radius:28px;background:var(--painel);border:1px solid var(--linha)}
+.rg{background:rgba(255,255,255,.03);border-color:var(--linha)}
+.rg.on{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32)}
+.rg .mono{color:var(--mut2)}
+/* ferramentas: 2 + 3 cartões, mídia em cima */
+.bento{gap:28px 22px}
+.bx2{background:none;border:0;padding:0;border-radius:0;overflow:visible}
+.bx2:hover{transform:none}
+.bx2 .ic{display:none}
+.bx2 .mini{order:-1;margin:0 0 18px;padding:14px;border-radius:22px;background:var(--painel);border:1px solid var(--linha);min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.bx2 .mini img{border-radius:12px!important}
+.bx2 h3{margin-top:0;font-size:20px}
+.bx2 .pe{padding-top:12px}
+.bento .bx2:last-child{padding:26px;border-radius:22px;background:var(--painel);border:1px solid var(--linha)}
+.bento .bx2:last-child .ic{display:grid}
+.tag{background:rgba(255,46,77,.14)}
+.tag.az{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
+/* pra quem */
+.qm,.qm.big{border-color:var(--linha)}.qm:hover{border-color:rgba(255,255,255,.35)}
+.qm .vai{color:#fff}
+/* planos */
+.pl{background:var(--painel);border-color:var(--linha)}
+.pl .hr{color:var(--mut)}
+/* perguntas: lista com linha, sem caixa */
+.faq{gap:0}
+.fq{background:none;border:0;border-bottom:1px solid var(--linha);border-radius:0}
+.fq button{padding:22px 4px}.fq .rs p{padding:0 4px 22px}
+/* chamada final */
+.fim .bx{background:radial-gradient(600px 300px at 50% 125%,rgba(255,46,77,.4),transparent 70%),linear-gradient(180deg,#1a1b1e,#0b0b0c);border-color:var(--linha)}
+.flut .colar{background:rgba(28,29,32,.92)}
+.rod{border-top-color:var(--linha)}
+@media(max-width:980px){
+  .pista::before,.pista::after{display:none}
+  .quadro{padding:24px 56px}
+  .passosAV{grid-template-columns:minmax(0,1fr);gap:20px}
+  .pav:last-child{flex-direction:column;align-items:flex-start}
+  .acab{padding:24px}
+}
+@media(max-width:640px){
+  .quadro{padding:16px 14px 18px}
+  .sl{display:none}
+  .live{aspect-ratio:4/5}
+  .av2{padding:10px}
+}
+
+/* gaveta do menu no celular */
+.gav{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+.gav.ab{opacity:1;pointer-events:auto}
+.gav .pn{position:absolute;top:0;right:0;bottom:0;width:min(360px,92vw);background:#0b0c0e;border-left:1px solid var(--linha2);overflow-y:auto;padding:18px 18px 28px;transform:translateX(100%);transition:transform .25s}
+.gav.ab .pn{transform:none}
+.gav .tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.gav .fc{width:40px;height:40px;border-radius:10px;border:1px solid var(--linha2);font-size:22px;line-height:1;color:var(--gelo)}
+.gav h5{font:600 10.5px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);margin:18px 0 6px}
+.gav .mi{display:flex;gap:12px;align-items:flex-start;padding:9px 6px;border-radius:10px}
+.gav .pas{display:block;font:500 11px var(--fm);letter-spacing:.04em;color:var(--mut2);margin-top:4px}.gav .mi b{font-size:15px}.gav .mi p{font-size:12.5px}
+.gav .lk{display:block;padding:12px 6px;font-weight:600;font-size:16px;border-top:1px solid var(--linha)}
+.gav .bt{display:block;text-align:center;margin-top:14px}
+body.trava{overflow:hidden}
+</style>
+<style>
+/* planos em vidro */
+#planos{overflow-x:clip}
+.pv{position:relative;margin-top:54px;padding:14px 0 6px}
+.pv .luz{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.pv .luz.a{width:46%;height:70%;left:27%;top:-6%;background:rgba(255,46,77,.5)}
+.pv .luz.b{width:30%;height:52%;left:0;bottom:0;background:rgba(255,255,255,.11)}
+.pv .luz.c{width:32%;height:56%;right:0;top:14%;background:rgba(255,128,64,.2)}
+.pv .planos{position:relative;margin-top:0;gap:20px}
+.pl{position:relative;overflow:hidden;gap:0;border-radius:28px;padding:28px 26px 28px;
+ background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.028) 62%);
+ -webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%);
+ border:1px solid rgba(255,255,255,.14);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 30px 80px rgba(0,0,0,.55);
+ transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+.pl::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110% 55% at 12% -12%,rgba(255,255,255,.2),transparent 58%)}
+.pl>*{position:relative}
+.pl:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28)}
+.pl .tp{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.pl .nm{font:var(--peso) 23px var(--ft);letter-spacing:-.02em}
+.pl .selo{align-self:auto;font:600 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#fff;color:#0c0c0e}
+.pl.top .selo{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.pl .pq{font-size:14.5px;line-height:1.45;color:var(--mut);margin-top:8px;min-height:42px}
+.pl .pr{display:flex;align-items:baseline;gap:6px;margin-top:18px;font:var(--peso) 64px/1 var(--ft);letter-spacing:-.05em}
+.pl .pr i{font:500 20px var(--fx);font-style:normal;letter-spacing:0;color:var(--mut);align-self:flex-start;margin-top:10px}
+.pl .pr small{font:500 15px var(--fx);color:var(--mut);letter-spacing:0}
+.pl .mn{margin-top:18px;padding:13px 15px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);font-size:15.5px;color:var(--gelo)}
+.pl .mn b{font-weight:600;color:#fff}
+.pl .mn span{display:block;margin-top:3px;font-size:13px;color:var(--mut)}
+.pl .mn em{font-style:normal;color:#ff7b8e;font-weight:600}
+.pl .bt{width:100%;margin-top:16px}
+.pl .oq{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2)}
+.pl ul{gap:11px;margin-top:14px}
+.pl li{color:rgba(255,255,255,.78)}
+.pl li b{color:#fff;font-weight:600}
+.pl li.off{color:var(--mut2)}
+.pl li.off span{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.22)}
+.pl li.off::before{background:rgba(255,255,255,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") center/9px no-repeat}
+.pl.dest{background:linear-gradient(180deg,rgba(255,46,77,.34),rgba(255,46,77,.07) 52%,rgba(255,255,255,.03));border-color:rgba(255,96,118,.7);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 0 0 6px rgba(255,46,77,.07),0 40px 120px rgba(255,46,77,.26),0 30px 80px rgba(0,0,0,.5)}
+.pl.dest::before{background:radial-gradient(110% 55% at 12% -12%,rgba(255,255,255,.3),transparent 58%)}
+.pl.dest .mn{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.14)}
+.pl.dest:hover{border-color:rgba(255,130,148,.95)}
+.pl.top{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 62%);border-color:rgba(255,255,255,.3)}
+@media(min-width:901px){.pv{padding-top:30px}.pl.dest{transform:translateY(-16px)}.pl.dest:hover{transform:translateY(-22px)}}
+.gratis{position:relative;max-width:980px;margin:26px auto 0;border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:15px;
+ background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.gratis b{color:#fff;font-weight:600}.gratis span{flex:1 1 420px}
+.cmp{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 80px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-radius:26px}
+.cmp td{border-top-color:rgba(255,255,255,.08)}
+.cmp .d{background:linear-gradient(180deg,rgba(255,46,77,.13),rgba(255,46,77,.06))}
+@media(max-width:900px){.pv .planos{grid-template-columns:1fr}.pl .pq{min-height:0}.pv .luz.a{width:90%;left:5%;height:30%;top:22%}.pv .luz.b,.pv .luz.c{display:none}.pl .pr{font-size:56px}}
+/* planos: cada um com a sua cor e nenhum com destaque fixo; o destaque na cor do plano aparece ao passar o mouse.
+   Opção A: Pro prata (o básico), Plus vermelho KORTZI, Ultra dourado (o que dá vontade). Pra trocar a opção, só mudar esta linha: */
+.planos{--c-plus:#C9CED6;--c-plus2:#8E95A0;--c-pro:#FF5A71;--c-pro2:#E0213F;--c-ultra:#FFD27A;--c-ultra2:#F5B841}
+.pl{--c:var(--c-plus);--c2:var(--c-plus2)}.pl.dest{--c:var(--c-pro);--c2:var(--c-pro2)}.pl.top{--c:var(--c-ultra);--c2:var(--c-ultra2)}
+.pl.dest,.pl.top{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.028) 62%);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 30px 80px rgba(0,0,0,.55)}
+.pl.dest::before{background:radial-gradient(110% 55% at 12% -12%,rgba(255,255,255,.2),transparent 58%)}
+.pl.dest .mn{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.1)}
+.pl:hover,.pl.dest:hover,.pl:focus-within{border-color:color-mix(in srgb,var(--c) 75%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,transparent),rgba(255,255,255,.03) 58%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 6px color-mix(in srgb,var(--c) 8%,transparent),0 30px 90px color-mix(in srgb,var(--c) 22%,transparent)}
+@media(min-width:901px){.pl.dest{transform:none}.pl.dest:hover,.pl:hover{transform:translateY(-6px)}}
+/* parados, os três cartões ficam iguais e neutros (nada de vermelho fixo); com o mouse em cima, o cartão acende inteiro na cor dele:
+   borda, brilho, nome, etiqueta, os ✓ e o botão */
+.pv .luz.a,.pv .luz.c{background:rgba(255,255,255,.06)}
+.pl .nm,.pl.top .nm{color:#fff;transition:color .3s}
+.pl:hover .nm,.pl:focus-within .nm{color:var(--c)}
+.pl.top:hover .nm,.pl.top:focus-within .nm{background:linear-gradient(180deg,var(--c),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pl .selo,.pl.top .selo{background:rgba(255,255,255,.07);color:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.18);transition:background .3s,color .3s,border-color .3s}
+.pl:hover .selo,.pl:focus-within .selo{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.pl .mn em{color:#fff;transition:color .3s}.pl:hover .mn em,.pl:focus-within .mn em{color:var(--c)}
+.pl li:not(.off)::before{background:rgba(255,255,255,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/9px no-repeat;transition:background-color .3s}
+.pl:hover li:not(.off)::before,.pl:focus-within li:not(.off)::before{background-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.pl .bt,.pl .bt.vm,.pl .bt.br,.pl.top .bt{color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:none;transition:background .3s,color .3s,box-shadow .3s,border-color .3s}
+.pl:hover .bt,.pl:focus-within .bt{border-color:transparent;color:#141006;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 60%,#fff),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px color-mix(in srgb,var(--c2) 40%,transparent)}
+.pl.dest:hover .bt,.pl.dest:focus-within .bt{color:#fff}
+@media(prefers-reduced-motion:reduce){.pl{transition:none}}
+</style>
+<style>
+/* prints reais do painel numa janela de app */
+.janela{position:relative;border-radius:16px;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.07) 28%,rgba(255,255,255,.04) 62%,rgba(255,46,77,.55));box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 70px rgba(255,46,77,.1)}
+.janela .jn{border-radius:15px;overflow:hidden;background:#0b0b0d}
+.janela .jb{position:relative;display:flex;align-items:center;gap:10px;height:32px;padding:0 12px;background:linear-gradient(180deg,#1b1c1f,#121315);border-bottom:1px solid rgba(255,255,255,.07)}
+.janela .jd{display:flex;gap:6px}.janela .jd i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16)}.janela .jd i:first-child{background:var(--vermelho);box-shadow:0 0 8px rgba(255,46,77,.7)}
+.janela .ju{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;max-width:56%;padding:4px 12px;border-radius:7px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.06);font:500 11px var(--fm);letter-spacing:.02em;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.janela .ju::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#33d17a;box-shadow:0 0 8px #33d17a}
+.janela .jv{margin-left:auto;font:600 9.5px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mut2)}
+.janela .vid{position:relative;overflow:hidden}
+.janela .vid img{width:100%;display:block}
+.janela .vid::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.07) 50%,transparent 58%);transform:translateX(-110%);animation:varre 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes varre{0%,64%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+.cena .janela{max-width:900px;margin:0 auto}
+.editor .janela{border-radius:14px}
+@media(max-width:980px){.barraEd{gap:4px;padding-bottom:2px;scrollbar-width:none}.barraEd::-webkit-scrollbar{display:none}.barraEd span{flex:0 0 auto;min-width:82px;padding:8px 6px}}
+@media(min-width:641px){.abas{flex-wrap:nowrap}.aba{flex:0 0 auto;white-space:nowrap}}
+.bx2 .mini .janela{box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.bx2 .mini .janela .jb{height:26px}.bx2 .mini .janela .ju{font-size:10px;padding:3px 9px}.bx2 .mini .janela .jv{display:none}
+/* fundo do topo: grade fina que some nas bordas e uma luz vermelha atrás do quadro */
+.topo .grade{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.065) 1px,transparent 1px);background-size:64px 64px;background-position:center -1px;-webkit-mask-image:radial-gradient(ellipse 62% 48% at 50% 28%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse 62% 48% at 50% 28%,#000 20%,transparent 72%);animation:grade 24s linear infinite}
+@keyframes grade{to{background-position:center 63px}}
+.demo::before{content:"";position:absolute;left:12%;right:12%;top:18%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,46,77,.28),transparent);filter:blur(40px);pointer-events:none}
+.quadro{position:relative}
+.quadro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 30%,rgba(255,46,77,.5) 50%,transparent 70%) 0 0/250% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:borda 6s linear infinite;pointer-events:none}
+@keyframes borda{from{background-position:150% 0}to{background-position:-150% 0}}
+@media(max-width:640px){.janela .jb{height:24px;padding:0 9px}.janela .jd i{width:7px;height:7px}.janela .ju{font-size:9.5px;padding:2px 8px;max-width:62%}.janela .jv{display:none}.topo .grade{background-size:44px 44px}}
+@media(prefers-reduced-motion:reduce){.janela .vid::after,.topo .grade,.quadro::before{animation:none}.janela .vid::after{display:none}}
+</style>
+</head>
+<body>
+
+<a class="faixa" href="#planos"><b>Pré-venda aberta:</b> quem assina até 18/12 trava o preço por 12 meses.<span>Ver os planos →</span></a>
+
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="/"><span class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 4v16M18 4l-9 8 9 8"/></svg></span><span>KORT<i>Z</i>I</span></a>
+  <nav class="menu" id="menu">
+    <div data-m><span class="it">Ferramentas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="mega fer"><div><h5>3 ferramentas</h5><div class="mg um" id="mgF"></div></div><div class="lat"><h5>Vem em todas</h5><div class="mg um" id="mgR"></div></div><div class="lat"><h5>Extras</h5><div class="mg um" id="mgX"></div></div></div></div>
+    <div data-m><span class="it">Pra quem é<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="mega peq"><div><h5>Feita pra quem faz vídeo</h5><div class="mg" id="mgQ"></div></div></div></div>
+    <div><a class="it" href="#planos">Planos</a></div>
+    <div><a class="it" href="#tutorial">Como funciona</a></div>
+  </nav>
+  <div class="lados"><a class="ent" href="https://app.kortzi.com.br/#entrar">Entrar</a><a class="bt br" href="https://app.kortzi.com.br/#cadastro">Testar grátis</a><button class="burg" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<div class="gav" id="gav" aria-hidden="true"><div class="pn">
+  <div class="tp"><span class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.14em">MENU</span><button class="fc" id="gavX" aria-label="Fechar">×</button></div>
+  <h5>3 ferramentas</h5><div id="gvF"></div>
+  <h5>Vem em todas</h5><div id="gvR"></div>
+  <h5>Pra quem é</h5><div id="gvQ"></div>
+  <a class="lk" href="#planos">Planos</a><a class="lk" href="#tutorial">Como funciona</a><a class="lk" href="https://app.kortzi.com.br/#entrar">Entrar</a>
+  <a class="bt br" href="https://app.kortzi.com.br/#cadastro">Testar grátis</a>
+</div></div>
+
+<section class="topo" id="topo">
+  <div class="grade" aria-hidden="true"></div><div class="brilho"></div>
+  <div class="w">
+    <h1 class="tt"><span class="l2"><span class="pilv" id="pila"><span>Segundos</span><span class="f">Minutos</span></span>que podem<span class="pilv" id="pilb"><span>aumentar</span><span class="f">decolar</span></span></span><span class="l2 fim"><span class="pre" id="pre">seu</span><span class="pilv" id="pilc"><span data-p="seu">faturamento</span><span class="f" data-p="seu">caixa</span><span class="f" data-p="sua">audiência</span><span class="f" data-p="sua">visibilidade</span></span></span></h1>
+    <p class="sub">Cole o link da live, do podcast ou do YouTube, ou mande os vídeos que você gravou no celular. A KORTZI corta, edita do jeito que você pedir e entrega na vertical, pronto pra postar.</p>
+
+    <div class="quiz" id="quiz">
+      <p class="qPerg tt">Qual vídeo é feito por IA?</p>
+      <p class="qDica">Toque no vídeo que você acha que foi editado pela IA.</p>
+      <div class="qVids">
+        <button class="qOp" data-op="a" aria-label="Vídeo A"><video muted loop playsinline autoplay preload="metadata" poster="img/corte-ela-1.jpg"><source src="vid/quiz-a.mp4" type="video/mp4"></video><span class="qTag">A</span><span class="qSel">Esse é IA</span></button>
+        <button class="qOp" data-op="b" aria-label="Vídeo B"><video muted loop playsinline autoplay preload="metadata" poster="img/corte-live.jpg"><source src="vid/quiz-b.mp4" type="video/mp4"></video><span class="qTag">B</span><span class="qSel">Esse é IA</span></button>
+      </div>
+      <div class="qRes" id="qRes" hidden><b id="qResT">Os dois.</b><span id="qResS">Os dois cortes saíram da KORTZI, sem editor. Agora é a vez do seu vídeo.</span></div>
+    </div>
+    <div class="linhaColar" id="linhaTopo">
+      <div class="colar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><input placeholder="Cole o link da live ou do vídeo" aria-label="Link do vídeo"><a class="bt br" href="https://app.kortzi.com.br/#cadastro">Cortar grátis</a></div>
+      <span class="ou">ou</span><a class="bt cl" href="https://app.kortzi.com.br/#cadastro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Editar com prompt</a>
+    </div>
+
+    <div class="demo"><div class="pista">
+      <button class="sl ant" id="slAnt" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="sl prox" id="slProx" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="quadro" id="quadro">
+        <div class="cena on" data-c="cortes">
+          <div class="cortes">
+            <div class="longo"><img src="img/longo-live.jpg" alt="Live longa de exemplo"><span class="ch">● Ao vivo · 4h12</span><span class="tl"><i style="left:22%"></i><i style="left:41%"></i><i style="left:58%"></i><i style="left:73%"></i><i style="left:88%"></i></span></div>
+            <div class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="verts" id="verts"></div>
+          </div>
+          <div class="rodapeQ"><span class="mono">/ 1 live de <b>4h12</b> → <b>15 cortes</b> · exemplo</span><span class="mono">/ nota média <b>92</b> · postar primeiro: <b>96</b></span></div>
+        </div>
+        <div class="cena" data-c="legendas"><div class="duas"><div class="vert1"><div class="tela"><img src="img/corte-ela-1.jpg" alt="Corte com legenda"></div></div>
+          <div class="txt"><h3 class="tt">Legenda que prende, palavra por palavra.</h3><p>A legenda acompanha a fala e destaca a palavra forte. 9 estilos prontos, com as suas cores.</p><div class="estilos"><span>HYPE</span><span>MARCA-TEXTO</span><span>IMPACTO 3D</span><span>POP</span></div></div></div></div>
+        <div class="cena" data-c="reenq"><div class="rq reenq"><div class="longo"><img src="img/longo-podcast.jpg" alt="Podcast deitado"><span class="caixa"></span></div>
+          <div class="txt"><h3 class="tt" style="font-size:26px">A câmera segue quem fala.</h3><p style="color:var(--mut);margin-top:8px">O vídeo deitado vira vertical e o rosto fica sempre no quadro, até quando duas pessoas conversam.</p></div></div></div>
+        <div class="cena" data-c="projeto"><div class="janela"><div class="jn"><div class="jb"><span class="jd"><i></i><i></i><i></i></span><span class="ju">app.kortzi.com.br/projeto</span><span class="jv">tela real</span></div><div class="vid"><img src="img/painel-projeto.jpg?v=4" alt="Cortes prontos com nota no painel da KORTZI" loading="lazy"></div></div></div></div>
+        <div class="cena" data-c="editor"><div class="janela"><div class="jn"><div class="jb"><span class="jd"><i></i><i></i><i></i></span><span class="ju">app.kortzi.com.br/editor</span><span class="jv">tela real</span></div><div class="vid"><img src="img/painel-editor.jpg?v=4" alt="Tela do Editor com IA" loading="lazy"></div></div></div></div>
+        <div class="cena" data-c="reembalar"><div class="janela"><div class="jn"><div class="jb"><span class="jd"><i></i><i></i><i></i></span><span class="ju">app.kortzi.com.br/reembalar</span><span class="jv">tela real</span></div><div class="vid"><img src="img/painel-reembalar.jpg?v=4" alt="Tela do Reembalar" loading="lazy"></div></div></div></div>
+        <div class="cena" data-c="capa"><div class="janela"><div class="jn"><div class="jb"><span class="jd"><i></i><i></i><i></i></span><span class="ju">app.kortzi.com.br/capa</span><span class="jv">tela real</span></div><div class="vid"><img src="img/painel-capa.jpg?v=4" alt="Tela do Gerador de capa" loading="lazy"></div></div></div></div>
+      </div></div>
+      <div class="abas" id="abas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="prova">
+  <h2>Feita pra quem faz vídeo longo, de qualquer tipo</h2>
+  <div class="fita"><div class="an" id="fita"></div></div>
+  <div class="plats"><span>Twitch</span><span>YouTube</span><span>Kick</span><span>TikTok</span><span>Instagram</span><span>Kwai</span></div>
+  <p class="aviso2">Exemplos ilustrativos · os nomes de cima são tipos de canal, não clientes</p>
+</section>
+
+<section class="sec" id="ia"><div class="w">
+  <div class="cab"><span class="olho mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>IA de corte</span>
+    <h2 class="tt">IA que assiste cada segundo <em>do seu vídeo.</em></h2><p>Ela lê a fala inteira, entende onde está o momento forte e corta com a frase completa. Você não precisa reassistir nada.</p></div>
+  <div class="gr2">
+    <div class="cd"><h3 class="tt">Cortes com IA</h3><p>Escreva o que procurar ou deixe a IA achar sozinha. Cada corte vem com nota de 0 a 100.</p>
+      <div class="vis"><div class="prompt"><span class="mono">O que procurar? (opcional)</span><div class="tx" id="ptx"></div></div>
+        <div class="achados"><div class="vt"><img src="img/corte-live.jpg" alt=""><span class="nt top"><small>NOTA</small><b>96</b></span></div><div class="vt"><img src="img/corte-ela-3.jpg" alt=""><span class="nt"><small>NOTA</small><b>91</b></span></div><div class="vt"><img src="img/corte-ela-2.jpg" alt=""><span class="nt"><small>NOTA</small><b>88</b></span></div></div></div></div>
+    <div class="cd"><h3 class="tt">Câmera no rosto</h3><p>O vídeo deitado vira vertical, com o rosto de quem fala sempre no quadro. Em live de jogo com a câmera num canto, ela vai pra cima e o jogo fica embaixo.</p>
+      <div class="vis reenq"><div class="rq" style="grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr)"><div class="longo"><img src="img/longo-aula.jpg" alt=""><span class="caixa"></span></div><div class="vt" style="animation:none;opacity:1;transform:none"><img src="img/corte-aula.jpg" alt=""></div></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="aovivo"><div class="w">
+  <div class="cab"><span class="olho mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>KORTZI Ao Vivo · no plano Ultra · beta</span>
+    <h2 class="tt">O chat explodiu. <em>O corte já está pronto.</em></h2><p>Enquanto você faz a live na Twitch, a KORTZI acompanha o chat. Quando ele explode, ou quando você ou um moderador digita <b style="color:#ffd24d">!corte</b>, o momento vira corte editado no seu modelo e aparece no painel pra você aprovar.</p></div>
+  <div class="av2">
+    <div class="live" id="live"><img src="img/longo-live.jpg" alt="Live de exemplo"><div class="sel2"><b>● Ao vivo</b><span id="avTempo">2h14</span></div>
+      <div class="chatbox" id="chatbox"></div>
+      <div class="medidor" id="medidor"><span class="rt" id="medRt">Ritmo do chat</span></div></div>
+    <div class="passosAV" id="passosAV">
+      <div class="pav"><span class="n">1</span><div><b>Conecta o canal uma vez</b><p>Liga o Ao Vivo no painel e pronto. Não precisa abrir nada durante a live.</p></div></div>
+      <div class="pav"><span class="n">2</span><div><b>A KORTZI acompanha o chat</b><p>Quando o chat acelera de repente, ou alguém digita !corte, ela marca o momento.</p></div></div>
+      <div class="pav"><span class="n">3</span><div><b>O corte chega editado</b><p>A IA confere o trecho, monta na vertical com legenda e o seu modelo, e ele espera a sua aprovação no painel.</p></div></div>
+      <div class="pav" style="display:block"><b style="font-size:14px;color:var(--mut)">Onde funciona</b><div class="ondeAV" style="margin-top:8px"><span class="ok">Twitch</span><span>Kick: marca os momentos</span><span>Google Meet: reunião gravada vira cortes</span><span>YouTube: vem depois</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="fluxo"><div class="w">
+  <div class="cab"><span class="olho mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>No piloto automático</span>
+    <h2 class="tt">Do link ao post, <em>sem passar a noite editando.</em></h2><p>Você faz o vídeo. A KORTZI cuida do resto, do corte à postagem.</p></div>
+  <div class="fluxo"><div class="passos">
+    <div class="ps"><div class="img"><div class="cartao"><span class="mono">/ link colado</span><b>twitch.tv/videos/229…</b><div class="redes"><span>Twitch</span><span>YouTube</span><span>Kick</span></div></div></div>
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Cola o link</h4><p>Da Twitch, do YouTube, da Kick, do Google Drive ou o arquivo do computador, até 10 GB.</p></div>
+    <div class="conex"><i></i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></b><i></i></div>
+    <div class="ps"><div class="img"><div class="pilha"><img src="img/corte-ela-1.jpg" alt=""><img src="img/corte-ela-3.jpg" alt=""></div></div>
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>A KORTZI corta</h4><p>Gancho, legenda, câmera no rosto e nota em cada corte.</p></div>
+    <div class="conex"><i></i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></b><i></i></div>
+    <div class="ps"><div class="img"><div class="cartao"><span class="mono">/ agendado <span class="tag az" style="margin-left:6px">em breve</span></span><b>Amanhã · 19h</b><div class="redes"><span>TikTok</span><span>Reels</span><span>Shorts</span></div></div></div>
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Posta e agenda</h4><p>Baixe e poste, ou agende direto no painel. As redes estão revisando a KORTZI.</p></div>
+  </div></div>
+</div></section>
+
+<section class="sec" id="editor"><div class="w">
+  <div class="cab"><span class="olho mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Editor</span>
+    <h2 class="tt">Gravou no celular? <em>Escreve como quer e a IA edita.</em></h2><p>Pra creators que gravam vídeo curto: manda os seus vídeos, diz em palavras como quer a edição, escolhe a música e a KORTZI monta o vídeo pronto pra postar.</p></div>
+  <div class="gr2" style="align-items:stretch">
+    <div class="cd"><h3 class="tt">Do jeito que você pedir</h3><p>A IA lê o seu pedido e monta: ordena e corta os trechos, tira as pausas, dá zoom nos momentos fortes, escolhe a legenda e o título.</p>
+      <div class="vis"><div class="prompt"><span class="mono">O que você quer na edição?</span><div class="tx" id="ptx2"></div></div>
+        <div class="fontes" style="justify-content:flex-start;margin-top:14px"><span><i style="--c:#ff2e4d"></i>3 vídeos enviados</span><span><i style="--c:#8fcbfa"></i>música: a sua, volume 15%</span><span><i style="--c:#ffd24d"></i>legenda hype</span><span><i style="--c:#7be0b0"></i>9:16</span></div>
+        <div class="monta"><div class="crus"><span style="background-position:49% 40%"><small>vídeo 1</small></span><span style="background-position:52% 30%;background-size:auto 130%;filter:brightness(.9)"><small>vídeo 2</small></span><span style="background-position:47% 60%;background-size:auto 115%;filter:saturate(.8)"><small>vídeo 3</small></span></div>
+          <div class="seta" style="flex:0 0 auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pronto"><span class="hd">ninguém esperava</span><span class="lg">EU <em>GRITEI</em></span><span class="mu">♪ sua música</span></div></div></div></div>
+    <div class="cd"><h3 class="tt">Com a sua cara</h3><p>A sua música, o seu @ ou a sua logo como marca d'água, e o formato de cada rede. Prefere não escrever nada? Usa o padrão KORTZI.</p>
+      <div class="vis"><div class="estilos" style="margin-top:0"><span>9:16 Reels</span><span style="color:#fff;text-shadow:none">4:5 Feed</span><span>1:1 Quadrado</span><span style="color:#2ee6ff">16:9 YouTube</span></div>
+        <div class="editor" style="margin-top:14px;padding:10px"><div class="janela"><div class="jn"><div class="jb"><span class="jd"><i></i><i></i><i></i></span><span class="ju" id="edUrl">app.kortzi.com.br/editar</span></div><div class="vid"><img id="edImg" src="img/painel-ajuste.jpg?v=4" alt="Tela real do painel"></div></div></div><div class="barraEd" id="barraEd"></div></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="acabamento"><div class="w">
+  <div class="cab"><span class="olho mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3"/></svg>Pronto pra postar</span>
+    <h2 class="tt">A KORTZI confere <em>antes de você postar.</em></h2><p>Os detalhes que fazem um corte parecer amador, ela arruma sozinha. O que não dá pra arrumar, ela avisa no corte.</p></div>
+  <div class="acab">
+    <div class="cel" id="cel"><div class="tl2"><img src="img/longo-podcast.jpg" alt="Corte de podcast de exemplo" style="object-position:34% 50%"><span class="zona"></span><span class="rosto" id="celRosto"></span><div class="botoes"><i></i><i></i><i></i></div><div class="leg" id="celLeg">ISSO <em>MUDOU</em> TUDO</div><div class="alerta">Confira antes de postar: pausa de 1,4 s em 0:33</div></div></div>
+    <div class="regras" id="regras">
+      <div class="rg on" data-r="rosto"><span class="mono">Arruma sozinha</span><b>Legenda longe do rosto</b><p>Se a legenda fosse passar pela boca, ela sobe pra cima da cabeça.</p></div>
+      <div class="rg" data-r="zona"><span class="mono">Arruma sozinha</span><b>Fora dos botões do app</b><p>Frase larga demais vira duas, pra não ficar embaixo dos botões do TikTok e do Reels.</p></div>
+      <div class="rg" data-r="seco"><span class="mono">Arruma sozinha</span><b>Corte seco</b><p>Tira pausa, "então", "tipo", "né" e o pedaço de palavra que sobra no começo e no fim.</p></div>
+      <div class="rg" data-r="curta"><span class="mono">Arruma sozinha</span><b>Versão curta de brinde</b><p>Corte de 45 s ou mais ganha também uma versão de 15 a 30 s no trecho mais forte.</p></div>
+      <div class="rg" data-r="som"><span class="mono">Arruma sozinha</span><b>Som e zoom no tempo certo</b><p>Zoom seco quando a voz sobe, e efeito sonoro baixinho quando o título sai.</p></div>
+      <div class="rg" data-r="aviso"><span class="mono">Avisa</span><b>Confira antes de postar</b><p>Pausa longa, silêncio no fim ou rosto cortado: o aviso aparece no próprio corte.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="ferramentas"><div class="w">
+  <div class="cab"><span class="olho mono">Tudo numa conta</span><h2 class="tt">Depois do corte, <em>tem mais.</em></h2><p>Os mesmos minutos do plano servem pra tudo. A capa não gasta crédito.</p></div>
+  <div class="bento">
+    <div class="bx2 l3"><span class="ic">IC_recicla</span><h3>Reembalar</h3><p>Aquele vídeo que já foi bem volta em versões novas. Você escolhe: <b>trocar só o gancho</b> (5 versões do mesmo corte) ou <b>pegar outro trecho</b> (3 versões, curta, média e o vídeo todo).</p>
+      <div class="mini" style="padding:10px"><div class="janela"><div class="jn"><div class="jb"><span class="jd"><i></i><i></i><i></i></span><span class="ju">app.kortzi.com.br/reembalar</span><span class="jv">tela real</span></div><div class="vid"><img src="img/painel-reembalar.jpg?v=4" alt="Tela do Reembalar no painel" loading="lazy"></div></div></div></div><div class="fontes" style="justify-content:flex-start;margin:14px 0 0"><span><i style="--c:#ff2e4d"></i>TikTok</span><span><i style="--c:#e1306c"></i>Instagram</span><span><i style="--c:#ff0000"></i>YouTube</span><span><i style="--c:#ff7a00"></i>Kwai</span><span><i style="--c:#9146ff"></i>Twitch</span><span><i style="--c:#53fc18"></i>Kick</span><span><i style="--c:#8fcbfa"></i>Google Drive</span></div>
+      <span class="pe"><b>1 crédito por versão</b> · vídeos de até 15 min</span></div>
+    <div class="bx2 l3"><span class="ic">IC_cc</span><h3>Legendas animadas <span class="tag">novo</span></h3><p>Vêm em todo corte, no Editor e no Reembalar. 9 estilos nas cores da sua marca, e a legenda sai sozinha de cima do rosto.</p>
+      <div class="mini estl"><span class="e1">HYPE</span><span class="e2"><i>MARCA</i>-TEXTO</span><span class="e3">IMPACTO 3D</span><span class="e4">POP</span><span class="e5">KARAOKÊ</span><span class="e6">NEON</span><span class="e7">VAZADA</span><span class="e8">CAIXINHA</span><span class="e9">elegante</span></div>
+      <span class="pe">Escolhe uma vez e vale pra todos os cortes</span></div>
+    <div class="bx2"><span class="ic">IC_capa</span><h3>Gerador de capa <span class="tag">novo</span></h3><p>A KORTZI separa os melhores quadros e monta a capa no padrão das que mais recebem clique. Você muda texto, fonte, cores, seta e foto.</p>
+      <div class="mini" style="padding:10px"><div class="janela"><div class="jn"><div class="jb"><span class="jd"><i></i><i></i><i></i></span><span class="ju">app.kortzi.com.br/capa</span><span class="jv">tela real</span></div><div class="vid"><img src="img/painel-capa-mini.jpg?v=4" alt="Gerador de capa: a capa e os modelos prontos" loading="lazy"></div></div></div></div>
+      <span class="pe"><b>Não gasta crédito</b></span></div>
+    <div class="bx2"><span class="ic">IC_agente</span><h3>Treine sua IA <span class="tag">novo</span></h3><p>Converse 2 minutos e ela aprende o seu canal: o que é um bom momento, o seu tom, as suas cores. Cada 👍 e 👎 que você dá nos cortes ensina mais.</p>
+      <div class="mini"><div class="bolha ia"><small>SUA IA</small>O que não pode faltar num corte seu?</div><div class="bolha eu" style="margin-top:8px">Quando o chat zoa o meu time</div></div>
+      <span class="pe">Se pular, ele corta no padrão</span></div>
+    <div class="bx2"><span class="ic">IC_mcp</span><h3>Use pela sua IA <span class="tag">novo</span></h3><p>Conecte a KORTZI no app da sua IA e peça em palavras. Ela faz o pedido por você.</p>
+      <div class="mini"><div class="bolha eu">Corta minha live de ontem</div><div class="bolha ia"><small>SUA IA · KORTZI</small>Pedido feito. Te aviso quando os cortes ficarem prontos.</div><div class="apps"><span>Claude</span><span>ChatGPT</span><span>Cursor</span></div></div>
+      <span class="pe">Pedido pela IA vale <b>1,5x</b> em créditos</span></div>
+    <div class="bx2 l3" style="grid-column:span 6;flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap"><span class="ic">IC_presente</span><div style="flex:1;min-width:240px"><h3 style="margin-top:0">Indique e ganhe</h3><p style="color:var(--mut);font-size:14.5px;margin-top:4px">Quem cria conta pelo seu link ganha 60 minutos a mais, além dos 60 grátis. E a cada mês que essa pessoa pagar um plano, você ganha 30% dos créditos do plano dela, por 12 meses.</p></div><a class="bt cl" href="https://app.kortzi.com.br/#cadastro">Pegar o meu link</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="quem"><div class="w">
+  <div class="cab"><span class="olho mono">Pra quem é</span><h2 class="tt">Vídeo longo ou curto, <em>tem um jeito pra você.</em></h2><p>Quem grava curto edita pelo prompt. Quem faz vídeo longo corta: a IA muda o que procura conforme o tipo, jogada e reação na live, opinião forte no podcast, a frase que levanta a igreja na pregação.</p></div>
+  <div class="quem" id="quemG"></div>
+</div></section>
+
+<section class="sec" id="tutorial"><div class="w">
+  <div class="cab"><span class="olho mono">Como funciona</span><h2 class="tt">O painel por dentro, <em>em 1 minuto.</em></h2></div>
+  <div style="max-width:960px;margin:40px auto 0;border-radius:24px;padding:10px;background:linear-gradient(160deg,#1a2230,#0b0f16);box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)"><video id="tv" controls playsinline preload="none" style="display:block;width:100%;border-radius:16px;background:#000"></video></div>
+</div></section>
+
+<section class="sec" id="planos"><div class="w">
+  <div class="cab"><span class="olho mono">Planos · 1 crédito = 1 minuto de vídeo</span><h2 class="tt">Editor cobra <em>por corte.</em></h2><p>Na KORTZI, R$ 99 cortam 1.200 minutos de vídeo por mês. Live, podcast, aula ou pregação: o minuto custa o mesmo. Quanto maior o plano, mais barato sai o minuto e mais coisa vem junto.</p></div>
+  <div class="pv"><i class="luz a"></i><i class="luz b"></i><i class="luz c"></i>
+    <div class="planos" id="planosG"></div>
+  </div>
+  <div class="gratis"><span><b>Quer testar antes?</b> A conta grátis vem com 60 minutos pra usar em Cortes com IA e Editor com IA. Sem cartão.</span><a class="bt cl" href="https://app.kortzi.com.br/#cadastro">Criar conta grátis</a></div>
+  <p class="conta">Pix ou cartão, em real · sem fidelidade · 7 dias pra desistir</p>
+  <div class="cmp"><table>
+    <thead><tr><th>O que vem em cada plano</th><th>Pro<small>R$ 49</small></th><th class="d">Plus<small>R$ 99</small></th><th>Ultra<small>R$ 199</small></th></tr></thead>
+    <tbody id="cmpB"></tbody></table>
+    <p class="cmpn">Começou e ficou pequeno? Dá pra comprar minutos avulsos ou subir de plano no painel.</p></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w">
+  <div class="cab"><h2 class="tt">Tem perguntas?</h2></div>
+  <div class="faq" id="faqG"></div>
+</div></section>
+
+<section class="fim"><div class="bx">
+  <h2 class="tt">Os primeiros 60 minutos são por nossa conta.</h2><p>Sem cartão. Corte o seu último vídeo e veja o resultado.</p>
+  <div class="colar" id="colarFim"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><input placeholder="Cole o link do seu vídeo" aria-label="Link do vídeo"><a class="bt vm" href="https://app.kortzi.com.br/#cadastro">Cortar grátis</a></div>
+</div></section>
+
+<footer class="rod"><div class="w g">
+  <div><a class="logo" href="/"><span class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 4v16M18 4l-9 8 9 8"/></svg></span><span>KORT<i>Z</i>I</span></a><p class="ass">Feita no Brasil. Cortes com IA pra quem faz vídeo longo. Pix ou cartão, em real.</p></div>
+  <div><h6>Ferramentas</h6><a href="#ia">Cortes com IA</a><a href="#editor">Editor com IA</a><a href="#ferramentas">Reembalar</a><a href="#ferramentas">Legendas animadas</a><a href="#ferramentas">Treine sua IA</a><a href="#aovivo">KORTZI Ao Vivo</a><a href="#ferramentas">Use pela sua IA</a></div>
+  <div><h6>Pra quem é</h6><a href="#editor">Creators</a><a href="/streamer">Streamers</a><a href="/podcast">Podcasts</a><a href="/youtube">Canais do YouTube</a><a href="#quem">Professores</a><a href="/musica">Artistas e clipes</a><a href="/igreja">Igrejas</a></div>
+  <div><h6>KORTZI</h6><a href="#planos">Planos</a><a href="#tutorial">Como funciona</a><a href="#faq">Perguntas</a></div>
+  <div><h6>Conta</h6><a href="https://app.kortzi.com.br/#entrar">Entrar</a><a href="https://app.kortzi.com.br/#cadastro">Criar conta</a><a href="/termos">Termos de uso</a><a href="/privacidade">Privacidade</a></div>
+</div></footer>
+
+<div class="flut" id="flut"><div class="colar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><input placeholder="Cole o link do seu vídeo" aria-label="Link do vídeo"><a class="bt br" href="https://app.kortzi.com.br/#cadastro">Cortar grátis</a></div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var IC={tesoura:'M3 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12',cc:'M3 5h18v14H3zM10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3',crop:'M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2',lapis:'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z',
+ camadas:'M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',recicla:'M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15',marca:'M12 2a10 10 0 1 0 0 20c1 0 2-1 1.5-2.5S14 17 15.5 17H18a4 4 0 0 0 4-4c0-6-4.5-11-10-11zM7 11h.01M10 7h.01M15 7h.01',
+ nota:'M3 3v18h18M7 15l4-4 3 3 6-6',agenda:'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4',img:'M3 3h18v18H3zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 0 0 0 3M21 15l-5-5L5 21',capa:'M2 5h20v14H2zM10 9l5 3-5 3z',audio:'M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3',
+ dub:'M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6',xml:'M16 18l6-6-6-6M8 6l-6 6 6 6',equipe:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8a4 4 0 0 0 0-8M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',api:'M4 6h16M4 12h16M4 18h10',mcp:'M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z',
+ cel:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',agente:'M12 8V4H8M4 8h16v12H4zM2 14h2M20 14h2M9 13v2M15 13v2',check:'M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3',presente:'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z',chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+ live:'M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2',mic:'M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v4',yt:'M2 5h20v14H2zM10 9l5 3-5 3z',nota2:'M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6a3 3 0 0 0 0 6M18 19a3 3 0 1 0 0-6a3 3 0 0 0 0 6',aula:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',igreja:'M12 2v6M9 5h6M5 22V12l7-4 7 4v10M10 22v-5h4v5'};
+function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+IC[k]+'"/></svg>'}
+
+
+/* mega menu */
+var FER=[['tesoura','Cortes com IA','Vídeo longo vira até 15 cortes prontos, com nota de 0 a 100','#ia','Live, podcast, aula, culto'],
+ ['lapis','Editor com IA','Manda os seus vídeos e escreve como quer: a IA edita','#editor','Pra quem grava curto'],
+ ['recicla','Reembalar','O vídeo que já foi bem volta em versões novas: outro gancho ou outro trecho','#ferramentas','Vídeo que já bombou']];
+var REC=[['cc','Legendas animadas','9 estilos, do Hype ao Marca-texto, nas suas cores','#ferramentas',3],['crop','Câmera no rosto','O deitado vira vertical seguindo quem fala','#ia'],
+ ['check','Pronto pra postar','Ela confere cada corte antes de entregar','#acabamento'],['agente','Treine sua IA','Sua marca e os 👍 👎 ensinam o seu jeito','#ferramentas',3],
+ ['agenda','Postagem e agenda','TikTok, Reels e Shorts direto do painel','#fluxo',1],['capa','Gerador de capa','A capa que recebe clique, sem gastar crédito','#ferramentas']];
+var EXT=[['live','KORTZI Ao Vivo','O chat explodiu na live, o corte já sai','#aovivo',2],['mcp','Use pela sua IA','Peça os cortes pelo Claude, ChatGPT ou Cursor','#ferramentas'],['presente','Indique e ganhe','Créditos todo mês por quem você trouxer','#ferramentas']];
+var TAG={1:'<span class="tag az">em breve</span>',2:'<span class="tag az">beta</span>',3:'<span class="tag">novo</span>'};
+function mi(f,pas){return '<a class="mi" href="'+f[3]+'"><span class="ic">'+svg(f[0])+'</span><span><b>'+f[1]+(TAG[f[4]]||'')+'</b><p>'+f[2]+'</p>'+(pas?'<span class="pas">'+f[4]+'</span>':'')+'</span></a>'}
+$('mgF').innerHTML=FER.map(function(f){return mi(f,1)}).join('');$('mgR').innerHTML=REC.map(function(f){return mi(f)}).join('');$('mgX').innerHTML=EXT.map(function(f){return mi(f)}).join('');
+
+var QUEM=[['cel','Creators','Grava no celular, manda os vídeos, escreve como quer a edição e a IA monta, com a sua música e a sua legenda','corte-2','#editor'],['live','Streamers','A jogada e a reação, com a câmera em cima e o jogo embaixo','corte-live','/streamer'],['mic','Podcasts','A opinião forte e a história completa','corte-podcast','/podcast'],['yt','Canais do YouTube','O trecho que se sustenta sozinho','corte-youtube','/youtube'],
+ ['nota2','Artistas e clipes','O refrão cortado no tempo da batida','corte-clipe','/musica'],['aula','Professores e cursos','A explicação que destrava','corte-aula','#quem'],['igreja','Igrejas','A frase que levanta a igreja','corte-pregacao','/igreja']];
+$('mgQ').innerHTML=QUEM.map(function(q){return '<a class="mi" href="'+q[4]+'"><span class="ic">'+svg(q[0])+'</span><span><b>'+q[1]+'</b><p>'+q[2]+'</p></span></a>'}).join('');
+$('gvF').innerHTML=$('mgF').innerHTML;$('gvR').innerHTML=REC.concat(EXT).map(function(f){return mi(f)}).join('');$('gvQ').innerHTML=$('mgQ').innerHTML;
+function gav(a){$('gav').classList.toggle('ab',a);$('gav').setAttribute('aria-hidden',!a);document.body.classList.toggle('trava',a)}
+document.querySelector('.burg').addEventListener('click',function(){gav(true)});$('gavX').addEventListener('click',function(){gav(false)});
+$('gav').addEventListener('click',function(e){if(e.target===this||e.target.closest('a'))gav(false)});
+document.querySelectorAll('[data-m]').forEach(function(m){var t;m.addEventListener('mouseenter',function(){clearTimeout(t);document.querySelectorAll('[data-m]').forEach(function(o){o.classList.toggle('ab',o===m)})});
+  m.addEventListener('mouseleave',function(){t=setTimeout(function(){m.classList.remove('ab')},160)});m.querySelector('.it').addEventListener('click',function(){m.classList.toggle('ab')})});
+addEventListener('scroll',function(){$('nav').classList.toggle('sol',scrollY>10)},{passive:true});
+
+/* palavra que troca no título */
+(function(){var L=[];
+ function pil(id,pre){var p=$(id),s=[].slice.call(p.children),i=0;
+  function larg(){var fs=parseFloat(getComputedStyle(p).fontSize);p.style.width=(s[i].offsetWidth+fs*.68)+'px'}
+  function prox(){s[i].classList.add('f');i=(i+1)%s.length;s[i].classList.remove('f');larg();
+   if(pre){var t=s[i].dataset.p;if(t&&t!==pre.textContent){pre.style.opacity=0;setTimeout(function(){pre.textContent=t;pre.style.opacity=1},220)}}}
+  L.push(larg);return prox}
+ var a=pil('pila'),b=pil('pilb'),c=pil('pilc',$('pre'));
+ function todos(){L.forEach(function(f){f()})}
+ document.fonts.ready.then(todos);addEventListener('resize',todos);window.__larg=todos;
+ setInterval(c,2700);setTimeout(function(){setInterval(a,2700)},900);setTimeout(function(){setInterval(b,2700)},1800)})();
+
+/* quadro de demonstração com abas */
+var V=[['corte-ela-1',96,1],['corte-ela-3',94],['corte-live',92],['corte-ela-2',91],['corte-youtube',89]];
+$('verts').innerHTML=V.map(function(v,i){return '<div class="vt" style="animation-delay:'+(i*.09)+'s"><img src="img/'+v[0]+'.jpg" alt=""><span class="nt'+(v[2]?' top':'')+'"><small>NOTA</small><b>'+v[1]+'</b></span></div>'}).join('');
+var AB=[['cortes','tesoura','Cortes com IA'],['projeto','nota','Nota do corte'],['editor','lapis','Editor com IA'],['reembalar','recicla','Reembalar'],['capa','capa','Capa'],['legendas','cc','Legendas'],['reenq','crop','Câmera no rosto']];
+$('abas').innerHTML=AB.map(function(a,i){return '<button class="aba'+(i?'':' on')+'" data-c="'+a[0]+'">'+svg(a[1])+a[2]+'<span class="pr"></span></button>'}).join('');
+var abas=[].slice.call($('abas').children),cenas=[].slice.call(document.querySelectorAll('#quadro .cena')),atual=0,auto=true,t0=performance.now(),DUR=6000;
+function vai(i){atual=i;abas.forEach(function(a,k){a.classList.toggle('on',k===i);a.querySelector('.pr').style.width='0'});var c=AB[i][0];cenas.forEach(function(s){s.classList.toggle('on',s.dataset.c===c)});
+  if(c==='cortes'){var v=$('verts');v.innerHTML=v.innerHTML}t0=performance.now();var a=abas[i];if(a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}
+$('abas').addEventListener('click',function(e){var b=e.target.closest('.aba');if(!b)return;auto=false;vai(abas.indexOf(b))});
+$('slAnt').addEventListener('click',function(){auto=false;vai((atual+AB.length-1)%AB.length)});$('slProx').addEventListener('click',function(){auto=false;vai((atual+1)%AB.length)});
+(function q(t){requestAnimationFrame(q);if(!auto)return;var k=(t-t0)/DUR;if(k>=1){vai((atual+1)%AB.length);return}abas[atual].querySelector('.pr').style.width=(k*100)+'%'})(performance.now());
+
+/* faixa de canais (tipos de canal, não clientes) */
+var PF=[['corte-ela-1','Streamer de jogos','Live'],['corte-podcast','Podcast de entrevista','Podcast'],['corte-aula','Professora de física','Aula'],['corte-pregacao','Igreja','Pregação'],['corte-clipe','Rapper','Clipe'],['corte-youtube','Canal de vlog','YouTube'],['corte-live','Streamer de FPS','Live'],['corte-ela-2','Live de conversa','Live']];
+var h=PF.map(function(p){return '<div class="pf"><span class="av" style="background-image:url(img/'+p[0]+'.jpg)"></span><b>'+p[1]+'</b><small>'+p[2]+'</small></div>'}).join('');$('fita').innerHTML=h+h;
+
+/* prompt que se escreve sozinho */
+(function(){var F=['o momento em que o chat explodiu','a jogada que virou a partida','quando ela não segurou o riso'],fi=0,ci=0,apaga=false,el=$('ptx');
+ setInterval(function(){var f=F[fi];if(!apaga){ci++;if(ci>f.length+18)apaga=true}else{ci-=2;if(ci<=0){apaga=false;ci=0;fi=(fi+1)%F.length}}el.innerHTML=f.slice(0,Math.min(ci,f.length))+'<i></i>'},55)})();
+
+/* barra do editor */
+var ED=[['cc','Ajustar o corte','painel-ajuste.jpg','editar'],['lapis','Editar com prompt','painel-editor.jpg','editor'],['nota','Cortes com nota','painel-projeto.jpg','projeto'],['recicla','Reembalar','painel-reembalar.jpg','reembalar'],['capa','Capa','painel-capa.jpg','capa'],['agenda','Postar','painel-postagem.jpg','postagem']];
+$('barraEd').innerHTML=ED.map(function(e,i){return '<span class="'+(i?'':'on')+'" data-i="'+i+'">'+svg(e[0])+e[1]+'</span>'}).join('');
+ED.forEach(function(e){new Image().src='img/'+e[2]+'?v=4'});
+var edI=0,edAuto=true;function edVai(i){edI=i;[].forEach.call($('barraEd').children,function(c,k){c.classList.toggle('on',k===i)});$('edImg').src='img/'+ED[i][2]+'?v=4';$('edUrl').textContent='app.kortzi.com.br/'+ED[i][3];var b=$('barraEd'),c=b.children[i];if(b.scrollWidth>b.clientWidth)b.scrollTo({left:c.offsetLeft-b.offsetLeft-12,behavior:'smooth'})}
+function edPega(e){var s=e.target.closest('span[data-i]');if(!s)return;edAuto=false;edVai(+s.dataset.i)}
+$('barraEd').addEventListener('mouseover',edPega);$('barraEd').addEventListener('click',edPega);
+setInterval(function(){if(edAuto&&!document.hidden)edVai((edI+1)%ED.length)},3800);
+$('barraEd').addEventListener('click',function(e){var s=e.target.closest('span[data-i]');if(s)s.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))});
+
+/* pra quem */
+$('quemG').innerHTML=QUEM.map(function(q,i){return '<a class="qm'+(i?'':' big')+'" href="'+(q[4]==='#quem'?'https://app.kortzi.com.br/#cadastro':q[4])+'"><img src="img/'+q[3]+'.jpg" alt=""><b>'+q[1]+(i?'':' <span class="tag" style="vertical-align:4px">novo</span>')+'</b><p>'+q[2]+'</p><span class="vai">'+(i?'Cortar o meu →':'Editar o meu →')+'</span></a>'}).join('');
+
+/* ícones das ferramentas em grade */
+document.querySelectorAll('.bx2 .ic').forEach(function(e){var k=e.textContent.replace('IC_','');if(IC[k])e.innerHTML=svg(k)});
+
+/* pedido que se escreve sozinho no editor */
+(function(){var F=['junta os 3 vídeos, começa pela parte em que eu grito','tira as pausas e coloca legenda amarela embaixo','headline "ninguém esperava" e a minha música baixinha'],fi=0,ci=0,apaga=false,el=$('ptx2');
+ setInterval(function(){var f=F[fi];if(!apaga){ci++;if(ci>f.length+22)apaga=true}else{ci-=2;if(ci<=0){apaga=false;ci=0;fi=(fi+1)%F.length}}el.innerHTML=f.slice(0,Math.min(ci,f.length))+'<i></i>'},50)})();
+
+/* ao vivo: chat e medidor (exemplo) */
+(function(){var cb=$('chatbox'),md=$('medidor'),rt=$('medRt'),ps=[].slice.call(document.querySelectorAll('#passosAV .pav')).slice(0,3),N=34,bar=[],k=0,fase=0;
+ for(var i=0;i<N;i++){var b=document.createElement('i');b.style.height='12%';md.appendChild(b);bar.push(b)}
+ var NM=[['joao_fps','#9ad0ff'],['bia.live','#ff8ad8'],['mod_kael','#7be0b0'],['xande','#ffd24d'],['lu_gamer','#c3a6ff'],['rafa77','#ff9a62']],
+  CALMO=['boa noite','gg','qual o rank?','kkk','salve','essa build é boa'],QUENTE=['KKKKKKKK','NÃO ACREDITO','CLIPA ISSO','QUE JOGADA','MDS','AAAAAA','INSANO'];
+ function msg(t,c){var n=NM[Math.floor(Math.random()*NM.length)],p=document.createElement('p');if(c)p.className='cmd';p.innerHTML='<b style="color:'+n[1]+'">'+n[0]+'</b>'+t;cb.appendChild(p);while(cb.children.length>12)cb.removeChild(cb.firstChild)}
+ function marca(n){ps.forEach(function(p,j){p.classList.toggle('on',j===n)})}
+ setInterval(function(){k++;var c=k%60,quente=c>=24&&c<36;
+  bar.push(bar.shift());var b=bar[N-1];md.appendChild(b);b.style.height=(quente?55+Math.random()*40:8+Math.random()*22)+'%';b.className=quente?'q':'';
+  if(quente||Math.random()<.35)msg(quente?QUENTE[Math.floor(Math.random()*QUENTE.length)]:CALMO[Math.floor(Math.random()*CALMO.length)]);
+  if(c===30)msg('!corte',1);
+  rt.textContent=quente?'Chat explodiu · cortando':(c>=36&&c<48?'Corte pronto no painel':'Ritmo do chat');rt.className='rt'+(quente||c>=36&&c<48?' q':'');
+  marca(c<24?0:c<36?1:c<48?2:0)},260)})();
+
+/* pronto pra postar: o celular mostra cada regra */
+(function(){var cel=$('cel'),leg=$('celLeg'),ro=$('celRosto'),rs=[].slice.call(document.querySelectorAll('#regras .rg')),i=0,auto=true,TM=[];function depois(f,ms){TM.push(setTimeout(f,ms))}
+ var EST={rosto:function(){leg.style.top='31%';ro.style.cssText='left:30%;top:17%;width:40%;height:24%';depois(function(){leg.style.top='7%'},900);cel.className='cel mostra';leg.innerHTML='ISSO <em>MUDOU</em> TUDO'},
+  zona:function(){cel.className='cel mostra';ro.style.cssText='opacity:0';leg.style.top='66%';leg.style.right='-14%';leg.innerHTML='ESSA FOI A MELHOR <em>DECISÃO</em>';depois(function(){leg.style.right='16%';leg.innerHTML='ESSA FOI A<br>MELHOR <em>DECISÃO</em>'},900)},
+  seco:function(){cel.className='cel';leg.style.top='66%';leg.innerHTML='<s style="opacity:.55">ENTÃO, TIPO…</s>';depois(function(){leg.innerHTML='EU <em>LARGUEI</em> TUDO'},900)},
+  curta:function(){cel.className='cel';leg.style.top='66%';leg.innerHTML='VERSÃO DE <em>22 S</em>'},
+  som:function(){cel.className='cel';leg.style.top='66%';leg.innerHTML='<em>BOOM</em>';cel.querySelector('img').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1.12)'}],{duration:900,fill:'forwards'})},
+  aviso:function(){cel.className='cel alertando';leg.style.top='66%';leg.innerHTML='ISSO <em>MUDOU</em> TUDO'}};
+ function vai(n){TM.forEach(clearTimeout);TM=[];i=n;rs.forEach(function(r,j){r.classList.toggle('on',j===n)});leg.style.right='8%';cel.querySelector('img').getAnimations().forEach(function(a){a.cancel()});EST[rs[n].dataset.r]()}
+ $('regras').addEventListener('click',function(e){var r=e.target.closest('.rg');if(!r)return;auto=false;vai(rs.indexOf(r))});
+ vai(0);setInterval(function(){if(auto)vai((i+1)%rs.length)},3600)})();
+
+/* planos: as mesmas linhas nos três cartões; o que o plano não tem aparece apagado. [no Pro, no Plus, no Ultra]; '=' repete o da esquerda; null = não tem */
+var PL=[
+ ['As 3 ferramentas: Cortes, Editor e Reembalar','=','='],
+ ['Legendas animadas, câmera no rosto e capa','=','='],
+ ['Treine sua IA: os cortes saem do seu jeito','=','='],
+ ['Minuto que sobrou vale por <b>60 dias</b>','=','Minuto que sobrou vale por <b>90 dias</b>'],
+ ['Cortes guardados por <b>30 dias</b>','Cortes guardados por <b>60 dias</b>','Cortes guardados por <b>90 dias</b>'],
+ [null,'<b>Postagem e agenda</b> nas redes, direto do painel','='],
+ [null,'Seus cortes <b>na frente</b> quando a fila enche','Seus cortes <b>na frente de todos</b> os planos'],
+ [null,null,'<b>KORTZI Ao Vivo:</b> o corte sai enquanto a live acontece']];
+var PF=['','','','','','Postagem e agenda nas redes','Prioridade na fila','KORTZI Ao Vivo'];
+var P=[['Pro','49','300','R$ 0,16 o minuto','Pra quem grava ou faz live algumas vezes por semana.','',''],
+ ['Plus','99','1.200','R$ 0,08 o minuto','Pra quem posta todo dia e quer o painel postando sozinho.','dest','Recomendado','4x mais minutos pelo dobro'],
+ ['Ultra','199','3.000','R$ 0,07 o minuto','Pra quem faz live todo dia, igreja, escola e canal grande.','top','Tudo incluso','10x os minutos do Pro']];
+$('planosG').innerHTML=P.map(function(p,i){
+ var li=PL.map(function(l,k){var t=l[i];if(t==='=')t=l[i-1]==='='?l[i-2]:l[i-1];
+   return t?'<li>'+t+'</li>':'<li class="off"><span>'+PF[k]+'</span></li>'}).join('');
+ return '<article class="pl '+p[5]+'"><div class="tp"><span class="nm">'+p[0]+'</span>'+(p[6]?'<span class="selo">'+p[6]+'</span>':'')+'</div><p class="pq">'+p[4]+'</p>'+
+  '<div class="pr"><i>R$</i>'+p[1]+'<small>/mês</small></div>'+
+  '<div class="mn"><b>'+p[2]+' minutos</b> por mês<span>'+p[3]+(p[7]?' · <em>'+p[7]+'</em>':'')+'</span></div>'+
+  '<a class="bt '+(p[5]==='dest'?'vm':p[5]==='top'?'br':'cl')+'" href="https://app.kortzi.com.br/#cadastro">Assinar o '+p[0]+'</a>'+
+  '<div class="oq mono">O que vem</div><ul>'+li+'</ul></article>'}).join('');
+var PT=[['Minutos de vídeo por mês',['300','<b>1.200</b>','<b>3.000</b>']],
+ ['Quanto sai o minuto',['R$ 0,16','R$ 0,08','<b>R$ 0,07</b>']],
+ ['Cortes com IA, Editor com IA e Reembalar',['✓','✓','✓']],
+ ['Legendas animadas (9 estilos) e câmera no rosto',['✓','✓','✓']],
+ ['Treine sua IA e gerador de capa',['✓','✓','✓']],
+ ['Minuto que sobrou continua valendo por',['60 dias','60 dias','<b>90 dias</b>']],
+ ['Cortes prontos guardados por',['30 dias','<b>60 dias</b>','<b>90 dias</b>']],
+ ['Postagem e agenda nas redes',['não','✓','✓']],
+ ['Lugar na fila quando ela enche',['Normal','Na frente','<b>Na frente de todos</b>']],
+ ['KORTZI Ao Vivo: corte durante a live',['não','não','✓']]];
+$('cmpB').innerHTML=PT.map(function(r){return '<tr><td>'+r[0]+'</td>'+r[1].map(function(v,i){var c=(i===1?'d ':'')+(v==='✓'?'s':v==='não'?'n':'');return '<td'+(c.trim()?' class="'+c.trim()+'"':'')+'>'+v+'</td>'}).join('')+'</tr>'}).join('');
+
+/* perguntas */
+var FQ=[['Como a KORTZI funciona?','Você cola o link do vídeo ou envia o arquivo. A IA transcreve a fala, acha os momentos fortes e monta cada corte na vertical, com gancho, legenda, a câmera no rosto e uma nota de 0 a 100.'],
+ ['Que vídeos eu posso mandar?','Live, podcast, vídeo do YouTube, clipe de música, aula, pregação e reunião. Pode colar o link da Twitch, do YouTube, da Kick ou do Google Drive, ou enviar o arquivo do computador, até 10 GB.'],
+ ['Eu gravo vídeo curto. A KORTZI serve pra mim?','Serve. No Editor você manda os seus vídeos, escreve como quer a edição e a IA monta: corta, tira as pausas, dá zoom, põe legenda, título e a sua música. Sai em 9:16, 4:5, 1:1 ou 16:9.'],
+ ['Tem legenda?','Sim. Todo corte já sai com legenda, e você escolhe entre 9 estilos (Hype, Marca-texto, Impacto 3D, Pop, Karaokê, Neon, Vazada, Caixinha e Elegante), com as suas cores. Ela fica longe do rosto e fora dos botões do app. Dá pra trocar o título e mostrar o @ do seu canal.'],
+ ['Como funciona o KORTZI Ao Vivo?','Você conecta a Twitch uma vez. Durante a live, quando o chat explode ou alguém digita !corte, o momento vira corte e aparece no painel pra você aprovar. Na Kick a KORTZI marca os momentos, e no Google Meet a reunião gravada vira cortes quando termina. Faz parte do plano Ultra e está em beta.'],
+ ['Dá pra usar pelo Claude ou pelo ChatGPT?','Dá. No app da sua IA, adicione a KORTZI como conector personalizado (MCP) e entre com a sua conta. Aí é só pedir, tipo "corta minha live de ontem". Pedido feito pela IA usa 1,5x os créditos.'],
+ ['É grátis?','Os primeiros 60 minutos de vídeo são grátis, sem cartão. Depois, os planos começam em R$ 49 por mês, sem fidelidade.'],
+ ['Como eu pago?','Pix ou cartão, em real. E se não gostar, você tem 7 dias pra desistir e receber o valor de volta.']];
+$('faqG').innerHTML=FQ.map(function(f){return '<div class="fq"><button>'+f[0]+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="rs"><div><p>'+f[1]+'</p></div></div></div>'}).join('');
+$('faqG').addEventListener('click',function(e){var b=e.target.closest('button');if(b)b.parentNode.classList.toggle('ab')});
+
+/* tutorial */
+var tv=$('tv'),f=matchMedia('(max-width:640px)').matches?'9x16':'16x9';tv.poster='img/tutorial-'+f+'.jpg?v=3';tv.src='img/tutorial-'+f+'.mp4?v=3';if(f==='9x16')tv.parentNode.style.maxWidth='360px';
+
+document.querySelectorAll('.colar input').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')location.href='https://app.kortzi.com.br/#cadastro'})});
+/* barra flutuante: aparece depois do topo, some na chamada final */
+var flut=$('flut'),topo=$('topo'),fim=$('colarFim');
+addEventListener('scroll',function(){var a=topo.getBoundingClientRect().bottom<80,b=fim.getBoundingClientRect().top<innerHeight;flut.classList.toggle('on',a&&!b)},{passive:true});
+
+
+})();
+</script>
+<script>
+/* quiz do topo. QUIZ_RESPOSTA: 'ambos' (os dois são KORTZI), 'a' ou 'b' */
+(function(){var QUIZ_RESPOSTA='ambos';
+ var q=document.getElementById('quiz');if(!q)return;var res=document.getElementById('qRes'),t=document.getElementById('qResT'),s=document.getElementById('qResS'),lt=document.getElementById('linhaTopo');
+ q.querySelectorAll('.qOp').forEach(function(b){b.addEventListener('click',function(){if(q.classList.contains('fim'))return;var op=b.dataset.op;q.classList.add('fim');
+  if(QUIZ_RESPOSTA==='ambos'){t.textContent='Os dois.';s.textContent='Os dois cortes saíram da KORTZI, sem editor. Agora é a vez do seu vídeo.'}
+  else{var ok=op===QUIZ_RESPOSTA;t.textContent=ok?'Acertou.':'Errou. Era o outro.';s.textContent=ok?'Esse saiu da KORTZI. Agora é a vez do seu vídeo.':'Nem deu pra notar a diferença. Agora é a vez do seu vídeo.';q.querySelector('.qOp[data-op="'+(QUIZ_RESPOSTA==='a'?'b':'a')+'"]').classList.add('nIA')}
+  res.hidden=false;(window.dataLayer=window.dataLayer||[]).push({event:'quiz_ia',escolha:op,resposta:QUIZ_RESPOSTA});
+  if(lt){lt.classList.remove('pulsa');void lt.offsetWidth;lt.classList.add('pulsa')}})})})();
+</script>
+</body>
+</html>
