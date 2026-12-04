@@ -444,6 +444,21 @@ body.gamer .logo{font-family:"Tektur"}
 .qRes b{font-family:var(--ft);font-size:clamp(28px,3.2vw,42px);letter-spacing:var(--esp)}
 .qRes span{color:var(--mut);font-size:17px}
 @keyframes qIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qNav{display:none}
+@media(max-width:640px){
+ .quiz{margin-top:28px}
+ .qVids{justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:20px -24px 0;padding:6px 11vw 10px}
+ .qVids::-webkit-scrollbar{display:none}
+ .qOp{flex:0 0 78vw;width:78vw;scroll-snap-align:center;border-radius:22px;transition:transform .3s,opacity .3s}
+ .qOp:not(.vis){transform:scale(.92);opacity:.55}
+ .qOp:hover{transform:none}.qOp:not(.vis):hover{transform:scale(.92)}
+ .qBt{width:38px;height:38px}.qBt svg{width:16px;height:16px}.qCtl{top:12px;right:12px;gap:8px}.qTag{top:12px;left:12px;width:34px;height:34px;font-size:15px}
+ .qVoto{left:14px;right:14px;bottom:14px;padding:15px 0;font-size:16px}
+ .qNav{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;color:var(--mut2);font-size:13px}
+ .qNav i{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.25);transition:width .25s,background .25s}
+ .qNav i.on{width:22px;background:#fff}.qNav span{margin-left:8px}
+ .quiz.fim .qNav span{display:none}
+}
 #linhaTopo{margin-top:34px;gap:14px;max-width:1000px}
 #linhaTopo .colar{max-width:680px;padding:8px}
 #linhaTopo .colar .ic{width:46px}#linhaTopo .colar .ic svg{width:22px;height:22px}
@@ -700,6 +715,7 @@ body.trava{overflow:hidden}
         <div class="qOp" data-op="a"><video muted loop playsinline autoplay preload="metadata" poster="img/corte-ela-1.jpg"><source src="vid/quiz-a.mp4" type="video/mp4"></video><span class="qTag">A</span><span class="qCtl"><button class="qBt qPausa" aria-label="Pausar"><svg class="iPa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="iPl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button><button class="qBt qSom" aria-label="Ativar som"><svg class="iMu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="iSo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button></span><button class="qVoto">Esse é IA</button></div>
         <div class="qOp" data-op="b"><video muted loop playsinline autoplay preload="metadata" poster="img/corte-live.jpg"><source src="vid/quiz-b.mp4" type="video/mp4"></video><span class="qTag">B</span><span class="qCtl"><button class="qBt qPausa" aria-label="Pausar"><svg class="iPa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="iPl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button><button class="qBt qSom" aria-label="Ativar som"><svg class="iMu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="iSo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button></span><button class="qVoto">Esse é IA</button></div>
       </div>
+      <div class="qNav" aria-hidden="true"><i class="on"></i><i></i><span>Arraste pro lado e compare</span></div>
       <div class="qRes" id="qRes" hidden><b id="qResT">Os dois.</b><span id="qResS">Os dois cortes saíram da KORTZI, sem editor. Agora é a vez do seu vídeo.</span></div>
     </div>
     <div class="linhaColar" id="linhaTopo">
@@ -1061,6 +1077,23 @@ addEventListener('scroll',function(){var a=topo.getBoundingClientRect().bottom<8
    q.querySelectorAll('.qVoto').forEach(function(o){o.textContent='Feito por IA'});res.hidden=false;
    (window.dataLayer=window.dataLayer||[]).push({event:'quiz_ia',escolha:c.dataset.op});
    if(lt){lt.classList.remove('pulsa');void lt.offsetWidth;lt.classList.add('pulsa')}})})})();
+</script>
+<script>
+/* celular: quiz vira carrossel de arrastar, só o vídeo visível toca, e mostra o B sozinho uma vez */
+(function(){var mq=matchMedia('(max-width:640px)');var q=document.getElementById('quiz');if(!q)return;
+ var tr=q.querySelector('.qVids'),cs=[].slice.call(q.querySelectorAll('.qOp')),dots=q.querySelectorAll('.qNav i'),mexeu=false;
+ function marca(){var r=tr.getBoundingClientRect(),m=r.left+r.width/2,best=0,bd=1e9;cs.forEach(function(c,i){var b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-m);if(d<bd){bd=d;best=i}});
+  cs.forEach(function(c,i){var v=c.querySelector('video'),pa=c.querySelector('.qPausa');c.classList.toggle('vis',i===best);dots[i]&&dots[i].classList.toggle('on',i===best);
+   if(!mq.matches)return;if(i===best){if(v.paused&&!pa.classList.contains('p'))v.play()}else if(!v.paused){v.pause()}})}
+ var t;tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(marca,60)},{passive:true});
+ tr.addEventListener('touchstart',function(){mexeu=true},{passive:true});
+ function ir(i){var c=cs[i];tr.scrollTo({left:c.offsetLeft-(tr.clientWidth-c.clientWidth)/2,behavior:'smooth'})}
+ cs.forEach(function(c,i){c.querySelector('.qTag').addEventListener('click',function(){ir(i)})});
+ dots.forEach(function(d,i){d.style.cursor='pointer'});
+ function ini(){if(!mq.matches){cs.forEach(function(c){c.classList.add('vis');var v=c.querySelector('video');if(v.paused&&!c.querySelector('.qPausa').classList.contains('p'))v.play()});return}
+  ir(0);marca();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();setTimeout(function(){if(!mexeu&&!q.classList.contains('fim')){ir(1);setTimeout(function(){if(!mexeu)ir(0)},2200)}},3000)}},{threshold:.6});io.observe(tr)}
+ cs.forEach(function(c,i){c.querySelector('.qVoto').addEventListener('click',function(){if(!mq.matches)return;setTimeout(function(){ir(i?0:1);setTimeout(function(){ir(i)},1600)},700)})});
+ ini();mq.addEventListener('change',ini)})();
 </script>
 </body>
 </html>
