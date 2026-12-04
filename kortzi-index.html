@@ -439,10 +439,30 @@ body.gamer .logo{font-family:"Tektur"}
 .qVoto:hover{box-shadow:0 0 0 4px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.45)}.qVoto:active{transform:scale(.97)}
 .quiz.fim .qOp{transform:none;border-color:var(--vermelho);box-shadow:0 0 0 3px rgba(255,46,77,.4),0 30px 80px rgba(0,0,0,.6)}
 .quiz.fim .qVoto{background:var(--vermelho);color:#fff;cursor:default;pointer-events:none}
-.qRes[hidden]{display:none!important}
-.qRes{margin-top:22px;display:flex;flex-direction:column;gap:6px;animation:qIn .35s ease}
-.qRes b{font-family:var(--ft);font-size:clamp(28px,3.2vw,42px);letter-spacing:var(--esp)}
-.qRes span{color:var(--mut);font-size:17px}
+.qMais{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.qOpc{padding:14px 26px;border-radius:999px;font-size:16px;font-weight:600;cursor:pointer;border:1px solid var(--linha2);background:rgba(255,255,255,.05);transition:background .2s,border-color .2s,transform .15s}
+.qOpc:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}.qOpc:active{transform:scale(.97)}
+.quiz.fim .qOpc{pointer-events:none;opacity:.5}.quiz.fim .qOpc.esc{opacity:1;border-color:#fff;background:rgba(255,255,255,.12)}
+.quiz.fim .qOp.esc .qVoto{box-shadow:0 0 0 3px #fff}
+.qMod[hidden]{display:none!important}
+.qMod{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px}
+.qFundo{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);animation:qF .25s ease}
+.qCaixa{position:relative;width:min(460px,100%);max-height:calc(100vh - 40px);overflow:auto;text-align:center;padding:34px 30px 24px;border-radius:26px;background:linear-gradient(180deg,#1d1e21,#111214);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 80px rgba(255,46,77,.15);animation:qIn .3s ease}
+.qX{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--mut);background:rgba(255,255,255,.06)}.qX:hover{color:#fff;background:rgba(255,255,255,.12)}.qX svg{width:16px;height:16px}
+.qSelo{display:inline-block;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,46,77,.16);color:#ff7a8e;border:1px solid rgba(255,46,77,.4)}
+.qSelo.ok{background:rgba(83,252,24,.12);color:#8dff6a;border-color:rgba(83,252,24,.4)}
+.qCaixa h3{font-size:clamp(26px,3vw,34px);margin-top:14px;text-wrap:balance}
+.qMini{display:flex;justify-content:center;gap:12px;margin-top:20px}
+.qMini span{position:relative;width:92px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2px solid var(--vermelho);box-shadow:0 0 0 3px rgba(255,46,77,.25)}
+.qMini img{width:100%;height:100%;object-fit:cover}
+.qMini i{position:absolute;top:6px;right:6px;padding:2px 8px;border-radius:999px;font:700 11px var(--fm);font-style:normal;background:var(--vermelho);color:#fff}
+.qCaixa p{margin-top:18px;color:var(--mut);font-size:16px}
+.qCta{display:flex;width:100%;margin-top:22px;padding:17px 20px;font-size:17px;border-radius:999px}
+.qCaixa small{display:block;margin-top:10px;color:var(--mut2);font-size:13px}
+.qDe{margin-top:14px;padding:8px;font-size:14.5px;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.qDe:hover{color:#fff}
+@keyframes qF{from{opacity:0}}
+body.qTrava{overflow:hidden}
+@media(max-width:640px){.qMais{gap:8px;margin-top:12px}.qOpc{flex:1;padding:14px 8px;font-size:15px}.qCaixa{padding:30px 20px 20px;border-radius:22px}.qMini span{width:80px}}
 @keyframes qIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .qNav{display:none}
 @media(max-width:640px){
@@ -716,7 +736,7 @@ body.trava{overflow:hidden}
         <div class="qOp" data-op="b"><video muted loop playsinline autoplay preload="metadata" poster="img/corte-live.jpg"><source src="vid/quiz-b.mp4" type="video/mp4"></video><span class="qTag">B</span><span class="qCtl"><button class="qBt qPausa" aria-label="Pausar"><svg class="iPa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="iPl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button><button class="qBt qSom" aria-label="Ativar som"><svg class="iMu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="iSo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button></span><button class="qVoto">Esse é IA</button></div>
       </div>
       <div class="qNav" aria-hidden="true"><i class="on"></i><i></i><span>Arraste pro lado e compare</span></div>
-      <div class="qRes" id="qRes" hidden><b id="qResT">Os dois.</b><span id="qResS">Os dois cortes saíram da KORTZI, sem editor. Agora é a vez do seu vídeo.</span></div>
+      <div class="qMais"><button class="qOpc" data-op="ambos">Os dois são IA</button><button class="qOpc" data-op="nenhum">Nenhum dos dois</button></div>
     </div>
     <div class="linhaColar" id="linhaTopo">
       <div class="colar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><input placeholder="Cole o link do seu vídeo" aria-label="Link do vídeo"><a class="bt br" href="https://app.kortzi.com.br/#cadastro">Cortar grátis</a></div>
@@ -747,6 +767,17 @@ body.trava{overflow:hidden}
     </div>
   </div>
 </section>
+
+<div class="qMod" id="qMod" hidden role="dialog" aria-modal="true" aria-labelledby="qModT"><div class="qFundo" data-fecha></div>
+  <div class="qCaixa"><button class="qX" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <span class="qSelo" id="qModSelo">Você acertou</span>
+    <h3 class="tt" id="qModT">Os dois foram feitos pela IA.</h3>
+    <div class="qMini"><span><img src="img/corte-ela-1.jpg" alt=""><i>IA</i></span><span><img src="img/corte-live.jpg" alt=""><i>IA</i></span></div>
+    <p id="qModS">Nenhum editor tocou nesses cortes. A KORTZI achou o momento, cortou, colocou legenda e entregou na vertical.</p>
+    <a class="bt vm qCta" id="qCta" href="https://app.kortzi.com.br/#cadastro">Criar minha conta grátis</a>
+    <small>60 minutos grátis · sem cartão</small>
+    <button class="qDe" data-fecha>Ver os vídeos de novo</button>
+  </div></div>
 
 <section class="prova">
   <h2>Feita pra quem faz vídeo longo, de qualquer tipo</h2>
@@ -1067,16 +1098,29 @@ addEventListener('scroll',function(){var a=topo.getBoundingClientRect().bottom<8
 </script>
 <script>
 /* quiz do topo: vídeos em loop, com pausar e som. Qualquer escolha revela: os dois são KORTZI */
-(function(){var q=document.getElementById('quiz');if(!q)return;var res=document.getElementById('qRes'),lt=document.getElementById('linhaTopo');
+(function(){var q=document.getElementById('quiz');if(!q)return;var lt=document.getElementById('linhaTopo');
  q.querySelectorAll('.qOp').forEach(function(c){var v=c.querySelector('video'),pa=c.querySelector('.qPausa'),so=c.querySelector('.qSom');
   function tg(){if(v.paused){v.play();pa.classList.remove('p');pa.setAttribute('aria-label','Pausar')}else{v.pause();pa.classList.add('p');pa.setAttribute('aria-label','Tocar')}}
   pa.addEventListener('click',tg);v.addEventListener('click',tg);
   so.addEventListener('click',function(){var liga=v.muted;q.querySelectorAll('video').forEach(function(o){o.muted=true});q.querySelectorAll('.qSom').forEach(function(o){o.classList.remove('on');o.setAttribute('aria-label','Ativar som')});
    if(liga){v.muted=false;if(v.paused)tg();so.classList.add('on');so.setAttribute('aria-label','Tirar som')}});
-  c.querySelector('.qVoto').addEventListener('click',function(){if(q.classList.contains('fim'))return;q.classList.add('fim');
-   q.querySelectorAll('.qVoto').forEach(function(o){o.textContent='Feito por IA'});res.hidden=false;
-   (window.dataLayer=window.dataLayer||[]).push({event:'quiz_ia',escolha:c.dataset.op});
-   if(lt){lt.classList.remove('pulsa');void lt.offsetWidth;lt.classList.add('pulsa')}})})})();
+  c.querySelector('.qVoto').addEventListener('click',function(){responde(c.dataset.op,c)})});
+ q.querySelectorAll('.qOpc').forEach(function(o){o.addEventListener('click',function(){responde(o.dataset.op,o)})});
+ var md=document.getElementById('qMod'),TX={
+  ambos:['Você acertou','Os dois foram feitos pela IA.','Nenhum editor tocou nesses cortes. A KORTZI achou o momento, cortou, colocou legenda e entregou na vertical.',1],
+  nenhum:['Te pegamos','Os dois foram feitos pela IA.','Você achou que era trabalho de editor. Foi a KORTZI que achou o momento, cortou, colocou legenda e entregou na vertical.',0],
+  a:['Quase','O B também é IA. Os dois são.','Não teve editor em nenhum. A KORTZI achou o momento, cortou, colocou legenda e entregou na vertical.',0],
+  b:['Quase','O A também é IA. Os dois são.','Não teve editor em nenhum. A KORTZI achou o momento, cortou, colocou legenda e entregou na vertical.',0]};
+ function abre(op){var t=TX[op];var se=document.getElementById('qModSelo');se.textContent=t[0];se.classList.toggle('ok',!!t[3]);document.getElementById('qModT').textContent=t[1];document.getElementById('qModS').textContent=t[2];
+  md.hidden=false;document.body.classList.add('qTrava');setTimeout(function(){document.getElementById('qCta').focus()},50)}
+ function fecha(){md.hidden=true;document.body.classList.remove('qTrava');if(lt){lt.classList.remove('pulsa');void lt.offsetWidth;lt.classList.add('pulsa')}document.dispatchEvent(new Event('quizFechou'))}
+ md.querySelectorAll('[data-fecha]').forEach(function(x){x.addEventListener('click',fecha)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!md.hidden)fecha()});
+ document.getElementById('qCta').addEventListener('click',function(){(window.dataLayer=window.dataLayer||[]).push({event:'quiz_ia_cta'})});
+ function responde(op,el){if(q.classList.contains('fim')){abre(op);return}q.classList.add('fim');el.classList.add('esc');
+  q.querySelectorAll('.qVoto').forEach(function(o){o.textContent='Feito por IA'});
+  (window.dataLayer=window.dataLayer||[]).push({event:'quiz_ia',escolha:op});setTimeout(function(){abre(op)},350)}
+})();
 </script>
 <script>
 /* celular: quiz vira carrossel de arrastar, só o vídeo visível toca, e mostra o B sozinho uma vez */
@@ -1092,7 +1136,7 @@ addEventListener('scroll',function(){var a=topo.getBoundingClientRect().bottom<8
  dots.forEach(function(d,i){d.style.cursor='pointer'});
  function ini(){if(!mq.matches){cs.forEach(function(c){c.classList.add('vis');var v=c.querySelector('video');if(v.paused&&!c.querySelector('.qPausa').classList.contains('p'))v.play()});return}
   ir(0);marca();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();setTimeout(function(){if(!mexeu&&!q.classList.contains('fim')){ir(1);setTimeout(function(){if(!mexeu)ir(0)},2200)}},3000)}},{threshold:.6});io.observe(tr)}
- cs.forEach(function(c,i){c.querySelector('.qVoto').addEventListener('click',function(){if(!mq.matches)return;setTimeout(function(){ir(i?0:1);setTimeout(function(){ir(i)},1600)},700)})});
+ document.addEventListener('quizFechou',function(){if(!mq.matches)return;mexeu=true;var v=cs.findIndex(function(c){return c.classList.contains('vis')});setTimeout(function(){ir(v?0:1);setTimeout(function(){ir(v)},1500)},300)});
  ini();mq.addEventListener('change',ini)})();
 </script>
 </body>
