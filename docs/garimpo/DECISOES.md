@@ -75,7 +75,7 @@
 | Origem dos cupons (por oferta, cupom padrão fixo, ou ambos) | 00BABY | Decidir |
 | Comprar username no Fragment e vincular ao bot (confirmado 2026-11-30: Fragment é o caminho dos emojis) | 00BABY | Executando: carteira TON → fragment.com → vincular ao @Descontou_ai |
 | Aplicar lições do benchmark ao template (rodapé WhatsApp/urgência, ~1 post/h com curadoria) | Parte pensante → 00BABY valida | Propor template v2 após Fragment |
-| Escolher visual do carrossel: A (achados), B (encarte) ou C (claro + sorteio, https://claude.ai/artifact/3RW4wUwakE1K8rjQWAm6Di) | 00BABY | Escolher |
+| Escolher visual do carrossel: A (achados), B (encarte) ou C (claro + sorteio, https://claude.ai/artifact/3RW4wUwakE1K8rjQWAm6Di) ou C-3D (pasta `carrossel/c-3d`, https://claude.ai/artifact/QUCKZdVq2XxYpnoNTNTdDR — recomendado) | 00BABY | Escolher |
 | Sorteio R$ 1.000 (estar no grupo + convidar 1 amigo): exige autorização SPA/MF (Lei 5.768/71) ou formato alternativo | 00BABY | Decidir caminho legal antes de publicar o slide 6 |
 | Rastreio de convites (link de convite pessoal por membro via bot do Telegram) | Parte pensante | Especificar após decisão do sorteio |
 | Automação "Comenta GRUPO" → direct com link do grupo (D18) | Parte pensante → 00BABY valida | Propor ferramenta (ex.: ManyChat) e custo |
