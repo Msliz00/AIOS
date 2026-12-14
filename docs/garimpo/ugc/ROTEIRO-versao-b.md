@@ -95,6 +95,6 @@ As legendas são alinhadas pelas pausas da sua fala. Por isso, **respire meio se
 | Fala 5 | Card de preço "De R$ X" contando até "R$ Y" + selo de desconto |
 | Fala 6 | Enquete "👍 VALE / 👎 NÃO VALE" (gera comentário) |
 | Fala 7 | Tecla "Comenta GRUPO" |
-| Fim (+12 s) | "É assim que chega no grupo" (mockup do Telegram com o seu produto) + "Comenta GRUPO" |
+| Fim (+12 s) | "É assim que chega no grupo" (mockup do Telegram com o seu produto) + "Comenta GRUPO" (sem menção ao sorteio) |
 
 Arquivos: `ugc/edicao/<produto>.json` (falas, gancho, preço, enquete), `ugc/template-ugc.html` (camada visual), `ugc/montar.py` (monta tudo), `ugc/alinhar.py` (legendas), `ugc/trilha.py` (trilha original).
