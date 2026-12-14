@@ -64,7 +64,7 @@ def ding():
 def boom():
     n=int(.9*SR);t=np.arange(n)/SR;f=40+80*np.exp(-t*10);return (np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*4)).astype(np.float32)*1.1
 W=whoosh()
-add(sfx,boom(),0.0); add(sfx,pop(),0.5); add(sfx,ding(),2.1)
+add(sfx,boom(),0.0); add(sfx,pop(),0.5); add(sfx,ding(),2.45)
 for s in starts[1:]: add(sfx,W,s-.4)
 for i,s in enumerate(starts[2:6]):
     d=durs[2+i];P0=min(d*.3,2.0); add(sfx,pop(),s+.45); add(sfx,ding(),s+P0+1.2)
