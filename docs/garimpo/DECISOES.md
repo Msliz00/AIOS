@@ -34,6 +34,7 @@
 | D15 | 2026-11-30 | **Preço PIX/cartão vem do próprio ML**: 💰 = preço à vista; 💳 = total parcelado (ex.: 10x 189,90 = 1.899). | Pendência do preço PIX resolvida pelo dado, sem regra manual. |
 | D16 | 2026-11-30 | **Aprovação pelas duas vias**: botões ✅/❌ no Telegram privado **e** fila no painel web. | Ordem: Telegram primeiro (E5a), painel depois (E5b). |
 | D17 | 2026-11-30 | **Título resumido em 1 linha** (até 40 caracteres, corta na 1ª vírgula/traço e na palavra). Original guardado em `titulo_original`. | Ex.: "Kérastase Nutritive Masquintense Máscara". |
+| D18 | 2026-12-14 | **Formato único para a página do grupo nas redes: carrossel "Achados do dia" + "Comenta GRUPO"** (capa-gancho, 1 produto por slide com preço PIX e % OFF, slide final de CTA; link do grupo enviado no direct). | Benchmark 2026-12-14: pedido de comentário multiplica engajamento; redes servem de funil para o grupo. |
 
 ## Roteiro do bot (etapa por etapa)
 | # | Etapa | Dono | Status |
@@ -72,6 +73,6 @@
 | Origem dos cupons (por oferta, cupom padrão fixo, ou ambos) | 00BABY | Decidir |
 | Comprar username no Fragment e vincular ao bot (confirmado 2026-11-30: Fragment é o caminho dos emojis) | 00BABY | Executando: carteira TON → fragment.com → vincular ao @Descontou_ai |
 | Aplicar lições do benchmark ao template (rodapé WhatsApp/urgência, ~1 post/h com curadoria) | Parte pensante → 00BABY valida | Propor template v2 após Fragment |
-| Funil de redes sociais (Instagram/TikTok com "Comenta QUERO" → grupo) | 00BABY | Decidir se entra no roteiro após E6 |
+| Automação "Comenta GRUPO" → direct com link do grupo (D18) | Parte pensante → 00BABY valida | Propor ferramenta (ex.: ManyChat) e custo |
 | Supabase pausando por inatividade (free) | 00BABY | Decidir: manter ping diário (cron) ou upgrade Pro quando o bot rodar 24/7 |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |
