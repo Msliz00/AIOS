@@ -58,6 +58,8 @@
 - `pesquisa/redes-sociais-2026-12-14.json` — top posts Instagram (#achadinhosshopee, #promocao, perfis Pechinchou/Bench) e TikTok (#achadinhos etc.) via Apify (função `apify-run`, ~US$ 0,40). Achado: nas redes o engajamento vem de "Comenta PALAVRA" → link no direct/bio, sem preço no feed; redes são funil para grupo (Pechinchou: "o ouro é no WhatsApp"; Bench: "Comenta GRUPO"). TikTok: contas pequenas viralizam com vídeo curto de produto.
 - Infra: `t.me` liberado na rede do ambiente da sessão para leitura das páginas públicas t.me/s/<canal>. Supabase `sem-pino` pausou de novo por inatividade (plano free, 7 dias) e travou em COMING_UP > 40 min na reativação.
 
+- `carrossel/` — exemplo do formato D18 com 4 ofertas reais do ML (14/12): `carrossel-template.html` (6 slides 1080×1350, fotos entram em base64) + PNGs. Página: https://claude.ai/artifact/LKDt6iXXAFA15YYqym454p. Infra: `http2.mlstatic.com` liberado na rede do ambiente; funções `ml-imagem` e `apify-run` (mode deals).
+
 ## Specs
 - `SPEC-bot-ofertas.md` — bot de envio de ofertas (rascunho)
 
