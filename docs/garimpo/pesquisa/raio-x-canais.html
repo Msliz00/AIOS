@@ -1,0 +1,143 @@
+<title>Raio-X canais de ofertas</title>
+<meta name="claude:search" content="Pesquisa dos maiores canais brasileiros de ofertas no Telegram, com posts reais renderizados como mensagens do Telegram. Mostra um gráfico de frequência de postagem contra alcance por post, uma tabela comparativa e as lições para o formato do canal próprio. Parece um benchmark ou raio-x de concorrentes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: benchmark de concorrentes para decidir formato
+   IDEA o mural de recortes de um analista: posts reais colados lado a lado, com a régua de números em cima
+   PICTURE dispersão grande: posts por hora (log) x alcance por post (% da base), bolha = inscritos
+   COLOUR stone #e7e4df, black, brick #c8371e, white panels; telegram night bubbles nos recortes
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT título + achado em cima, gráfico largo e tabela ao lado no laptop; no celular empilha; depois mural de posts e lições */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#efebe6);--mute:light-dark(#5d574f,#a39c92);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cfc9c1,#3a352f);--acc:light-dark(#c8371e,#ff6a4d);--tg:#17212b;--tgb:#182533;--tgink:#f5f5f5;--tglink:#6ab3f3;--tgmute:#7d8b99}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.lede{font-size:18px;max-width:68ch;margin:0 0 6px}
+.src{color:var(--mute);font-size:13px;margin:0}
+.top{display:grid;gap:20px;margin-top:24px}
+@media(min-width:1180px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px}
+.panel h3{margin:0 0 4px;font-size:17px}
+.panel p.cap{margin:0 0 8px;color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:7px 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n,th.n{text-align:right}
+tr.hi td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.bar{display:inline-block;height:8px;background:var(--acc);border-radius:2px;vertical-align:middle;margin-right:6px}
+.wall{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:20px}
+.ch{background:var(--tg);border-radius:10px;padding:14px 12px 16px;color:var(--tgink)}
+.ch.ours{outline:3px solid var(--acc)}
+.chh{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.chh b{display:block;font-size:15px;line-height:1.2}
+.chh span{font-size:13px;color:var(--tgmute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{font-size:12px;background:#24303c;color:#c9d4de;border-radius:20px;padding:2px 9px}
+.tag.on{background:var(--acc);color:#fff}
+.msg{background:var(--tgb);border-radius:12px 12px 12px 4px;overflow:hidden;margin-top:10px;font-size:14.5px;line-height:1.42}
+.ph{height:120px;background:repeating-linear-gradient(135deg,#22303d 0 10px,#1e2a36 10px 20px);display:grid;place-items:center;color:var(--tgmute);font-size:13px}
+.tx{padding:8px 11px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tx a{color:var(--tglink);text-decoration:none}
+.tx code{background:#0f1720;border-radius:4px;padding:0 4px;font-family:ui-monospace,monospace;font-size:13px}
+.meta{text-align:right;font-size:12px;color:var(--tgmute);padding:0 11px 7px}
+.kb{display:grid;gap:4px;padding:4px}
+.kb div{background:#2b5278;border-radius:6px;text-align:center;padding:8px;font-size:14px;font-weight:500}
+.les{display:grid;gap:16px;margin-top:18px}
+@media(min-width:760px){.les{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.les .panel b{display:block;font-size:17px;margin-bottom:4px}
+.les .panel p{margin:0}
+.verdict{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin-top:22px;font-size:17px;max-width:78ch}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{min-height:320px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Quem posta menos, entrega mais por post</h1>
+  <p class="lede">Raio-X de 10 canais de ofertas no Telegram, lidos em 14/12/2026 (últimos 20 posts de cada). Os 4 de maior alcance (3,5% a 5% da base por post) postam no máximo 3 vezes por hora, três deles menos de 1. O que dispara 30 posts por hora não chega a 0,5%.</p>
+  <p class="src">Fonte: páginas públicas t.me/s/&lt;canal&gt;. Alcance = mediana de visualizações por post ÷ inscritos. Fotos dos posts aparecem como espaço reservado: o CDN de imagens do Telegram ficou bloqueado na coleta. Atenção: o @promobit da amostra não é o canal oficial do Promobit (é "OFERTAS PC GAMER").</p>
+  <div class="top">
+    <div class="panel">
+      <h3>Frequência x alcance por post</h3>
+      <p class="cap">Cada bolha é um canal; tamanho = inscritos. Eixo horizontal em escala log.</p>
+      <div class="fig" id="sc"></div>
+    </div>
+    <div class="panel">
+      <h3>Comparativo</h3>
+      <p class="cap">Contagem sobre os posts de oferta da amostra (com preço).</p>
+      <div class="scroll"><table id="tb"></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Os posts, como aparecem no Telegram</h2>
+  <p class="lede">Dois posts reais por canal, texto na íntegra. O primeiro cartão é o nosso modelo atual, para comparar.</p>
+  <div class="wall" id="wall"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>O que levar para o DESCONTOU, AÍ?</h2>
+  <div class="les" id="les"></div>
+  <p class="verdict"><b>Recomendação:</b> manter o modelo com PIX e cartão, adicionar ao final uma linha de urgência e um link para o WhatsApp, limitar a cerca de 1 post por hora com curadoria e testar no POVO os botões "PRODUTO AQUI📌" e "CUPOM AQUI🎟️". Nenhum concorrente grande usa botão de cupom; isso é diferencial.</p>
+</div></section>
+
+<script>
+{
+const D=[{"u": "xetdaspromocoes", "t": "xet das promoções 📢", "subs": 137000.0, "subsTxt": "137K", "perH": 8.2, "views": 1820, "offers": 19, "cup": 10, "pix": 6, "strike": 0, "btn": 0, "posts": [{"text": "NOVOS CUPONS SHOPEE TECH\n\n🎟️ R$ 100 OFF em R$ 999\nhttps://s.shopee.com.br/7pvZRDDmOx\n\n🎟️ R$ 50 OFF em R$ 450\nhttps://s.shopee.com.br/8Krq28BwfD\n🔥1👏1👌1", "date": "2026-12-14T03:00:23+00:00", "views": "995", "buttons": [], "photo": true}, {"text": "NOVO CUPOM MERCADO LIVRE\n\nUse o Cupom: `4EMELI` 🎟️\nR$ 40 OFF em R$ 199\n\nAtive aqui e pesquise pelo produto desejado: https://mercadolivre.com/sec/2bw3uP4\n👏1🤯1👌1", "date": "2026-12-14T03:00:30+00:00", "views": "1.07K", "buttons": [], "photo": true}]}, {"u": "BenchPromos", "t": "Bench Promos - Cupons e Promoções", "subs": 116000.0, "subsTxt": "116K", "perH": 0.7, "views": 5795, "offers": 19, "cup": 18, "pix": 1, "strike": 0, "btn": 0, "posts": [{"text": "⭐️ PREÇO HISTÓRICO! ⭐️\n\n🔥 Teclado Magnético Com Fio ATK Gear RS6 Ultra+, Ice Blade Pro - White Shadow Warrior - R$ 639,99 🔥 #anúncio\n\n🎟 Cupom: `DINGOBELLS`\n💸 R$ 639,99 (Com Cupom)\n💸 R$ 752,93 (Parcelado em 12x)\n\n🔗 https://benchpromos.com.br/promocao/teclado-magnetico-com-fio-atk-gear-rs6-ultra-ice-blade-pro--white-shadow-warrior/cmxlbm2xp02ekqr078gqmgqrn\n❤4", "date": "2026-12-13T04:05:23+00:00", "views": "6.38K", "buttons": [], "photo": true}, {"text": "🔥 Fones de ouvido Bluetooth Anker Soundcore P20i - Branco - R$ 84,00 🔥 #anúncio\n\n🎟 Cupom: `Resgate os cupons do anúncio`\n💸 R$ 84,00 (Com Cupom)\n💸 R$ 90,00 (Parcelado em 7x)\n\n🔗 https://benchpromos.com.br/promocao/fones-de-ouvido-bluetooth-anker-soundcore-p20i--branco/cmxm0p5rs02jmqk07jej32udi\n\n🔸 Apenas assinantes Prime.\n❤1", "date": "2026-12-13T15:47:37+00:00", "views": "4.68K", "buttons": [], "photo": true}]}, {"u": "pechinchou", "t": "[CANAL] Pechinchou Promoções", "subs": 67900.0, "subsTxt": "67.9K", "perH": 3.4, "views": 911, "offers": 20, "cup": 8, "pix": 17, "strike": 0, "btn": 0, "posts": [{"text": "**20 SACHÊS DE CARNE AO MOLHO 🍲 Para Satisfazer Seu Gatinho 🐱**\n\n•⁠  Pack Ração Úmida Whiskas Sachê Carne Ao Molho Para Gatos Adultos - Leve 20 Pague 16\n\n🔥 **R$ 39,90** À vista\n\n**Achado Amazon 👇🏻**\n🛒 https://pechin.co/105444\n\n**Receba promos como essa ⬇️**\n✅ https://pechin.co/whatsapp", "date": "2026-12-14T01:31:17+00:00", "views": "586", "buttons": [], "photo": true}, {"text": "**LANÇAMENTO DA SAMSUNG! 🆕 6.000Mah de BATERIA 😱**\n\n•⁠  Smartphone Samsung Galaxy A08 128gb, 4gb Ram, 6.000mah, 6,7\" - Azul Escuro\n\n🔥 **R$ 856,38**\n\n**Achado Amazon 👇🏻**\n🛒 https://pechin.co/154874\n\n**Receba promos como essa ⬇️**\n✅ https://pechin.co/whatsapp\n❤2", "date": "2026-12-14T01:32:25+00:00", "views": "587", "buttons": [], "photo": true}]}, {"u": "pelandobr", "t": "Pelando Promoções", "subs": 54400.0, "subsTxt": "54.4K", "perH": 6.5, "views": 877, "offers": 20, "cup": 0, "pix": 0, "strike": 0, "btn": 0, "posts": [{"text": "**Pó Compacto Vult Ácido Hialurônico FPS 90 Cor 01**\n\n💰 R$ 35,90\n📍 Drogasil\n➡️ https://pelando.promo/wTsgR\n\n⚠️ Essa promo pode acabar a qualquer momento", "date": "2026-12-14T00:54:06+00:00", "views": "882", "buttons": [], "photo": true}, {"text": "**Pote Redondo Baixo Cores Tampa Rosca Erca - 6 unidades**\n\n💰 R$ 3,24\n📍 Amazon\n➡️ https://pelando.promo/87LQQ\n\n⚠️ Essa promo pode acabar a qualquer momento", "date": "2026-12-14T02:06:07+00:00", "views": "523", "buttons": [], "photo": true}]}, {"u": "vrlofertas", "t": "VRL Melhores Promoções", "subs": 50400.0, "subsTxt": "50.4K", "perH": 0.7, "views": 2160, "offers": 20, "cup": 13, "pix": 15, "strike": 18, "btn": 0, "posts": [{"text": "🔥 **Smart Tv QLED 4K 55\" Hisense Q6QV** | De ~~R$2.299,90~~ Por **R$ 1.861,99** (no Pix)\n\n↪️ **Resgate o cupom R$100** por esse link antes de fazer a compra: https://cutt.ly/5yJ0WKin \n\n➡️ **COMPRE PELO SITE:** https://cutt.ly/RyJ0WG4M\n🔥1", "date": "2026-12-14T03:09:54+00:00", "views": "410", "buttons": [], "photo": true}, {"text": "**Monitor Gamer TCL Mini-LED G54 24\" Full HD** | De ~~R$1.299,99~~ Por **R$ 505,08** (no Pix)\n\n🚛 **Frete Grátis** (com cupom)\n↪️ **Resgate o cupom R$50** por esse link antes de fazer a compra: https://cutt.ly/DyJ0Ezd3 \n\n➡️ **COMPRE PELO SITE:** https://cutt.ly/7yJ0EkSf", "date": "2026-12-14T03:12:02+00:00", "views": "402", "buttons": [], "photo": true}]}, {"u": "cupomonline", "t": "Cupom Online Promoções", "subs": 31300.0, "subsTxt": "31.3K", "perH": 30.8, "views": 134, "offers": 17, "cup": 3, "pix": 1, "strike": 7, "btn": 18, "posts": [{"text": "💥 Colágeno Tipo 2 60 Cápsulas\n\n❌ ~~De: R$77,00~~\n✅ **Por: R$31,00**\n🔻 60% de desconto\n\n🏪 Loja: #MercadoLivre\n\n🔗 PEGAR OFERTA: 👇🏼\nhttps://meli.la/2jZSJXu\n\nVendido por Loja Oficial no ML\n\n⚠️ Ofertas por tempo limitado.\n☕ #publi · você me paga um café sem custo extra!", "date": "2026-12-14T01:57:12+00:00", "views": "243", "buttons": ["🛒 PEGAR OFERTA ➜", "🔔 ME AVISE DISSO"], "photo": true}, {"text": "💥 [RECORRÊNCIA] NIVEA SUN Protetor Solar Protect & Hidrata FPS 50 200ml + NIVEA SUN Protetor Solar Facial Toque Seco Antissinais FPS 70 40ml\n\n✅ **Por: R$38,61**\n\n🏪 Loja: #Amazon\n\n🔗 PEGAR OFERTA: 👇🏼\nhttps://cupom.cc/oShDyWj5\n\n⚠️ Ofertas por tempo limitado.\n☕ #publi · você me paga um café sem custo extra!\n‍", "date": "2026-12-14T01:59:12+00:00", "views": "219", "buttons": ["👉 PEGAR OFERTA 👈", "🔔 ME AVISE DISSO"], "photo": true}]}, {"u": "promobit", "t": "OFERTAS PC GAMER PEÇAS HARDWARE", "subs": 18400.0, "subsTxt": "18.4K", "perH": 0.7, "views": 393, "offers": 20, "cup": 20, "pix": 0, "strike": 0, "btn": 0, "posts": [{"text": "➡️ Notebook Lenovo Slim 3 Ryzen 7 15.3\" 512GB SSD 8GB Linux\n\n✅ R$ 3.062 😱😱\n🏷 Resgate todos os cupons desta página:\nhttps://s.shopee.com.br/BVel9UGBb\n\n🛒 https://s.shopee.com.br/7pvHwEVrg4\n\n🚀 Mais grupos de ofertas e cupons: https://nerdofertas.com/t", "date": "2026-12-14T03:30:01+00:00", "views": "132", "buttons": [], "photo": true}, {"text": "➡️ Monitor Gamer TCL 27P1AD 27\" Full HD Branco Bivolt\n\n✅ R$ 781 😱😱\n🏷 Resgate todos os cupons desta página:\nhttps://s.shopee.com.br/8AXwFhsLYn\n\n🛒 https://s.shopee.com.br/9AQujZyyUX\n\n🚀 Mais grupos de ofertas e cupons: https://nerdofertas.com/t", "date": "2026-12-14T03:33:08+00:00", "views": "133", "buttons": [], "photo": true}]}, {"u": "achadosdotb", "t": "Achados do Tecnoblog | Ofertas de Tecnologia", "subs": 17400.0, "subsTxt": "17.4K", "perH": 4.0, "views": 194, "offers": 20, "cup": 9, "pix": 2, "strike": 17, "btn": 0, "posts": [{"text": "💻 **HP Laser 107W: Impressora Wi-Fi Monocromática**\n\n📉 55% OFF\n~~De R$ 1.998,15~~\n**R$ 900,68**\n\n👉 Aproveite a oferta na Shopee: https://tecno.click/sjv\n\n✨ Wi-Fi integrado para impressão sem fio\n✨ Compacta e ideal para pequenos espaços\n✨ Impressão rápida para uso doméstico ou escritório\n✖️ Não suporta 220V, apenas 110V\n✖️ Impressão apenas em preto e branco", "date": "2026-12-14T03:38:51+00:00", "views": "67", "buttons": [], "photo": true}, {"text": "🔊 **Smart TV AOC 32\" HD Roku TV Wi-Fi**\n\n📉 45% OFF\n~~De R$ 1.391,90~~\n**R$ 760,90**\n\n👉 Aproveite a oferta na Shopee: https://tecno.click/skz\n\n✨ Preço acessível para uma smart TV com Roku\n✨ Sistema Roku TV fácil de usar e com suporte a diversos aplicativos\n✨ Tamanho compacto, ideal para ambientes pequenos\n✖️ Resolução HD (não Full HD ou 4K)\n✖️ Tela de 32 polegadas pode ser pequena para alguns usuários", "date": "2026-12-14T03:41:31+00:00", "views": "70", "buttons": [], "photo": true}]}, {"u": "boletando", "t": "Boletando - Promoções, Cupons e Ofertas", "subs": 14400.0, "subsTxt": "14.4K", "perH": 0.6, "views": 511, "offers": 20, "cup": 17, "pix": 13, "strike": 8, "btn": 0, "posts": [{"text": "👉 **Cupom Mercado Livre R$40 OFF em R$ 199 – Resgate hoje e use 00:00**\n\n⛔ **ENCERRADA** ⛔\n\n▶ **Resgate aparece abaixo das ofertas no 1º ou 2º banner do site ou pelo App em Mais > Cupons de Natal**\n\n🔉 Enviado por: Fernando H.\n\n🔗 https://boletando.com/oferta/276822/", "date": "2026-12-14T02:23:20+00:00", "views": "156", "buttons": [], "photo": true}, {"text": "👉 **Cupom Mercado Livre R$ 40 OFF a partir de R$199**\n\n🎯 **Cupom:** `4EMELI`\n\n▶ **Só quem resgatou ontem**\n\n🔉 Enviado por: Fernando H.\n\n🔗 https://boletando.com/oferta/276823/", "date": "2026-12-14T03:03:21+00:00", "views": "97", "buttons": [], "photo": true}]}, {"u": "jgtechofertas", "t": "JG Ofertas - Cupons e Promoções", "subs": 7890.0, "subsTxt": "7.89K", "perH": 3.3, "views": 324, "offers": 20, "cup": 5, "pix": 16, "strike": 0, "btn": 0, "posts": [{"text": "His⁠ense Ar Condic⁠ionado Sp⁠lit Inve⁠rter 12⁠000 BTUs, Frio, R32, Wi-Fi, Bra⁠nco, 220V\n\nPor **R$ 1.598 no pix**\n\nhttps://link.amazon/B0aECSA2p", "date": "2026-12-12T22:50:19+00:00", "views": "421", "buttons": [], "photo": true}, {"text": "**Smart TV LG QNED Mini Led AI 4K QNED70 85\" 2026**\n\n**Por **R$5.990 no pix\n\nhttps://link.amazon/B0952YO9Z", "date": "2026-12-13T00:12:51+00:00", "views": "417", "buttons": [], "photo": true}]}];
+const OURS={u:'Descontou_ai',t:'DESCONTOU, AÍ? (nosso modelo)',subsTxt:'—',ours:1,posts:[{photo:true,views:'—',date:null,buttons:['PRODUTO AQUI📌','CUPOM AQUI🎟️'],text:'🔥 **OFERTA IMPERDÍVEL** 🔥\n\n🛒 **Kérastase Nutritive Masquintense Máscara**\n\n💰 De ~~R$ 399,90~~ por **R$ 255,35** no PIX\n\n💎 **36% de desconto**\n\n🎁 PRODUTO ABAIXO 👇'}]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/~~([\s\S]+?)~~/g,'<s>$1</s>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+const pct=c=>c.views/c.subs*100;
+const br=(n,d=1)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const hue=u=>{let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))%360;return h};
+const hi=new Set(['BenchPromos','vrlofertas','jgtechofertas','boletando']);
+// tabela
+const maxP=Math.max(...D.map(pct));
+document.getElementById('tb').innerHTML='<thead><tr><th>Canal</th><th class="n">Inscritos</th><th class="n">Posts/h</th><th>Alcance/post</th><th class="n">Cupom</th><th class="n">PIX</th><th class="n">De/por</th><th class="n">Botões</th></tr></thead><tbody>'+
+D.map(c=>`<tr class="${hi.has(c.u)?'hi':''}"><td>@${esc(c.u)}</td><td class="n">${esc(c.subsTxt)}</td><td class="n">${br(c.perH)}</td><td><span class="bar" style="width:${pct(c)/maxP*60}px"></span>${br(pct(c))}%</td><td class="n">${c.cup}/${c.offers}</td><td class="n">${c.pix}/${c.offers}</td><td class="n">${c.strike}/${c.offers}</td><td class="n">${c.btn?'sim':'—'}</td></tr>`).join('')+'</tbody>';
+// dispersão
+const s=document.getElementById('sc');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,m={l:46,r:18,t:16,b:40};
+ const xs=v=>m.l+(Math.log10(v)-Math.log10(0.4))/(Math.log10(40)-Math.log10(0.4))*(W-m.l-m.r);
+ const ys=v=>H-m.b-(v/6)*(H-m.t-m.b);
+ const rs=v=>4+Math.sqrt(v/137000)*(W<520?16:24);
+ let g='';
+ [0,1,2,3,4,5,6].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${ys(v)+4}" text-anchor="end">${v}%</text>`});
+ [0.5,1,2,5,10,30].forEach(v=>{if(W<520&&(v===2||v===10))return;g+=`<text x="${xs(v)}" y="${H-m.b+18}" text-anchor="middle">${br(v,v<1?1:0)}</text>`});
+ g+=`<text x="${(W+m.l)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--mute)">posts por hora</text>`;
+ const sorted=[...D].sort((a,b)=>b.subs-a.subs);
+ sorted.forEach(c=>{const x=xs(c.perH),y=ys(pct(c)),r=rs(c.subs),on=hi.has(c.u);
+  g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${on?'var(--acc)':'var(--mute)'}" fill-opacity="${on?.85:.45}" stroke="var(--panel)"/>`});
+ const lab=sorted.map(c=>{const x=xs(c.perH),r=rs(c.subs),left=x>W*0.62;return{c,x:left?x-r-4:x+r+4,y:ys(pct(c))+4,y0:ys(pct(c)),cx:x,left}}).sort((a,b)=>a.y-b.y);
+ const placed=[];lab.forEach(l=>{const w=(l.c.u.length+1)*7.2,x0=l.left?l.x-w:l.x,x1=x0+w;let ok=false;while(!ok){ok=true;for(const q of placed){if(Math.abs(q.y-l.y)<15&&x0<q.x1&&x1>q.x0){l.y=q.y+15;ok=false}}}placed.push({y:l.y,x0,x1});
+  if(l.y-l.y0>8)g+=`<line x1="${l.cx}" y1="${l.y0}" x2="${l.x}" y2="${l.y-4}" stroke="var(--mute)"/>`;
+  g+=`<text x="${l.x}" y="${l.y}" text-anchor="${l.left?'end':'start'}">@${esc(l.c.u)}</text>`});
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`};
+const ro=new ResizeObserver(draw);ro.observe(s);
+// mural
+const card=c=>{const tg=[];if(!c.ours){tg.push(`${br(c.perH)} posts/h`,`alcance ${br(pct(c))}%`);if(c.btn)tg.push('usa botões');}
+ const h=hue(c.u);
+ return `<article class="ch${c.ours?' ours':''}"><div class="chh"><div class="av" style="background:hsl(${h} 55% 45%)">${esc(c.t.replace(/[^A-Za-zÀ-ú]/g,'').slice(0,1))}</div><div><b>${esc(c.t)}</b><span>@${esc(c.u)} · ${esc(c.subsTxt)} inscritos</span></div></div>
+ ${tg.length?`<div class="tags">${tg.map(t=>`<span class="tag${t==='usa botões'?' on':''}">${esc(t)}</span>`).join('')}</div>`:''}
+ ${c.posts.map(p=>`<div class="msg">${p.photo?'<div class="ph">foto do produto</div>':''}<div class="tx">${fmt(p.text)}</div><div class="meta">${p.views?'👁 '+esc(p.views):''}${p.date?' · '+new Date(p.date).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</div>${p.buttons.length?`<div class="kb">${p.buttons.map(b=>`<div>${esc(b)}</div>`).join('')}</div>`:''}</div>`).join('')}</article>`};
+document.getElementById('wall').innerHTML=[OURS,...D].map(card).join('');
+// lições
+const L=[
+['Menos volume, mais curadoria','Bench (116 mil) e VRL (50 mil) postam menos de 1 vez por hora e têm o maior alcance por post: 5,0% e 4,3%. O Cupom Online dispara 30 por hora e fica em 0,4%.'],
+['PIX em destaque converte','VRL, Pechinchou, JG e Boletando deixam explícito "no Pix" ou "à vista", e parcelado à parte. É exatamente a lógica do nosso PIX/cartão.'],
+['De/por riscado ainda é minoria','Só VRL, Achados do TB, Boletando e Cupom Online mostram o preço antigo riscado. O nosso "De ~~R$~~ por R$" + % de desconto é mais completo que a média.'],
+['Botões quase ninguém usa','Só o Cupom Online usa botões ("PEGAR OFERTA ➜" e "ME AVISE DISSO"). Botão de copiar cupom não aparece em nenhum dos canais: espaço livre para o nosso teste A/B no POVO.'],
+['Cupom é o gancho dos maiores','O xet das promoções (137 mil, o maior da amostra) vive de alertas de cupom ("NOVO CUPOM MERCADO LIVRE", código em monoespaçado). Reforça decidir a origem dos cupons.'],
+['Rodapé recorrente gera base','Pechinchou fecha todo post com "Receba promos como essa ⬇️" + link do WhatsApp; Pelando e Cupom Online, com aviso de urgência. Um rodapé fixo nosso multiplica canais sem esforço extra.']];
+document.getElementById('les').innerHTML=L.map(([t,p])=>`<div class="panel"><b>${esc(t)}</b><p>${esc(p)}</p></div>`).join('');
+}
+</script>

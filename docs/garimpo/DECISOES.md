@@ -52,6 +52,10 @@
 - **Funil misturado:** o modelo herdado do iGaming junta oferta (vendedor/anúncio) e demanda (membro/venda). O dicionário de métricas deve separar os dois lados.
 - **Fase de volume:** com grupos gratuitos e comissão autodeclarada, a métrica-norte do piloto é **volume** (membros, anúncios, vendas), não receita. O hero do painel deve refletir isso.
 
+## Pesquisas
+- `pesquisa/raio-x-canais.html` + `pesquisa/canais-ofertas-2026-12-14.json` — benchmark de 10 canais de ofertas no Telegram (2026-12-14). Achado: os 4 de maior alcance por post (3,5–5% da base) postam ≤3/h; o de 30 posts/h fica em 0,4%. Só 1 canal usa botões; nenhum tem botão de copiar cupom. Página: https://claude.ai/artifact/AM89jNC7UaMHny2dJFtfLP (privada).
+- Infra: `t.me` liberado na rede do ambiente da sessão para leitura das páginas públicas t.me/s/<canal>. Supabase `sem-pino` pausou de novo por inatividade (plano free, 7 dias) e travou em COMING_UP > 40 min na reativação.
+
 ## Specs
 - `SPEC-bot-ofertas.md` — bot de envio de ofertas (rascunho)
 
@@ -66,4 +70,6 @@
 | Dicionário de métricas (oferta × demanda) | Parte pensante | Rascunhar após nome |
 | Origem dos cupons (por oferta, cupom padrão fixo, ou ambos) | 00BABY | Decidir |
 | Comprar username no Fragment e vincular ao bot (confirmado 2026-11-30: Fragment é o caminho dos emojis) | 00BABY | Executando: carteira TON → fragment.com → vincular ao @Descontou_ai |
+| Aplicar lições do benchmark ao template (rodapé WhatsApp/urgência, ~1 post/h com curadoria) | Parte pensante → 00BABY valida | Propor template v2 após Fragment |
+| Supabase pausando por inatividade (free) | 00BABY | Decidir: manter ping diário (cron) ou upgrade Pro quando o bot rodar 24/7 |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |
