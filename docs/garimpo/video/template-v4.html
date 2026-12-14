@@ -144,6 +144,7 @@ P.forEach((p,i)=>S.push({k:'p',i,a:acc,b:acc+=TM.p[i]}));
 S.push({k:'gp',a:acc,b:acc+=TM.grupo});
 S.push({k:'sz',a:acc,b:acc+=T_SZ});
 S.push({k:'cta',a:acc,b:acc+=T_CTA});
+{const ONLY=__ONLY__;if(ONLY){const keep=S.filter(x=>ONLY.includes(x.k));S.length=0;acc=0;keep.forEach(x=>{const d=x.b-x.a;x.a=acc;x.b=acc+=d;S.push(x)})}}
 window.DUR=acc;
 const fanPos=[[40,-14,40,-3],[290,-5,0,1],[500,5,0,-1],[740,14,40,3]];
 V.innerHTML=S.map((s,n)=>{

@@ -1,0 +1,42 @@
+{
+ "produto": {
+  "nome": "Mini Projetor Smart Portátil Full HD",
+  "de": 419.9,
+  "por": 209.99,
+  "off": 50
+ },
+ "gancho": {
+  "texto": "Troquei a TV por um\nprojetor de *R$ 210* 😳"
+ },
+ "pergunta": {
+  "texto": "Projetor ou TV?"
+ },
+ "falas": [
+  {
+   "texto": "Troquei a TV da sala por um projetor de duzentos e dez reais. Loucura?",
+   "tela": "Troquei a TV da sala por um projetor de R$ 210. Loucura?"
+  },
+  "Minha sala é pequena e eu queria uma tela gigante.",
+  "Apaga a luz… e olha o tamanho disso na parede!",
+  "Ele já vem com os aplicativos, é só conectar no wi-fi. E cabe na palma da mão.",
+  {
+   "texto": "Era quatrocentos e vinte, tá saindo por duzentos e dez. Metade do preço.",
+   "marca": "preco",
+   "tela": "Era R$ 420, tá saindo por R$ 210. Metade do preço."
+  },
+  {
+   "texto": "Me fala: projetor ou TV? Comenta aí.",
+   "marca": "pergunta"
+  },
+  {
+   "texto": "Comenta GRUPO que eu te mando o link. Eu posto achado assim todo dia lá.",
+   "marca": "cta"
+  }
+ ],
+ "outro": {
+  "gp": [
+   0,
+   1
+  ]
+ }
+}

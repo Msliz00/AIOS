@@ -61,6 +61,7 @@
 - `carrossel/a` (formato A, "Achados do dia") e `carrossel/b` (formato B, "Encarte do dia": https://claude.ai/artifact/HH7nh6qw6RcnnSuqrQVHZS) — exemplos do formato D18 com 4 ofertas reais do ML (14/12): `carrossel-template.html` (6 slides 1080×1350, fotos entram em base64) + PNGs. Página: https://claude.ai/artifact/LKDt6iXXAFA15YYqym454p. Infra: `http2.mlstatic.com` liberado na rede do ambiente; funções `ml-imagem` e `apify-run` (mode deals).
 
 - `video/` v4 + versão B (14/12): `reels-achados-do-dia-v4.mp4` (64,6 s, produtos atuais) e `reels-versao-b-produtos-em-uso.mp4` (67,3 s: ring light −62%, mini projetor −50%, air fryer Elgin −33%, escova Britânia −26%, todos com animação "em uso"). Ambos com roteiro informal e nova cena "É assim que chega no grupo" (mockup do Telegram no formato real do `tg-enviar-oferta`). Template único `template-v4.html` + `scripts/` (build/voz/audio4/render). Nova função `ml-fotos` (galeria de anúncios): a API e a página do ML responderam bloqueio anti-bot, então a versão B usa a foto principal + efeitos. Voz: Kokoro pf_dora (offline), ainda robótica; chave do ElevenLabs recusada nesta sessão.
+- `ugc/` (14/12): versão B no formato UGC (referência: Reel @nosenossoape504, 1,19 mi views, usado só como referência de formato, sem reaproveitar o vídeo por direito autoral). `ROTEIRO-versao-b.md`: falas e planos dos 4 produtos (ring light, projetor, air fryer, escova). Template de edição automático: `montar.py gravacao.mp4 edicao/<produto>.json saida.mp4` (legendas alinhadas pelas pausas da fala, gancho, preço, enquete VALE/NÃO VALE, Comenta GRUPO, trilha original com ducking, encerramento "É assim que chega no grupo"). `demo-ring-light-SIMULACAO.mp4` mostra o resultado com filmagem simulada.
 
 ## Specs
 - `SPEC-bot-ofertas.md` — bot de envio de ofertas (rascunho)
@@ -82,7 +83,8 @@
 | Rastreio de convites (link de convite pessoal por membro via bot do Telegram) | Parte pensante | Especificar após decisão do sorteio |
 | Automação "Comenta GRUPO" → direct com link do grupo (D18) | Parte pensante → 00BABY valida | Propor ferramenta (ex.: ManyChat) e custo |
 | Voz natural na narração dos Reels (TTS offline segue robótico) | 00BABY | Escolher: gravar a própria voz (recomendado: mais engajamento, R$ 0) ou ElevenLabs Starter (US$ 5/mês; o grátis não permite uso comercial) |
-| Escolher versão do vídeo: v4 (produtos atuais) ou B (produtos práticos em uso) | 00BABY | Assistir os dois e escolher; o vencedor vira o modelo diário |
+| Gravar o 1º vídeo UGC da versão B (recomendado: ring light) seguindo `ugc/ROTEIRO-versao-b.md` | 00BABY | Gravar e mandar o arquivo no chat; parte pensante roda `ugc/montar.py` e devolve o Reel |
+| Papel dos formatos: animado (`video/`) = volume diário; UGC (`ugc/`) = alcance | 00BABY | Validar |
 | Fotos/vídeos reais "em uso" dos produtos | Parte pensante | ML bloqueia scraping de galeria: avaliar vídeos dos clipes do ML/TikTok ou gravação própria (UGC) |
 | Supabase pausando por inatividade (free) | 00BABY | Decidir: manter ping diário (cron) ou upgrade Pro quando o bot rodar 24/7 |
 | Adicionar repo `sem-pino` à sessão | Parte pensante | Na hora do build (Fase 2+) |

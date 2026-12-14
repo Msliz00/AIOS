@@ -1,0 +1,42 @@
+{
+ "produto": {
+  "nome": "Air Fryer Elgin Quad Fry 4,2 L",
+  "de": 299.0,
+  "por": 199.0,
+  "off": 33
+ },
+ "gancho": {
+  "texto": "Batata frita sem\numa gota de óleo.\n*Duvida?* 🍟"
+ },
+ "pergunta": {
+  "texto": "Time air fryer ou time óleo?"
+ },
+ "falas": [
+  "Batata frita sem uma gota de óleo. Duvida?",
+  "Batata congelada direto no cesto, sem óleo nenhum.",
+  {
+   "texto": "Duzentos graus, quinze minutos. Agora é só esperar.",
+   "tela": "200 °C, 15 minutos. Agora é só esperar."
+  },
+  "Olha isso… escuta o barulho de crocante!",
+  {
+   "texto": "Ela custava duzentos e noventa e nove. Tá cento e noventa e nove, e é de quatro litros.",
+   "marca": "preco",
+   "tela": "Ela custava R$ 299. Tá R$ 199, e é de 4 litros."
+  },
+  {
+   "texto": "E você, é time air fryer ou time óleo? Comenta.",
+   "marca": "pergunta"
+  },
+  {
+   "texto": "Comenta GRUPO que eu te mando o link. Eu posto achado assim todo dia lá.",
+   "marca": "cta"
+  }
+ ],
+ "outro": {
+  "gp": [
+   0,
+   2
+  ]
+ }
+}

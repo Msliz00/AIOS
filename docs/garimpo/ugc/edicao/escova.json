@@ -1,0 +1,42 @@
+{
+ "produto": {
+  "nome": "Escova Secadora Britânia 4 em 1",
+  "de": 139.9,
+  "por": 103.15,
+  "off": 26
+ },
+ "gancho": {
+  "texto": "Seca e alisa ao\nmesmo tempo por\n*R$ 103?* 💇‍♀️"
+ },
+ "pergunta": {
+  "texto": "Escova secadora ou chapinha?"
+ },
+ "falas": [
+  {
+   "texto": "Uma escova que seca e alisa ao mesmo tempo, por cento e três reais. Será?",
+   "tela": "Uma escova que seca e alisa ao mesmo tempo, por R$ 103. Será?"
+  },
+  "Olha meu cabelo antes: molhado e armado.",
+  "Só passei de um lado. Olha a diferença de um lado pro outro!",
+  "Pronto. Liso, com brilho, e sem chapinha.",
+  {
+   "texto": "Ela tá cento e três reais, e já vendeu mais de cem mil.",
+   "marca": "preco",
+   "tela": "Ela tá R$ 103, e já vendeu mais de 100 mil."
+  },
+  {
+   "texto": "Escova secadora ou chapinha? Comenta aí.",
+   "marca": "pergunta"
+  },
+  {
+   "texto": "Comenta GRUPO que eu te mando o link. Eu posto achado assim todo dia lá.",
+   "marca": "cta"
+  }
+ ],
+ "outro": {
+  "gp": [
+   0,
+   3
+  ]
+ }
+}

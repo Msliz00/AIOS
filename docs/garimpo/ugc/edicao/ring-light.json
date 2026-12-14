@@ -1,0 +1,46 @@
+{
+ "produto": {
+  "nome": "Ring Light LED com Tripé 2,1 m",
+  "de": 129.98,
+  "por": 48.99,
+  "off": 62
+ },
+ "gancho": {
+  "texto": "R$ 49 num ring light…\n*presta?* 🤔"
+ },
+ "pergunta": {
+  "texto": "Você pagaria R$ 49 nisso?"
+ },
+ "falas": [
+  {
+   "texto": "Paguei quarenta e nove reais num ring light. Será que presta?",
+   "tela": "Paguei R$ 49 num ring light. Será que presta?"
+  },
+  "Olha como eu gravava antes: escuro, cara apagada.",
+  "Agora liga ele. Olha a diferença!",
+  {
+   "texto": "O tripé sobe até dois metros e dez, e dá pra trocar entre luz quente e luz fria.",
+   "tela": "O tripé sobe até 2,10 m, e dá pra trocar entre luz quente e luz fria."
+  },
+  {
+   "texto": "Custava cento e trinta. Peguei por quarenta e nove no Mercado Livre.",
+   "marca": "preco",
+   "tela": "Custava R$ 130. Peguei por R$ 49 no Mercado Livre."
+  },
+  {
+   "texto": "E aí, você pagaria quarenta e nove nisso? Comenta aí: vale ou não vale?",
+   "marca": "pergunta",
+   "tela": "E aí, você pagaria R$ 49 nisso? Comenta aí: vale ou não vale?"
+  },
+  {
+   "texto": "Comenta GRUPO que eu te mando o link. Eu posto achado assim todo dia lá.",
+   "marca": "cta"
+  }
+ ],
+ "outro": {
+  "gp": [
+   1,
+   0
+  ]
+ }
+}

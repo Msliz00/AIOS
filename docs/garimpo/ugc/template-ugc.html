@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Camada transparente 1080x1920 aplicada sobre a filmagem real (UGC). Dados: __EDICAO__ */
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Archivo,sans-serif}
+.st{-webkit-text-stroke:0;text-shadow:0 0 2px #000,3px 3px 0 #000,-3px 3px 0 #000,3px -3px 0 #000,-3px -3px 0 #000,0 6px 0 #000,0 10px 18px rgba(0,0,0,.6)}
+.brand{position:absolute;left:44px;top:120px;background:rgba(20,20,20,.75);color:#fff;font:900 30px Archivo;padding:10px 20px;border-radius:30px}
+.brand i{font-style:normal;color:#ffd400}
+.prog{position:absolute;left:0;top:0;height:10px;background:#ffd400}
+.hook{position:absolute;left:50px;right:50px;top:330px;text-align:center;color:#fff;font:900 96px/1.02 Archivo;letter-spacing:-.03em;white-space:pre-line}
+.hook em{font-style:normal;color:#ffd400}
+.leg{position:absolute;left:60px;right:60px;top:1230px;text-align:center;color:#fff;font:900 66px/1.12 Archivo;letter-spacing:-.01em}
+.leg span{display:inline-block;margin:0 .14em}
+.leg span.on{color:#ffd400;transform:scale(1.08)}
+.price{position:absolute;left:50px;top:300px;display:flex;align-items:center;gap:24px;transform-origin:0 50%}
+.price .card{background:#fff;border-radius:30px;padding:16px 30px 20px;box-shadow:0 12px 0 #c9c3b6,0 30px 40px rgba(0,0,0,.45)}
+.price small{display:block;font:800 34px Archivo;color:#777;text-decoration:line-through;text-decoration-thickness:4px}
+.price b{display:block;font:900 120px/1 Archivo;color:#e30613;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price b sup{font-size:54px;vertical-align:50px;margin-right:6px}
+.coin{width:230px;height:230px;border-radius:50%;background:radial-gradient(70% 70% at 35% 30%,#ff5a4a,#e30613 60%,#c10010);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 14px 0 #7d0008,0 30px 40px rgba(0,0,0,.4)}
+.coin small{font:900 24px Archivo;letter-spacing:.08em;color:#fff;text-decoration:none}.coin b{font:900 76px/.95 Archivo;color:#fff}
+.poll{position:absolute;left:90px;right:90px;top:360px;background:#fff;border-radius:36px;padding:34px 36px;box-shadow:0 14px 0 #c9c3b6,0 30px 40px rgba(0,0,0,.45);transform-origin:50% 0}
+.poll h3{font:900 58px/1.05 Archivo;color:#141414;letter-spacing:-.02em;text-align:center;margin-bottom:24px}
+.poll .op{display:flex;gap:20px}
+.poll .op div{flex:1;border-radius:22px;padding:22px;font:900 46px Archivo;text-align:center;background:#f1efe9;color:#141414}
+.poll .op div:first-child{background:#141414;color:#ffd400}
+.cta{position:absolute;left:80px;right:80px;top:300px;text-align:center;transform-origin:50% 100%}
+.cta .k{display:inline-block;background:linear-gradient(#ffe24d,#ffd400 55%,#f2c600);color:#141414;border-radius:36px;padding:26px 50px 30px;box-shadow:0 16px 0 #a88d00,0 34px 44px rgba(0,0,0,.45)}
+.cta small{display:block;font:800 38px Archivo}.cta b{display:block;font:900 150px/1 Archivo;letter-spacing:-.03em}
+.cta p{margin-top:30px;color:#fff;font:900 50px Archivo}
+</style></head><body><div id="v"></div>
+<script>
+const E=__EDICAO__;
+const brl=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),r=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const V=document.getElementById('v');const P=E.produto;
+V.innerHTML=`<div class="prog"></div><div class="brand">DESCONTOU, AÍ<i>?</i></div>
+<div class="hook st">${esc(E.gancho.texto).replace(/\*(.+?)\*/g,'<em>$1</em>')}</div>
+<div class="leg st"></div>
+<div class="price"><div class="card"><small>De R$ ${brl(P.de)}</small><b></b></div><div class="coin"><small>DESCONTO</small><b>-${P.off}%</b></div></div>
+<div class="poll"><h3>${esc(E.pergunta.texto)}</h3><div class="op"><div>👍 VALE</div><div>👎 NÃO VALE</div></div></div>
+<div class="cta"><div class="k"><small>comenta</small><b>GRUPO</b></div><p class="st">que eu te mando o link 👇</p></div>`;
+const q=s=>V.querySelector(s);
+const show=(el,a,b,fn)=>{const on=E._t>=a&&E._t<b;el.style.display=on?'':'none';if(on)fn(E._t-a,b-a)};
+window.DUR=E.duracao;
+window.render=function(t){E._t=t;
+ q('.prog').style.width=(t/E.duracao*1080)+'px';
+ show(q('.hook'),0,E.gancho.ate,(lt,d)=>{const k=eb(r(lt,0,.35)),o=r(lt,d-.25,d);q('.hook').style.transform=`scale(${k*(1-o*.2)}) rotate(${Math.sin(lt*6)*1.2}deg)`;q('.hook').style.opacity=1-o});
+ const L=(E.legendas||[]).find(l=>t>=l.de&&t<l.ate);const lg=q('.leg');
+ if(L&&!(t<E.gancho.ate&&E.gancho.sem_legenda)){const w=L.texto.split(/\s+/);const per=(L.ate-L.de)/w.length;const cur=Math.floor((t-L.de)/per);lg.innerHTML=w.map((x,i)=>`<span class="${i===cur?'on':''}">${esc(x)}</span>`).join(' ');lg.style.display='';const k=eb(r(t-L.de,0,.18));lg.style.transform=`scale(${.85+.15*k})`}else lg.style.display='none';
+ show(q('.price'),E.preco.de,E.preco.ate,(lt,d)=>{const k=eb(r(lt,0,.4)),o=r(lt,d-.25,d);q('.price').style.transform=`translateX(${(1-k)*-900+o*-900}px) rotate(-2deg)`;const v=P.de+(P.por-P.de)*eo(r(lt,.3,1.5));const [a,b]=brl(v).split(',');q('.price b').innerHTML=`<sup>R$</sup>${a},${b}`;q('.coin').style.transform=`scale(${eb(r(lt,1.4,1.8))}) rotate(${-10+Math.sin(lt*3)*6}deg)`});
+ show(q('.poll'),E.pergunta.de,E.pergunta.ate,(lt,d)=>{const k=eb(r(lt,0,.45)),o=r(lt,d-.25,d);q('.poll').style.transform=`perspective(900px) rotateX(${(1-k)*-80}deg) scale(${1-o*.3})`;q('.poll').style.opacity=1-o});
+ show(q('.cta'),E.cta.de,E.duracao+1,(lt)=>{const k=eb(r(lt,0,.5));const press=lt>.8?Math.max(0,Math.sin((lt-.8)*Math.PI*1.6)):0;q('.cta').style.transform=`perspective(900px) rotateX(${(1-k)*-70}deg) translateY(${press*14}px)`;q('.cta .k').style.boxShadow=`0 ${16-press*10}px 0 #a88d00,0 34px 44px rgba(0,0,0,.45)`});
+};
+window.render(0);
+</script></body></html>
