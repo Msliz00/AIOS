@@ -2,7 +2,7 @@
 # render.sh <dir com video.html, timing.json, mix-norm.wav> <out.mp4>
 A=/tmp/claude-0/-home-user-AIOS/128eee2b-1115-5272-9904-0ef1480ad4f9/scratchpad; D=$1; OUT=$2
 mkdir -p $D/fr && rm -f $D/fr/*
-F=$(python3 -I -c "import json;t=json.load(open('$D/timing.json'))['scenes'];print(round((t['hook']+t['intro']+sum(t['p'])+t['grupo']+t['sz']+t['cta'])*30))")
+F=$(python3 -I -c "import json;t=json.load(open('$D/timing.json'))['scenes'];print(round((t['hook']+t['intro']+sum(t['p'])+t['grupo']+t.get('sz',0)+t['cta'])*30))")
 pids=()
 for w in 0 1 2 3; do
   list=$(python3 -I -c "print(','.join(str(i) for i in range($F) if i%4==$w))")

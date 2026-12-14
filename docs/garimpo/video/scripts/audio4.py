@@ -48,6 +48,7 @@ mus/=np.abs(mus).max()+1e-6
 voz=np.zeros(N,np.float32)
 off={'hook':.05}
 for k,s in zip(keys,starts):
+    if durs[keys.index(k)]<=0: continue
     x=rd(f'{FD}/{k}.wav'); add(voz,x/ (np.abs(x).max()+1e-6)*.92,s+off.get(k,.18))
 # ---- sfx ----
 sfx=np.zeros(N,np.float32)
@@ -65,7 +66,7 @@ def boom():
     n=int(.9*SR);t=np.arange(n)/SR;f=40+80*np.exp(-t*10);return (np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*4)).astype(np.float32)*1.1
 W=whoosh()
 add(sfx,boom(),0.0); add(sfx,pop(),0.5); add(sfx,ding(),2.45)
-for s in starts[1:]: add(sfx,W,s-.4)
+for s in sorted(set(starts[1:])): add(sfx,W,s-.4)
 for i,s in enumerate(starts[2:6]):
     d=durs[2+i];P0=min(d*.3,2.0); add(sfx,pop(),s+.45); add(sfx,ding(),s+P0+1.2)
 # ---- mix com ducking ----
