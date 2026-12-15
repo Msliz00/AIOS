@@ -60,6 +60,32 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .fx div:first-child{background:linear-gradient(#1c1c1c,#111);color:#fff;box-shadow:0 10px 0 #000,0 22px 26px rgba(0,0,0,.25)}
 .fx div:first-child span{color:#bdbdbd}
 .fx b{font:900 44px/1.05 Archivo;letter-spacing:-.02em}.fx span{font:700 24px/1.2 Archivo;color:#666;margin-top:6px}
+/* ilustração de funcionamento (cena de produto) */
+.dk{background:radial-gradient(120% 60% at 50% 32%,#2b2b2b,#151515 60%,#0b0b0b)}
+.dk .pn,.dk .bar b{color:#fff}.dk .lb s{color:#9a9a9a}.dk .floor{opacity:.25}
+.dk .pod .top{background:radial-gradient(60% 60% at 50% 40%,#555,#333 70%,#222)}.dk .pod .body{background:linear-gradient(90deg,#222,#444 35%,#555 50%,#3a3a3a 75%,#1a1a1a)}
+.noped .pod,.noped .shadow{display:none}
+.ilu{position:absolute;pointer-events:none}
+.glow{border-radius:50%;width:900px;height:900px;margin:-450px 0 0 -450px;background:radial-gradient(closest-side,#fff 0%,var(--c,#fff6e0) 22%,rgba(255,255,255,0) 72%)}
+.lpool{width:640px;height:120px;margin-left:-320px;border-radius:50%;background:radial-gradient(closest-side,var(--c,#fff6e0),transparent)}
+.meter{left:30px;top:90px;width:190px;background:rgba(20,20,20,.88);border-radius:26px;padding:18px 16px;color:#fff;text-align:center;box-shadow:0 8px 0 #000}
+.meter small{display:block;font:800 18px Archivo;letter-spacing:.06em;color:#bbb}
+.meter .mbar{margin:12px auto;width:46px;height:200px;border-radius:14px;background:#333;position:relative;overflow:hidden}
+.meter .mbar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#fff,#ffd400)}
+.meter b{display:block;font:900 40px Archivo}.meter em{display:block;font:800 22px Archivo;font-style:normal;margin-top:6px;padding:4px 0;border-radius:10px;color:#141414}
+.tela{left:60px;top:20px;width:570px;height:320px;border-radius:14px;overflow:hidden;background:#0b1a33;box-shadow:0 0 0 8px #1c1c1c,0 24px 40px rgba(0,0,0,.35)}
+.tela .sky{position:absolute;inset:0;background:linear-gradient(#ff8a5b,#ffc46b 45%,#ffe3a3 60%)}
+.tela .sun{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff3c4;box-shadow:0 0 60px #fff3c4;left:230px}
+.tela .m1{position:absolute;left:-40px;right:-40px;bottom:0;height:170px;background:#7a3f6b;clip-path:polygon(0 100%,0 55%,18% 20%,32% 50%,48% 10%,66% 55%,80% 30%,100% 60%,100% 100%)}
+.tela .m2{position:absolute;left:-40px;right:-40px;bottom:0;height:110px;background:#3f2357;clip-path:polygon(0 100%,0 40%,22% 70%,40% 25%,58% 65%,75% 35%,100% 70%,100% 100%)}
+.tela .cl{position:absolute;width:140px;height:40px;border-radius:30px;background:rgba(255,255,255,.75)}
+.tela .pol{position:absolute;right:14px;bottom:12px;background:#141414;color:#ffd400;font:900 40px Archivo;padding:4px 16px;border-radius:12px}
+.feixe{left:0;top:0;width:1080px;height:830px}
+.steam2{width:130px;height:280px;margin-left:-65px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(255,255,255,.5) 50%,transparent);filter:blur(8px)}
+.chip{left:30px;top:100px;background:rgba(20,20,20,.88);color:#fff;font:900 42px Archivo;padding:14px 24px;border-radius:24px;box-shadow:0 8px 0 #000;font-variant-numeric:tabular-nums}
+.chip small{display:block;font:800 22px Archivo;color:#ffb347}
+.cab{left:0;top:0;width:1080px;height:830px}
+.tagad{left:60px;top:110px;background:#141414;color:#fff;font:900 36px Archivo;padding:10px 22px;border-radius:18px;box-shadow:0 7px 0 #000}
 /* sorteio */
 .sz{background:radial-gradient(110% 60% at 50% 25%,#fffbe8,#fff2b8 60%,#ffe27a)}
 .kick{position:absolute;left:60px;top:300px;background:#e30613;color:#fff;font:900 42px Archivo;letter-spacing:.08em;padding:12px 26px;border-radius:14px;box-shadow:0 8px 0 #8a0009,0 18px 22px rgba(120,0,0,.25)}
@@ -148,13 +174,23 @@ S.push({k:'sz',a:acc,b:acc+=T_SZ});
 S.push({k:'cta',a:acc,b:acc+=T_CTA});
 {const ONLY=__ONLY__;if(ONLY){const keep=S.filter(x=>ONLY.includes(x.k));S.length=0;acc=0;keep.forEach(x=>{const d=x.b-x.a;x.a=acc;x.b=acc+=d;S.push(x)})}}
 window.DUR=acc;
+
+const iluBack=p=>{
+ if(p.ilu==='luz')return '<div class="ilu glow"></div><div class="ilu lpool"></div>';
+ if(p.ilu==='parede')return '<div class="ilu tela"><div class="sky"></div><div class="sun"></div><div class="cl"></div><div class="cl"></div><div class="m1"></div><div class="m2"></div><div class="pol">40"</div></div><svg class="ilu feixe" viewBox="0 0 1080 830"><defs><linearGradient id="fx" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#cfe6ff" stop-opacity=".12"/></linearGradient></defs><polygon fill="url(#fx)"/></svg>';
+ if(p.ilu==='cabelo')return '<svg class="ilu cab" viewBox="0 0 1080 830"></svg><div class="ilu tagad">ANTES</div>';
+ return ''};
+const iluFront=p=>{
+ if(p.ilu==='luz')return '<div class="ilu meter"><small>INTENSIDADE</small><div class="mbar"><i></i></div><b>0%</b><em>QUENTE</em></div>';
+ if(p.ilu==='vapor')return '<div class="ilu steam2"></div><div class="ilu steam2"></div><div class="ilu steam2"></div><div class="ilu steam2"></div><div class="ilu chip"><small>200 °C</small><span>15:00</span></div>';
+ return ''};
 const fanPos=[[40,-14,40,-3],[290,-5,0,1],[500,5,0,-1],[740,14,40,3]];
 V.innerHTML=S.map((s,n)=>{
  if(s.k==='hook')return `<div class="sc hk" id="s${n}"><div class="rays"></div>${bar.replace('ofertas de hoje','🚨 alerta')}<div class="t1">Produtos com os</div><div class="t2">MAIORES DESCONTOS</div><div class="g">${P.map(p=>`<div><img src="${p.img}"${p.cv?' class="cv"':''}><em>-${p.off}%</em></div>`).join('')}</div><div class="t3">e você não sabia 😱</div><div class="flash"></div></div>`;
  if(s.k==='intro')return `<div class="sc" id="s${n}"><div class="floor"></div>${bar}<div class="ih k3d">4 achados com <em class="x3d">até ${MAXOFF}% OFF</em></div><div class="isub">Mercado Livre · fica até o fim 🎁</div><div class="fan">${P.map((p,i)=>`<div class="card" data-i="${i}"><img src="${p.img}"${p.cv?' class="cv"':''}><em>-${p.off}%</em><small>R$ ${brl(p.de)}</small><b>R$ ${brl(p.por)}</b></div>`).join('')}</div></div>`;
  if(s.k==='p'&&P[s.i].uso){const p=P[s.i];const EF={luz:'<div class="flare"></div>',rec:'<div class="flare"></div><div class="rec"><i></i>REC <span>00:00</span></div>',vapor:'<div class="steam"></div><div class="steam"></div><div class="steam"></div><div class="steam"></div><div class="timer"><small>200 °C</small><span>15:00</span></div>',vento:Array.from({length:7},()=>'<div class="wind"></div>').join('')+'<div class="spk">✨</div><div class="spk">✨</div><div class="spk">✨</div>'};return `<div class="sc uso" id="s${n}"><div class="floor"></div>${bar}<div class="ph${p.efx==='vento'?' demo':''}">${p.uso.map(u=>`<img src="${u}">`).join('')}<div class="efx">${EF[p.efx]||''}</div><div class="lbl"><i></i>${esc(p.lbl||'NA PRÁTICA')}</div></div><div class="coin"><div class="f"><small>DESCONTO</small><b>-${p.off}%</b></div></div><div class="pn">${esc(p.nome)}</div><div class="pr"><div class="tag"><b></b></div><div class="lb"><small>À VISTA</small><s>De R$ ${brl(p.de)}</s></div></div><div class="fx">${p.fx.map(([b,x])=>`<div><b>${esc(b)}</b><span>${esc(x)}</span></div>`).join('')}</div></div>`}
  if(s.k==='gp'){const post=(p,k)=>`<div class="msg" data-k="${k}"><div class="bub"><div class="im"><img src="${p.img}"></div><div class="cap">🔥 <b>OFERTA IMPERDÍVEL</b> 🔥<br><br>🛒 ${esc(p.curto||p.nome)}<br>💰 <s>R$ ${brl(p.de)}</s> <b>POR R$ ${brl(p.por)}</b><br>💎 <b>${p.off}% DE DESCONTO</b><br><br>🎁 <b>PRODUTO ABAIXO</b> 🎁<span class="tm">${k?'14:32':'14:07'}</span></div></div><div class="btn">PRODUTO AQUI📌<div class="rp"></div></div></div>`;const A=P[GP[0]],B=P[GP[1]];return `<div class="sc gp" id="s${n}">${bar.replace('ofertas de hoje','no grupo')}<div class="gt">É assim que chega<br><em>no grupo 👇</em></div><div class="phone"><div class="scr"><div class="tgh"><span class="bk">‹</span><div class="av">D</div><div><b>DESCONTOU, AÍ? 🔥</b><span>canal de ofertas</span></div></div>${post(A,0)}${post(B,1)}<div class="toast"><div class="av">D</div><div><b>DESCONTOU, AÍ?</b><span>🔥 OFERTA IMPERDÍVEL · ${esc(B.curto||B.nome)}</span></div></div><div class="inp">🔔 NOTIFICAÇÕES ATIVADAS</div><div class="tap">👆</div></div></div></div>`}
- if(s.k==='p'){const p=P[s.i];return `<div class="sc${p.bust?' bust':''}" id="s${n}"><div class="floor"></div>${bar}<div class="stage"><div class="pod"><div class="body"></div><div class="top"></div></div><div class="shadow"></div><img class="pimg" src="${p.img}"${p.h?` style="max-height:${p.h}px;bottom:${p.hb||130}px"`:''}></div><div class="coin"><div class="f"><small>DESCONTO</small><b>-${p.off}%</b></div></div>${p.meta?`<div class="meta">${esc(p.meta).replace(/★ [\d,]+/,m=>`<b>${m}</b>`)}</div>`:''}<div class="pn">${esc(p.nome)}</div><div class="pr"><div class="tag"><b></b></div><div class="lb"><small>À VISTA</small><s>De R$ ${brl(p.de)}</s></div></div><div class="fx">${p.fx.map(([b,x])=>`<div><b>${esc(b)}</b><span>${esc(x)}</span></div>`).join('')}</div></div>`}
+ if(s.k==='p'){const p=P[s.i];return `<div class="sc${p.bust?' bust':''}${p.ilu==='cabelo'?' noped':''}${p.dark?' dk':''}" id="s${n}"><div class="floor"></div>${bar}<div class="stage"><div class="pod"><div class="body"></div><div class="top"></div></div><div class="shadow"></div>${iluBack(p)}<img class="pimg" src="${p.img}"${p.h?` style="max-height:${p.h}px;bottom:${p.hb||130}px"`:''}>${iluFront(p)}</div><div class="coin"><div class="f"><small>DESCONTO</small><b>-${p.off}%</b></div></div>${p.meta?`<div class="meta">${esc(p.meta).replace(/★ [\d,]+/,m=>`<b>${m}</b>`)}</div>`:''}<div class="pn">${esc(p.nome)}</div><div class="pr"><div class="tag"><b></b></div><div class="lb"><small>À VISTA</small><s>De R$ ${brl(p.de)}</s></div></div><div class="fx">${p.fx.map(([b,x])=>`<div><b>${esc(b)}</b><span>${esc(x)}</span></div>`).join('')}</div></div>`}
  if(s.k==='sz')return `<div class="sc sz" id="s${n}"><div class="floor"></div>${bar}${Array.from({length:9},(_,i)=>`<div class="bill" data-i="${i}">R$</div>`).join('')}<div class="kick">OFERTA</div><div class="sh">Concorra a<em class="x3d">R$ 1.000,00</em></div><div class="rules"><div><i>1</i><div><b>Esteja no grupo</b><span>Entre no nosso grupo do Telegram</span></div></div><div><i>2</i><div><b>Convide um amigo</b><span>Com o seu link de convite pessoal</span></div></div></div><div class="fine"><i>📜</i><span>Essas são as regras. <b>Regulamento fixado no grupo.</b></span></div></div>`;
  return `<div class="sc ct" id="s${n}">${bar}<div class="ch">Quer entrar no <em>grupo?</em></div><div class="cp">Ofertas assim todo dia, com link na hora.${S.some(x=>x.k==='sz')?' E você já concorre aos R$ 1.000.':''}</div><div class="key"><div class="cap"><small>Comente a palavra e receba o link</small><b>GRUPO</b></div></div><div class="hand">👆</div><div class="cf"><span>📩 Link no direct</span><span>Salva ↗</span></div></div>`;
 }).join('');
@@ -225,6 +261,31 @@ window.render=function(t){
    const sh=q(el,'.shadow');if(sh){sh.style.transform=`scale(${.4+.6*fall})`;sh.style.opacity=fall}
    const c=q(el,'.coin');const k=eb(r(lt,.45,.85));c.style.transform=`scale(${k}) rotate(${-10+(1-k)*-200}deg) rotateY(${Math.sin(lt*3)*12}deg)`;
    const nm=q(el,'.pn');nm.style.opacity=r(lt,.3,.55);nm.style.transform=`translateY(${(1-eo(r(lt,.3,.6)))*40}px)`;
+   if(p.ilu){const st=el.querySelector('.stage');const iw=img.offsetWidth,ih=img.offsetHeight,ix=540-iw/2,iy=img.offsetTop;const T0=1.0;const on=r(lt,T0,T0+.4);
+    if(p.ilu!=='cabelo')img.style.transform=`translateX(-50%) translateY(${(1-fall)*-900}px)`;
+    if(p.ilu==='luz'){const hx=ix+.5*iw,hy=iy+.165*ih;const lvl=lt<T0?0:(lt<T0+.9?.25:(lt<T0+1.8?.6:1));const temps=[['QUENTE','#ffcf8a'],['NEUTRA','#fff6e0'],['FRIA','#d6ecff']];const ti=lt<T0+2.4?0:Math.floor((lt-T0-2.4)/1.1)%3;const [tn,tc]=temps[ti];
+     const g=q(st,'.glow');g.style.left=hx+'px';g.style.top=hy+'px';g.style.setProperty('--c',tc);g.style.opacity=Math.min(1,lvl*1.3)*(.92+.08*Math.sin(lt*9));g.style.transform=`scale(${.6+.7*lvl})`;
+     const lp=q(st,'.lpool');lp.style.left='540px';lp.style.top=(iy+ih-40)+'px';lp.style.setProperty('--c',tc);lp.style.opacity=lvl*.8;
+     img.style.filter=`drop-shadow(0 36px 28px rgba(0,0,0,.32)) brightness(${.75+.35*lvl})`;
+     const m=q(st,'.meter');m.style.opacity=on;m.style.transform=`translateX(${(1-eb(on))*-300}px)`;m.querySelector('i').style.height=(lvl*100)+'%';m.querySelector('b').textContent=Math.round(lvl*100)+'%';const em=m.querySelector('em');em.textContent=tn;em.style.background=tc}
+    if(p.ilu==='parede'){const lx=ix+.17*iw,ly=iy+.28*ih;const tl=q(st,'.tela');const k=eb(r(lt,T0+.2,T0+1.0));const flick=lt<T0+.35?(Math.sin(lt*80)>0?1:.2):1;
+     tl.style.opacity=on*flick;tl.style.transform=`scale(${.35+.65*k})`;tl.style.transformOrigin='50% 100%';
+     q(tl,'.sun').style.top=(150-40*cl((lt-T0)/4))+'px';qa(tl,'.cl').forEach((c,i)=>{c.style.left=((i*260+lt*40)%700-120)+'px';c.style.top=(40+i*50)+'px'});
+     q(tl,'.pol').textContent=Math.round(40+160*eo(r(lt,T0+.4,T0+2.2)))+'"';
+     const W=570*(.35+.65*k),H=320*(.35+.65*k),L=60+(570-W)/2,B=340;const pg=q(st,'.feixe polygon');pg.setAttribute('points',`${lx},${ly} ${L},${B-H} ${L+W},${B-H} ${L+W},${B}`);q(st,'.feixe').style.opacity=on*flick*(.55+.1*Math.sin(lt*7))}
+    if(p.ilu==='vapor'){const bx=ix+.5*iw,by=iy+.6*ih;qa(st,'.steam2').forEach((sv,i)=>{const ph=((lt*.5+i*.25)%1);sv.style.left=(bx-60+i*40+Math.sin(lt*2+i)*15)+'px';sv.style.top=(by-80-ph*380)+'px';sv.style.opacity=on*Math.min(1,Math.sin(ph*Math.PI)*1.3);sv.style.transform=`scale(${.6+ph*.8})`});
+     const c=q(st,'.chip');c.style.opacity=on;const left=Math.max(0,900-Math.floor(Math.max(0,lt-T0)*41));c.querySelector('span').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
+    if(p.ilu==='cabelo'){const sv=q(st,'.cab');if(!sv._h){const NS='http://www.w3.org/2000/svg';const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e};
+      mk('path',{d:'M200 830 C220 700 300 650 380 650 C460 650 540 700 560 830 Z',fill:'#f472a6'});mk('rect',{x:345,y:560,width:70,height:110,rx:30,fill:'#e8b48f'});mk('ellipse',{cx:380,cy:300,rx:140,ry:165,fill:'#3b2416'});
+      sv._h=[];for(let i=0;i<34;i++){const a=Math.PI*(.08+.84*i/33);const x0=380-Math.cos(a)*135,y0=300-Math.sin(a)*120+40;const yb=700+((i*37)%60);sv._h.push({x0,y0,yb,ph:i*1.7,e:mk('path',{fill:'none','stroke-width':12,'stroke-linecap':'round'})})}
+      sv._sh=mk('path',{fill:'none',stroke:'rgba(255,255,255,.35)','stroke-width':10,'stroke-linecap':'round'})}
+     const prog=eo(r(lt,T0,d-1.6));const by=230+prog*520;
+     sv._h.forEach(h=>{let dd='';for(let y=h.y0;y<=h.yb;y+=14){const fr=y>by?1:.04;const xx=h.x0+(h.x0-380)*.35*(y-h.y0)/500+fr*(14*Math.sin(y*.06+h.ph)+9*Math.sin(y*.17+h.ph*2.3));dd+=(dd?' L':'M')+xx.toFixed(1)+' '+y.toFixed(1)}h.e.setAttribute('d',dd);h.e.setAttribute('stroke',prog>.98?'#4a2d1a':'#3b2416')});
+     sv._sh.setAttribute('d',`M300 ${Math.min(by,690)} Q380 ${Math.min(by,690)-20} 460 ${Math.min(by,690)}`);sv._sh.style.opacity=prog>.05?.9:0;
+     img.style.maxHeight='330px';img.style.left='0';img.style.bottom='auto';img.style.top='0';const bxp=560+Math.sin(lt*5)*30,byp=by-160;
+     img.style.transform=lt<T0?`translate(560px,${-400+fall*300}px) rotate(-60deg)`:`translate(${bxp}px,${byp}px) rotate(${-62+Math.sin(lt*5)*4}deg)`;
+     const tg=q(st,'.tagad');const done=prog>.97;tg.textContent=done?'DEPOIS ✨':'ANTES';tg.style.background=done?'#e30613':'#141414';tg.style.opacity=r(lt,.6,.8)}
+   }
    {const mt=q(el,'.meta');if(mt){const k=eb(r(lt,.6,1.0));mt.style.opacity=r(lt,.6,.7);mt.style.transform=`translateX(${(1-k)*-500}px)`}}
    const P0=Math.min(d*.3,2.0),F0=Math.min(d*.55,3.8);const pr=q(el,'.pr');const kp=eb(r(lt,P0-.3,P0+.1));pr.style.transform=`perspective(900px) rotateX(${(1-kp)*80}deg) rotateZ(-2deg)`;pr.style.transformOrigin='0 100%';pr.style.opacity=r(lt,P0-.3,P0-.15);
    const cnt=eo(r(lt,P0,P0+1.2));const v=p.de+(p.por-p.de)*cnt;const [a,b]=brl(v).split(',');q(el,'.tag b').innerHTML=`<sup>R$</sup>${a},${b}`;
