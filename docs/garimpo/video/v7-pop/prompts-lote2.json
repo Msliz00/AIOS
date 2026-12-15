@@ -1,0 +1,58 @@
+[
+ {
+  "id": "proj2_21",
+  "prompt": "candid photo, cozy bedroom at night, a large bright projected movie image of a sunny beach on the bare white wall, light from a small projector, woman lying in bed hugging a pillow watching the wall, warm dim light, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 21
+ },
+ {
+  "id": "esc1_21",
+  "prompt": "candid photo, young woman sitting at a vanity mirror blow drying her long brown hair with a black hot air brush styler, half of hair smooth and shiny, cozy bedroom, soft daylight, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 21
+ },
+ {
+  "id": "ring1_21",
+  "prompt": "candid photo, young woman doing makeup tutorial at her desk, filming with a smartphone on a tripod, a large round white LED ring light glowing behind the phone, soft even light on her face, catchlight in eyes, bedroom, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 21
+ },
+ {
+  "id": "ring2_21",
+  "prompt": "behind the scenes photo, a woman recording a video at home, large circular LED ring light lamp on a black tripod stand next to her lighting her face, smartphone in the middle of the ring, cozy living room, natural colors",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 21
+ },
+ {
+  "id": "proj2_33",
+  "prompt": "candid photo, cozy bedroom at night, a large bright projected movie image of a sunny beach on the bare white wall, light from a small projector, woman lying in bed hugging a pillow watching the wall, warm dim light, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 33
+ },
+ {
+  "id": "esc1_33",
+  "prompt": "candid photo, young woman sitting at a vanity mirror blow drying her long brown hair with a black hot air brush styler, half of hair smooth and shiny, cozy bedroom, soft daylight, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 33
+ },
+ {
+  "id": "ring1_33",
+  "prompt": "candid photo, young woman doing makeup tutorial at her desk, filming with a smartphone on a tripod, a large round white LED ring light glowing behind the phone, soft even light on her face, catchlight in eyes, bedroom, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 33
+ },
+ {
+  "id": "ring2_33",
+  "prompt": "behind the scenes photo, a woman recording a video at home, large circular LED ring light lamp on a black tripod stand next to her lighting her face, smartphone in the middle of the ring, cozy living room, natural colors",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 33
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "proj1",
+  "prompt": "candid photo, dark cozy living room at night, a huge bright movie image projected directly onto the bare white wall, no television, a small compact white mini projector sitting on the wooden coffee table in the foreground with a visible cone of light, couple on the sofa seen from behind, popcorn bowl, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 11
+ },
+ {
+  "id": "proj2",
+  "prompt": "candid photo, cozy bedroom at night, big bright animated movie projected on the bare white wall above the bed, no television, small white mini projector on the nightstand, woman lying in bed under a blanket watching, warm dim lamp, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 11
+ },
+ {
+  "id": "fry1",
+  "prompt": "candid photo, home kitchen counter, black air fryer with its basket drawer pulled out full of golden crispy french fries, steam, hand holding tongs, daylight from window, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 11
+ },
+ {
+  "id": "fry2",
+  "prompt": "candid photo, kitchen counter with a black air fryer and a plate of crispy golden roasted chicken drumsticks, smiling woman serving dinner, warm natural light, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 11
+ },
+ {
+  "id": "esc1",
+  "prompt": "candid photo, woman with long brown hair in front of bathroom mirror using a black rotating hot air brush to blow dry and straighten her hair, smooth shiny hair, soft daylight, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 11
+ },
+ {
+  "id": "esc2",
+  "prompt": "close-up photo, hand holding a black round hot air brush hair dryer brushing long smooth shiny brown hair, glossy hair, soft light, natural colors",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 11
+ },
+ {
+  "id": "ring1",
+  "prompt": "candid photo, young woman content creator in her bedroom filming herself with a smartphone mounted in the center of a large glowing white LED ring light on a black tripod stand, soft even light on her face, ring reflection in her eyes, cozy room, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 11
+ },
+ {
+  "id": "ring2",
+  "prompt": "candid photo, bedroom desk setup at night, large glowing white LED ring light on a tall black tripod with a smartphone in the center, young man sitting in front recording a video, his face evenly lit, natural colors, iPhone photo",
+  "steps": 6,
+  "cfg": 1.0,
+  "seed": 11
+ }
+]
