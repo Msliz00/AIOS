@@ -1,0 +1,103 @@
+[
+ {
+  "img": "ringc",
+  "h": 660,
+  "hb": 110,
+  "nome": "Ring Light LED 26 cm com Tripé 2,1 m",
+  "curto": "Ring Light LED 26 cm com Tripé 2,1 m",
+  "de": 129.98,
+  "por": 48.99,
+  "off": 62,
+  "meta": "★ 4,6 · +1 mil vendidos",
+  "fx": [
+   [
+    "26 cm",
+    "diâmetro do anel"
+   ],
+   [
+    "Tripé 2,1 m",
+    "altura máxima"
+   ],
+   [
+    "3 tons",
+    "3500 a 6500 K"
+   ]
+  ],
+  "ilu": "luz",
+  "dark": 1
+ },
+ {
+  "img": "projc",
+  "nome": "Projetor Smart HY320 Full HD",
+  "curto": "Projetor Smart HY320 Full HD",
+  "de": 365.9,
+  "por": 219.9,
+  "off": 40,
+  "meta": "★ 4,6 · +100 mil vendidos · loja oficial",
+  "fx": [
+   [
+    "390 ANSI",
+    "lumens · Full HD"
+   ],
+   [
+    "Até 200\"",
+    "suporta 4K"
+   ],
+   [
+    "Wi-Fi 6",
+    "Android · HDMI · BT"
+   ]
+  ],
+  "ilu": "parede",
+  "h": 300,
+  "hb": 110
+ },
+ {
+  "img": "fryc",
+  "nome": "Air Fryer Elgin Quad Fry 4,2 L",
+  "curto": "Air Fryer Elgin Quad Fry 4,2 L",
+  "de": 299.0,
+  "por": 199.0,
+  "off": 33,
+  "meta": "★ 4,8 · +100 mil vendidos · loja oficial",
+  "fx": [
+   [
+    "4,2 L",
+    "capacidade"
+   ],
+   [
+    "1400 W",
+    "potência"
+   ],
+   [
+    "Até 200 °C",
+    "timer 60 min"
+   ]
+  ],
+  "ilu": "vapor"
+ },
+ {
+  "img": "esc",
+  "nome": "Escova Secadora Britânia 4 em 1",
+  "curto": "Escova Secadora Britânia 4 em 1",
+  "de": 139.9,
+  "por": 103.15,
+  "off": 26,
+  "meta": "★ 4,8 · +100 mil vendidos · loja oficial",
+  "fx": [
+   [
+    "1300 W",
+    "potência"
+   ],
+   [
+    "4 em 1",
+    "seca, alisa e modela"
+   ],
+   [
+    "Bivolt",
+    "127 / 220 V"
+   ]
+  ],
+  "ilu": "cabelo"
+ }
+]
