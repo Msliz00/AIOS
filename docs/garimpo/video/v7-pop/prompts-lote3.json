@@ -1,0 +1,100 @@
+[
+ {
+  "id": "fry1_101",
+  "prompt": "photo of one single black air fryer standing on a clean kitchen counter, its front basket drawer pulled halfway open filled with golden crispy french fries, front view, soft daylight from a window, shallow depth of field, sharp focus, high detail, natural colors, dslr photo",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 101
+ },
+ {
+  "id": "fry2_101",
+  "prompt": "overhead photo of a black air fryer basket full of golden crispy french fries on a wooden kitchen table next to a small bowl of ketchup, sharp focus, high detail, appetizing food photography, natural light",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 101
+ },
+ {
+  "id": "ring1_101",
+  "prompt": "photo of a smiling young woman sitting at a desk, looking at the camera, a large round white LED ring light glowing behind the camera illuminating her face softly, circular catchlight in her eyes, hands resting on the desk, cozy bedroom background, sharp focus, high detail, natural skin, dslr portrait",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 101
+ },
+ {
+  "id": "ring2_101",
+  "prompt": "photo of a large glowing white circular LED ring light on a black tripod stand in a cozy bedroom, a smartphone mounted in the middle of the ring, empty chair and desk with makeup in front, warm ambient light, sharp focus, high detail, interior photo",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 101
+ },
+ {
+  "id": "esc1_101",
+  "prompt": "photo from behind of a woman with long straight shiny brown hair, a hand brushing the hair with a black round hot air brush, bathroom with soft daylight, sharp focus, high detail, hair salon result, natural colors",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 101
+ },
+ {
+  "id": "esc2_101",
+  "prompt": "portrait photo of a smiling young woman with long smooth shiny voluminous brown hair after a blowout, standing in a bright bathroom, hands down, sharp focus, high detail, natural skin, dslr portrait",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 101
+ },
+ {
+  "id": "proj2_101",
+  "prompt": "photo of a dark bedroom at night, a big bright rectangular movie image of a tropical beach projected on the white wall in front of the bed, a small white mini projector on a stool with a light beam, bed with blanket in the foreground, cinematic, sharp focus, high detail",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 101
+ },
+ {
+  "id": "fry1_202",
+  "prompt": "photo of one single black air fryer standing on a clean kitchen counter, its front basket drawer pulled halfway open filled with golden crispy french fries, front view, soft daylight from a window, shallow depth of field, sharp focus, high detail, natural colors, dslr photo",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 202
+ },
+ {
+  "id": "fry2_202",
+  "prompt": "overhead photo of a black air fryer basket full of golden crispy french fries on a wooden kitchen table next to a small bowl of ketchup, sharp focus, high detail, appetizing food photography, natural light",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 202
+ },
+ {
+  "id": "ring1_202",
+  "prompt": "photo of a smiling young woman sitting at a desk, looking at the camera, a large round white LED ring light glowing behind the camera illuminating her face softly, circular catchlight in her eyes, hands resting on the desk, cozy bedroom background, sharp focus, high detail, natural skin, dslr portrait",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 202
+ },
+ {
+  "id": "ring2_202",
+  "prompt": "photo of a large glowing white circular LED ring light on a black tripod stand in a cozy bedroom, a smartphone mounted in the middle of the ring, empty chair and desk with makeup in front, warm ambient light, sharp focus, high detail, interior photo",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 202
+ },
+ {
+  "id": "esc1_202",
+  "prompt": "photo from behind of a woman with long straight shiny brown hair, a hand brushing the hair with a black round hot air brush, bathroom with soft daylight, sharp focus, high detail, hair salon result, natural colors",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 202
+ },
+ {
+  "id": "esc2_202",
+  "prompt": "portrait photo of a smiling young woman with long smooth shiny voluminous brown hair after a blowout, standing in a bright bathroom, hands down, sharp focus, high detail, natural skin, dslr portrait",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 202
+ },
+ {
+  "id": "proj2_202",
+  "prompt": "photo of a dark bedroom at night, a big bright rectangular movie image of a tropical beach projected on the white wall in front of the bed, a small white mini projector on a stool with a light beam, bed with blanket in the foreground, cinematic, sharp focus, high detail",
+  "steps": 8,
+  "cfg": 1.0,
+  "seed": 202
+ }
+]

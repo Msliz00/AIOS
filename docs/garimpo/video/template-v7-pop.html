@@ -24,6 +24,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .b1 .tile{position:absolute;width:300px;height:400px;object-fit:cover;border:6px solid var(--k);border-radius:22px;box-shadow:var(--sh)}
 .b1 .shh{position:absolute;right:50px;top:440px;width:250px;height:250px;border-radius:50%;background:var(--bl);color:#fff;border:6px solid var(--k);display:grid;place-content:center;text-align:center;font:400 40px/1 'Archivo Black';box-shadow:var(--sh)}
 .b1 .shh b{font-size:110px;line-height:1}
+.b1 .sur{position:absolute;left:60px;right:60px;top:1700px;display:flex;align-items:center;gap:26px;background:var(--k);color:var(--y);border:6px solid var(--k);border-radius:28px;box-shadow:14px 14px 0 var(--pk);padding:22px 30px;font:400 56px/1 'Archivo Black';text-transform:uppercase;z-index:8}
+.b1 .sur b{flex:none;display:grid;place-items:center;width:110px;height:110px;border-radius:24px;background:var(--y);color:var(--k);font-size:84px}
+.b1 .sur small{display:block;font:600 32px 'Space Grotesk';color:#fff;text-transform:none;margin-top:8px}
 /* B2 */
 .b2{background:var(--pk)}
 .b2 .tt{position:absolute;left:60px;top:190px;font:400 104px/.95 'Archivo Black';text-transform:uppercase;color:var(--w);-webkit-text-stroke:4px var(--k);paint-order:stroke fill}
@@ -97,13 +100,13 @@ const brand=(dk)=>`<div class="brand${dk?' dk':''}"><i>?</i>Descontou, aí?</div
 const F=k=>FOTO[k];
 const pcard=(p)=>`<div class="box card"><div class="th"><img src="${p.img}"><small>PRODUTO DO ANÚNCIO</small></div><div class="nm">${esc(p.nome)}</div><div class="ln">${esc(p.linha)}</div><div class="pr"><div><s>de R$ ${brl(p.de)}</s><br><b></b></div></div><div class="chips">${p.spec.map(([a,b])=>`<span>${esc(a)} <b>${esc(b)}</b></span>`).join('')}</div></div>`;
 V.innerHTML=S.map((s,n)=>{
- if(s.k==='b1')return `<div class="sc b1" id="s${n}"><div class="grid"></div>${brand()}<img class="tile t0" src="${F(P[1].foto[0])}"><img class="tile t1" src="${F(P[2].foto[0])}"><img class="tile t2" src="${F(P[3].foto[0])}"><div class="l l1">Produtos<br>baratos</div><div class="l l2">que ninguém<br>te contou</div><div class="shh"><b>🤫</b>shhh</div><div class="l l3"><span>mas a gente vai</span></div><div class="flash"></div></div>`;
+ if(s.k==='b1')return `<div class="sc b1" id="s${n}"><div class="grid"></div>${brand()}<img class="tile t0" src="${F(P[1].foto[0])}"><img class="tile t1" src="${F(P[2].foto[0])}"><img class="tile t2" src="${F(P[3].foto[0])}"><div class="l l1">Produtos<br>baratos</div><div class="l l2">que ninguém<br>te contou</div><div class="shh"><b>🤫</b>shhh</div><div class="l l3"><span>mas a gente vai</span></div><div class="sur"><b>?</b><div>+1 produto surpresa<small>fica até o final 🎁</small></div></div><div class="flash"></div></div>`;
  if(s.k==='b2')return `<div class="sc b2" id="s${n}">${brand()}<div class="tt">Os achados<br>de hoje</div><div class="cards">${[1,2,3].map(i=>`<div class="c"><img src="${F(P[i].foto[0])}"><u>−${P[i].off}%</u><b>${esc(P[i].curto)}</b></div>`).join('')}<div class="c mys"><div class="q">?</div><b>Surpresa</b><small>fica até o final</small></div></div><div class="flash"></div></div>`;
  if(s.k==='p'){const p=P[s.pi];return `<div class="sc ft" id="s${n}"><img class="ph" src="${F(p.foto[0])}"><img class="ph ph2" src="${F(p.foto[1])}"><div class="grad"></div>${brand(1)}<div class="cnt">${s.j+1}/3</div><div class="lbl">📍 ${esc(p.kicker)}</div><div class="off"><div><small>desconto</small>−${p.off}%</div></div>${pcard(p)}<div class="flash"></div></div>`}
- if(s.k==='b4'){const p=P[0];return `<div class="sc ft b4" id="s${n}"><img class="ph" src="${F(p.foto[0])}"><div class="grad"></div>${brand(1)}<div class="q1">E a surpresa<br>é...</div><div class="stop">PERA!</div><div class="panel"><h2>Quer mais achados assim?</h2><p>Todo dia, com link na hora:</p><div class="st"><i>1</i><div>Clica no link da bio<small>no nosso perfil</small></div></div><div class="st"><i>2</i><div>Entra no grupo<small>é grátis</small></div></div><div class="st"><i>3</i><div>Participa do concurso cultural<small>rolando lá dentro</small></div></div><div class="fine">Concurso cultural: vence a melhor resposta. Regulamento no grupo.</div></div><div class="tap">👆</div><div class="flash"></div></div>`}
+ if(s.k==='b4'){const p=P[0];return `<div class="sc ft b4" id="s${n}"><img class="ph" src="${F(p.foto[0])}"><div class="grad"></div>${brand(1)}<div class="q1">E a surpresa<br>é...</div><div class="stop">PERA!</div><div class="panel"><h2>Quer mais achados assim?</h2><p>Todo dia, com link na hora:</p><div class="st"><i>1</i><div>Entra no link da bio<small>ou comenta “GRUPO”</small></div></div><div class="st"><i>2</i><div>Entra no grupo<small>é grátis</small></div></div><div class="st"><i>3</i><div>Veja a recompensa 🎁<small>na mensagem fixada do grupo</small></div></div></div><div class="tap">👆</div><div class="flash"></div></div>`}
  const p=P[0];return `<div class="sc ft b5" id="s${n}"><img class="ph" src="${F(p.foto[0])}"><img class="ph ph2" src="${F(p.foto[1])}"><div class="grad"></div>${brand(1)}<div class="rv">🎁 Surpresa!</div><div class="off"><div><small>desconto</small>−${p.off}%</div></div>${pcard(p)}<div class="end">${brand()}<div class="t">Segue o<br><em>Descontou, aí?</em><br>nas redes</div><div class="nets"><div class="n"><i style="background:#29a9eb">✈️</i><div>Grupo no Telegram<small>ofertas com link na hora</small></div></div><div class="n"><i style="background:#ff4fa3">📸</i><div>Instagram<small>achados todo dia nos reels</small></div></div><div class="n"><i style="background:#ffe600">🎬</i><div>TikTok<small>o que tá barato hoje</small></div></div></div><div class="bio">Link na bio</div><div class="arr">↓</div></div><div class="flash"></div></div>`;
 }).join('');
-const L0=[[220,1300,-8],[540,1380,5],[860,1290,-4]];
+const L0=[[220,1230,-8],[540,1290,5],[860,1220,-4]];
 window.render=function(t){
  S.forEach((s,n)=>{const el=document.getElementById('s'+n);const last=n===S.length-1;const vis=t>=s.a&&(t<s.b||last);
   el.style.display=vis?'block':'none';if(!vis)return;const L=t-s.a,d=s.b-s.a;
@@ -112,7 +115,7 @@ window.render=function(t){
    qa(el,'.l').forEach((x,i)=>{const a0=[.05,.7,2.6][i];const k=eb(r(L,a0,a0+.35));x.style.opacity=r(L,a0,a0+.05);x.style.transform=`scale(${.6+.4*k}) rotate(${(1-k)*-6}deg)`;x.style.transformOrigin='0 50%'});
    qa(el,'.tile').forEach((x,i)=>{const [x0,y0,rot]=L0[i];const a0=1.3+i*.22;const k=eb(r(L,a0,a0+.35));x.style.left=x0-150+'px';x.style.top=(y0+ (1-k)*900)+'px';x.style.transform=`rotate(${rot}deg)`;x.style.opacity=r(L,a0,a0+.05)});
    const sh=q(el,'.shh');const k=eb(r(L,1.9,2.3));sh.style.transform=`scale(${k}) rotate(${(1-k)*90+Math.sin(L*3)*4}deg)`;
-   q(el,'.l3').style.top='1040px';
+   q(el,'.l3').style.top='1040px';const su=q(el,'.sur');const ku=eb(r(L,4.2,4.6));su.style.opacity=r(L,4.2,4.25);su.style.transform=`translateY(${(1-ku)*300}px) rotate(${-2+Math.sin(L*8)*1.2*r(L,4.6,4.7)}deg)`;q(su,'b').style.transform=`scale(${1+.08*Math.sin(L*7)})`;
   }
   if(s.k==='b2'){
    const tt=q(el,'.tt');tt.style.transform=`translateX(${(1-eo(r(L,0,.4)))*-800}px)`;
@@ -132,7 +135,7 @@ window.render=function(t){
    qa(cd,'.chips span').forEach((x,i)=>{const a0=off0+.9+i*.18;x.style.opacity=r(L,a0,a0+.12);x.style.transform=`translateY(${(1-eo(r(L,a0,a0+.3)))*30}px)`});
    if(s.k==='p'){q(el,'.cnt').style.transform=`scale(${eb(r(L,.15,.45))})`;q(el,'.lbl').style.opacity=r(L,.3,.45)}
    if(s.k==='b5'){const E=d-5.4;const en=q(el,'.end');const k=eo(r(L,E,E+.4));en.style.opacity=r(L,E,E+.08);en.style.clipPath=`circle(${k*150}% at 50% 100%)`;
-    qa(en,'.n').forEach((x,i)=>{const a0=E+.5+i*.3;const kk=eb(r(L,a0,a0+.35));x.style.transform=`translateX(${(1-kk)*-900}px)`});
+    qa(en,'.n').forEach((x,i)=>{const a0=E+.5+i*.3;const kk=eb(r(L,a0,a0+.35));x.style.opacity=r(L,a0,a0+.05);x.style.transform=`translateX(${(1-kk)*-1200}px)`});
     const bi=q(en,'.bio');const kb=eb(r(L,E+1.6,E+2.0));bi.style.transform=`scale(${kb*(1+.03*Math.sin(L*6))})`;
     const ar=q(en,'.arr');ar.style.opacity=r(L,E+2,E+2.2);ar.style.transform=`translateY(${Math.abs(Math.sin(L*4))*30}px)`}
   }
@@ -143,10 +146,10 @@ window.render=function(t){
    const shake=L>STOP&&L<STOP+.5?Math.sin(L*90)*14*(1-(L-STOP)/.5):0;st.style.transform=`translateX(${shake}px) scale(${ks*(2-ks)>0?ks:0}) rotate(${-5}deg)`;
    if(L>STOP&&L<STOP+.5)el.style.transform=`translate(${Math.sin(L*120)*10}px,${Math.cos(L*97)*8}px)`;else el.style.transform='';
    const pn=q(el,'.panel');const kp=eo(r(L,STOP+1.2,STOP+1.7));pn.style.transform=`translateY(${(1-kp)*1300}px)`;
-   qa(pn,'.st').forEach((x,i)=>{const a0=STOP+2.4+i*1.15;const kk=eb(r(L,a0,a0+.35));x.style.opacity=r(L,a0,a0+.05);x.style.transform=`translateX(${(1-kk)*-1200}px)`;x.style.background=(L>a0+.4&&L<a0+1.15)?'#fff':'#fff';x.style.outline=(L>a0+.35&&L<a0+1.1)?'6px solid #ff4fa3':'none'});
-   q(pn,'.fine').style.opacity=r(L,STOP+6,STOP+6.3);
-   const tp=q(el,'.tap');const sts=qa(pn,'.st');const ti=cl(Math.floor((L-STOP-2.4)/1.15),0,2);const tgt=sts[ti].getBoundingClientRect();
-   tp.style.opacity=r(L,STOP+2.5,STOP+2.7);tp.style.left=(tgt.right-200)+'px';tp.style.top=(tgt.top+30+Math.abs(Math.sin(L*5))*20)+'px';
+   qa(pn,'.st').forEach((x,i)=>{const a0=STOP+3.5+i*1.3;const kk=eb(r(L,a0,a0+.35));x.style.opacity=r(L,a0,a0+.05);x.style.transform=`translateX(${(1-kk)*-1200}px)`;x.style.background=(L>a0+.4&&L<a0+1.15)?'#fff':'#fff';x.style.outline=(L>a0+.35&&L<a0+1.25)?'6px solid #ff4fa3':'none'});
+   
+   const tp=q(el,'.tap');const sts=qa(pn,'.st');const ti=cl(Math.floor((L-STOP-3.5)/1.3),0,2);const tgt=sts[ti].getBoundingClientRect();
+   tp.style.opacity=r(L,STOP+3.6,STOP+3.8);tp.style.left=(tgt.right-200)+'px';tp.style.top=(tgt.top+30+Math.abs(Math.sin(L*5))*20)+'px';
   }
  });
 };
